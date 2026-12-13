@@ -1,0 +1,4 @@
+[
+{ "name": "sc-devices-home", "url": "file://__ROOT__/tools/mockup/devices.html?layout=wide&laptop=../../raw-shots/sc-home.png&phone=../../raw-shots/sc-report-m.png", "w": 1300, "h": 1000, "dpr": 2, "transparent": true, "clip": "#stage", "wait": 800 },
+{ "name": "sc-devices-hero", "url": "file://__ROOT__/tools/mockup/devices.html?layout=tall&laptop=../../raw-shots/sc-report-tall.png&phone=../../raw-shots/sc-home-m.png", "w": 1300, "h": 1000, "dpr": 2, "transparent": true, "clip": "#stage", "wait": 800 }
+]

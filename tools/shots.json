@@ -1,0 +1,23 @@
+[
+ {"name":"pt-home","url":"https://pastatrade101.com/"},
+ {"name":"pt-home-m","url":"https://pastatrade101.com/","w":390,"h":844,"dpr":3,"mobile":true},
+ {"name":"pt-home-full","url":"https://pastatrade101.com/","dpr":1,"full":true},
+ {"name":"pt-methodology","url":"https://pastatrade101.com/methodology"},
+ {"name":"pt-insights","url":"https://pastatrade101.com/insights"},
+ {"name":"pt-pricing","url":"https://pastatrade101.com/pricing"},
+ {"name":"gf-home","url":"https://goldfinch-adventures.com/"},
+ {"name":"gf-home-m","url":"https://goldfinch-adventures.com/","w":390,"h":844,"dpr":3,"mobile":true},
+ {"name":"gf-home-full","url":"https://goldfinch-adventures.com/","dpr":1,"full":true},
+ {"name":"em-home","url":"https://www.emneladventures.com/"},
+ {"name":"em-home-m","url":"https://www.emneladventures.com/","w":390,"h":844,"dpr":3,"mobile":true},
+ {"name":"em-home-full","url":"https://www.emneladventures.com/","dpr":1,"full":true},
+ {"name":"k2a-home","url":"https://www.key2africasafaris.com/"},
+ {"name":"k2a-home-m","url":"https://www.key2africasafaris.com/","w":390,"h":844,"dpr":3,"mobile":true},
+ {"name":"k2a-home-full","url":"https://www.key2africasafaris.com/","dpr":1,"full":true},
+ {"name":"zv-home","url":"https://zuvoyra.com/"},
+ {"name":"zv-home-m","url":"https://zuvoyra.com/","w":390,"h":844,"dpr":3,"mobile":true},
+ {"name":"zv-home-full","url":"https://zuvoyra.com/","dpr":1,"full":true},
+ {"name":"zm-home","url":"https://www.tanzaniasafari.tours/"},
+ {"name":"zm-home-m","url":"https://www.tanzaniasafari.tours/","w":390,"h":844,"dpr":3,"mobile":true},
+ {"name":"zm-home-full","url":"https://www.tanzaniasafari.tours/","dpr":1,"full":true}
+]

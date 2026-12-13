@@ -1,0 +1,22 @@
+# Build output and working captures stay on this Mac
+dist/
+raw-shots/
+.reel/
+.preview/
+.taste-skill/
+**/.taste-skill/
+.DS_Store
+node_modules/
+.env
+.env.*
+*.env
+
+# This repo is public: the server notes and the quote inbox address stay private
+DEPLOY.md
+mailer/README.md
+
+# The design kit: only the parts the live site serves (the same rules as tools/dist.sh)
+site/assets/**/*.html
+site/assets/**/*.md
+site/assets/**/*.mjs
+site/assets/**/_demo/

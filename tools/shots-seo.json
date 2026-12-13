@@ -1,0 +1,8 @@
+[
+{ "name": "sc-report-hero", "url": "https://seo.pastatrade101.com/scans/01m9qeqc3jhvdp4a8pssk7yp29/results", "tallH": 2880 },
+{ "name": "sc-report-tall", "url": "https://seo.pastatrade101.com/scans/01m9qeqc3jhvdp4a8pssk7yp29/results", "tallH": 1800 },
+{ "name": "sc-fixes-tall", "url": "https://seo.pastatrade101.com/scans/01m9qeqc3jhvdp4a8pssk7yp29/results", "clickText": "Recommended fixes", "tallH": 1800 },
+{ "name": "sc-report-m", "url": "https://seo.pastatrade101.com/scans/01m9qeqc3jhvdp4a8pssk7yp29/results", "w": 390, "h": 844, "dpr": 3, "mobile": true },
+{ "name": "sc-home", "url": "https://seo.pastatrade101.com/" },
+{ "name": "sc-home-m", "url": "https://seo.pastatrade101.com/", "w": 390, "h": 844, "dpr": 3, "mobile": true }
+]

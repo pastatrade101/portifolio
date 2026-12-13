@@ -1,0 +1,22 @@
+[
+ {"name":"em-home","url":"https://www.emneladventures.com/"},
+ {"name":"em-home-m","url":"https://www.emneladventures.com/","w":390,"h":844,"dpr":3,"mobile":true},
+ {"name":"em-home-full","url":"https://www.emneladventures.com/","dpr":1,"full":true},
+ {"name":"em-tours","url":"https://www.emneladventures.com/tours"},
+ {"name":"em-plan","url":"https://www.emneladventures.com/plan-my-trip"},
+ {"name":"gf-tours","url":"https://goldfinch-adventures.com/tours"},
+ {"name":"gf-finder","url":"https://goldfinch-adventures.com/trip-finder"},
+ {"name":"gf-plan","url":"https://goldfinch-adventures.com/plan-my-trip"},
+ {"name":"k2a-plan","url":"https://www.key2africasafaris.com/plan-my-trip"},
+ {"name":"k2a-stays","url":"https://www.key2africasafaris.com/stays"},
+ {"name":"k2a-tours","url":"https://www.key2africasafaris.com/tours"},
+ {"name":"zv-tools","url":"https://zuvoyra.com/tools"},
+ {"name":"zv-planner","url":"https://zuvoyra.com/tools/trip-planner"},
+ {"name":"zv-besttime","url":"https://zuvoyra.com/best-time-to-visit/tanzania"},
+ {"name":"zv-safaris","url":"https://zuvoyra.com/safaris"},
+ {"name":"zm-blog","url":"https://www.tanzaniasafari.tours/blog"},
+ {"name":"zm-safaris","url":"https://www.tanzaniasafari.tours/safaris"},
+ {"name":"zm-destinations","url":"https://www.tanzaniasafari.tours/destinations"},
+ {"name":"pt-journey","url":"https://pastatrade101.com/journey"},
+ {"name":"pt-methodology-m","url":"https://pastatrade101.com/methodology","w":390,"h":844,"dpr":3,"mobile":true}
+]

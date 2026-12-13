@@ -1,0 +1,51 @@
+[
+ {
+  "name": "reel-gf",
+  "url": "https://goldfinch-adventures.com/",
+  "tallH": 2600,
+  "wait": 6000,
+  "reduced": true
+ },
+ {
+  "name": "reel-zv",
+  "url": "https://zuvoyra.com/",
+  "tallH": 2600,
+  "wait": 6000,
+  "reduced": true
+ },
+ {
+  "name": "reel-k2a",
+  "url": "https://www.key2africasafaris.com/",
+  "tallH": 2600,
+  "wait": 6000,
+  "reduced": true
+ },
+ {
+  "name": "reel-em",
+  "url": "https://www.emneladventures.com/",
+  "tallH": 2600,
+  "wait": 6000,
+  "reduced": true
+ },
+ {
+  "name": "reel-zm",
+  "url": "https://www.tanzaniasafari.tours/",
+  "tallH": 2600,
+  "wait": 6000,
+  "reduced": true
+ },
+ {
+  "name": "reel-pz",
+  "url": "https://kilimanjaropazurivilla.com/",
+  "tallH": 2600,
+  "wait": 6000,
+  "reduced": true
+ },
+ {
+  "name": "reel-pt",
+  "url": "https://pastatrade101.com/",
+  "tallH": 2600,
+  "wait": 6000,
+  "reduced": true
+ }
+]
