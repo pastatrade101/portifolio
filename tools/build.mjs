@@ -73,7 +73,7 @@ const APP_CSS = `
 
 // a laptop and phone mockup: [name, width, height, alt], a see-through WebP in media/shots
 function mockFig(p, [name, w, h, alt], cls, first) {
-  return `<figure class="mock ${cls}"><img src="${p}media/shots/${name}.webp" alt="${esc(alt)}" width="${w}" height="${h}"${first ? ' fetchpriority="high"' : ' loading="lazy"'}></figure>`;
+  return `<figure class="mock ${cls}"><img src="${p}${busted(`media/shots/${name}.webp`)}" alt="${esc(alt)}" width="${w}" height="${h}"${first ? ' fetchpriority="high"' : ' loading="lazy"'}></figure>`;
 }
 
 function chip(p, id, lg = true) {

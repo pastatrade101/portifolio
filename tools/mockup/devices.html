@@ -67,13 +67,10 @@
     border-radius: 0 0 12px 12px; background: linear-gradient(180deg, #9fa2a8, #c5c8cc);
     box-shadow: inset 0 1px 2px rgba(0, 0, 0, .28);
   }
-  /* shadows on the table: a tight contact shadow and a wide soft one */
-  .laptop .contact { position: absolute; left: -16px; right: -16px; top: 628px; height: 44px; z-index: -1; background: radial-gradient(closest-side, rgba(38, 30, 22, .5), rgba(38, 30, 22, 0)); filter: blur(5px); }
-  .laptop .ambient { position: absolute; left: -60px; right: -60px; top: 600px; height: 110px; z-index: -2; background: radial-gradient(closest-side, rgba(38, 30, 22, .2), rgba(38, 30, 22, 0)); filter: blur(16px); }
+  /* no shadows under or behind the devices (the owner's ask, 14 Dec 2026): they ran past the picture's edge and showed as a grey box */
 
   /* ---------- phone: 264 x 548 (wide) or 296 x 614 (tall); screen keeps the 390 x 844 page ---------- */
-  .phone { position: absolute; left: 36px; top: 238px; width: 264px; height: 548px; --r: 42px;
-    filter: drop-shadow(0 26px 28px rgba(28, 22, 16, .26)) drop-shadow(0 6px 8px rgba(28, 22, 16, .18)); }
+  .phone { position: absolute; left: 36px; top: 238px; width: 264px; height: 548px; --r: 42px; }
   .tall .phone { left: 30px; top: 214px; width: 296px; height: 614px; --r: 47px; }
   .frame {
     position: relative; height: 100%; padding: 3px; border-radius: var(--r);
@@ -101,7 +98,6 @@
 <body>
 <div class="stage" id="stage">
   <div class="laptop">
-    <i class="ambient"></i><i class="contact"></i>
     <div class="lid"><div class="bezel"><i class="cam"></i>
       <div class="screen">
         <div class="bar"><span class="dots"><i></i><i></i><i></i></span>
