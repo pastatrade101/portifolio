@@ -15,38 +15,6 @@ export const person = {
 
 export const projects = [
   {
-    own: true,
-    slug: 'pastatrade101',
-    name: 'Pastatrade101',
-    kind: 'crypto analytics web app',
-    h1: 'Pastatrade101, my crypto analytics web app',
-    lead: 'My own platform for crypto investors: market scores, cycle labs and reports in English and Kiswahili, with paid plans. I designed it, built it and run it.',
-    url: 'https://app.pastatrade101.com',
-    host: 'app.pastatrade101.com',
-    status: 'Live',
-    facts: [['Owner', 'My own product'], ['Built with', 'SvelteKit, Express, Supabase'], ['Since', 'June 2026']],
-    card: 'Crypto market scores and reports in English and Kiswahili, with paid plans.',
-    hero: { src: 'pt-home', alt: 'Pastatrade101 home page: crypto market intelligence in English and Kiswahili' },
-    featuresH: 'What I built for Pastatrade101',
-    featuresLead: 'A custom web app: one SvelteKit app and one Express API on a Supabase database, synced from market data on a schedule.',
-    features: [
-      ['Market dashboard', 'Bitcoin risk, altcoin strength, macro and sentiment, each scored from data stored in Postgres.'],
-      ['Rotation Lab', 'Backtests of rotating between coins against holding Bitcoin, over past bull and bear markets.'],
-      ['Rotation Index and spot bot', 'An index of where money is moving, and a Binance spot bot that follows it from the admin.'],
-      ['Reports and insights', 'Daily, weekly and monthly member reports, and public insights in both languages.'],
-      ['Plans and checkout', 'Membership plans in Tanzanian shillings, with Snippe checkout and Google sign-in.'],
-      ['Investor books', 'Shared portfolio books kept in units, with a read-only page for members.'],
-    ],
-    tools: ['svelte-kit', 'typescript', 'tailwindcss', 'express', 'supabase', 'docker'],
-    develop: { src: 'pt-methodology', alt: 'Pastatrade101 methodology page listing the principles behind every model' },
-    pairH: 'Public pages of Pastatrade101',
-    pairLead: 'Market insights and the membership plans, both open without an account.',
-    pair: [
-      { src: 'pt-insights', alt: 'Pastatrade101 market insights page with daily and weekly reports' },
-      { src: 'pt-pricing', alt: 'Pastatrade101 membership plans: Free, Mid and Premium in Tanzanian shillings' },
-    ],
-  },
-  {
     // my own tool, live since 12 Dec 2026. Facts from its repo (SEO-INTELLIGENCE) and the live site, checked 13 Dec 2026.
     // Not claimed: the JavaScript compare option (it does not run on the live server yet), timings, rule counts.
     own: true,

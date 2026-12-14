@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://pastatrade101.com/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <image:image><image:loc>https://pastatrade101.com/media/portrait-wide.jpg</image:loc></image:image>
     <image:image><image:loc>https://pastatrade101.com/media/shots/gf-home-tile.jpg</image:loc></image:image>
     <image:image><image:loc>https://pastatrade101.com/media/shots/zv-home-tile.jpg</image:loc></image:image>
@@ -39,16 +39,16 @@
   </url>
   <url>
     <loc>https://pastatrade101.com/web-app-development/</loc>
-    <lastmod>2026-12-13</lastmod>
-    <image:image><image:loc>https://pastatrade101.com/media/shots/pt-home-hero.jpg</image:loc></image:image>
-    <image:image><image:loc>https://pastatrade101.com/media/shots/pt-insights-tall.jpg</image:loc></image:image>
-    <image:image><image:loc>https://pastatrade101.com/media/shots/pt-home-m.jpg</image:loc></image:image>
-    <image:image><image:loc>https://pastatrade101.com/media/shots/pt-pricing-m.jpg</image:loc></image:image>
-    <image:image><image:loc>https://pastatrade101.com/media/shots/pt-methodology.jpg</image:loc></image:image>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://pastatrade101.com/media/shots/sc-report-hero.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pastatrade101.com/media/shots/sc-fixes-tall.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pastatrade101.com/media/shots/sc-home-m.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pastatrade101.com/media/shots/sc-report-m.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pastatrade101.com/media/shots/zv-planner.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://pastatrade101.com/website-redesign/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <image:image><image:loc>https://pastatrade101.com/media/shots/zm-home-hero.jpg</image:loc></image:image>
     <image:image><image:loc>https://pastatrade101.com/media/shots/zm-blog-tall.jpg</image:loc></image:image>
     <image:image><image:loc>https://pastatrade101.com/media/shots/zm-home-m.jpg</image:loc></image:image>
@@ -56,26 +56,15 @@
   </url>
   <url>
     <loc>https://pastatrade101.com/industries/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <image:image><image:loc>https://pastatrade101.com/media/shots/k2a-home-hero.jpg</image:loc></image:image>
     <image:image><image:loc>https://pastatrade101.com/media/shots/k2a-plan-tall.jpg</image:loc></image:image>
     <image:image><image:loc>https://pastatrade101.com/media/shots/pz-rooms-tall.jpg</image:loc></image:image>
-    <image:image><image:loc>https://pastatrade101.com/media/shots/pt-home-tall.jpg</image:loc></image:image>
     <image:image><image:loc>https://pastatrade101.com/media/shots/gf-finder-tall.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://pastatrade101.com/work/pastatrade101/</loc>
-    <lastmod>2026-12-13</lastmod>
-    <image:image><image:loc>https://pastatrade101.com/media/shots/pt-home-hero.jpg</image:loc></image:image>
-    <image:image><image:loc>https://pastatrade101.com/media/shots/pt-methodology-tall.jpg</image:loc></image:image>
-    <image:image><image:loc>https://pastatrade101.com/media/shots/pt-home-m.jpg</image:loc></image:image>
-    <image:image><image:loc>https://pastatrade101.com/media/shots/pt-pricing-m.jpg</image:loc></image:image>
-    <image:image><image:loc>https://pastatrade101.com/media/shots/pt-insights.jpg</image:loc></image:image>
-    <image:image><image:loc>https://pastatrade101.com/media/shots/pt-pricing.jpg</image:loc></image:image>
-  </url>
-  <url>
     <loc>https://pastatrade101.com/work/seo-check/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <image:image><image:loc>https://pastatrade101.com/media/shots/sc-devices-hero.webp</image:loc></image:image>
     <image:image><image:loc>https://pastatrade101.com/media/shots/sc-fixes-tall.jpg</image:loc></image:image>
     <image:image><image:loc>https://pastatrade101.com/media/shots/sc-home-m.jpg</image:loc></image:image>
@@ -125,7 +114,7 @@
   </url>
   <url>
     <loc>https://pastatrade101.com/work/zamunda/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <image:image><image:loc>https://pastatrade101.com/media/shots/zm-home-hero.jpg</image:loc></image:image>
     <image:image><image:loc>https://pastatrade101.com/media/shots/zm-safaris-tall.jpg</image:loc></image:image>
     <image:image><image:loc>https://pastatrade101.com/media/shots/zm-home-m.jpg</image:loc></image:image>
@@ -145,7 +134,7 @@
   </url>
   <url>
     <loc>https://pastatrade101.com/work/makutano-sites/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <image:image><image:loc>https://pastatrade101.com/media/shots/mk-overview.jpg</image:loc></image:image>
     <image:image><image:loc>https://pastatrade101.com/media/shots/mk-leads.jpg</image:loc></image:image>
     <image:image><image:loc>https://pastatrade101.com/media/shots/mk-reply-tall.jpg</image:loc></image:image>
@@ -157,11 +146,11 @@
   </url>
   <url>
     <loc>https://pastatrade101.com/about/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <image:image><image:loc>https://pastatrade101.com/media/portrait.jpg</image:loc></image:image>
-    <image:image><image:loc>https://pastatrade101.com/media/shots/pt-journey.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pastatrade101.com/media/shots/gf-home.jpg</image:loc></image:image>
     <image:image><image:loc>https://pastatrade101.com/media/shots/zv-home-m.jpg</image:loc></image:image>
-    <image:image><image:loc>https://pastatrade101.com/media/shots/pt-home-m.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pastatrade101.com/media/shots/sc-report-m.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://pastatrade101.com/contact/</loc>

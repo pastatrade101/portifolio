@@ -8,13 +8,12 @@ Pastory Joseph designs and builds websites and web apps, from the first layout t
 
 - [Safari and tour operator websites](https://pastatrade101.com/safari-website-design/): Safari and tour operator websites with tour pages, trip planners, quote forms and an admin your team runs, as built for Goldfinch, Key2Africa and Emnel.
 - [Hotel, lodge and villa websites](https://pastatrade101.com/hotel-website-design/): Hotel, lodge and villa websites with room pages and rates, a gallery and booking enquiries sent to your inbox, as built for Kilimanjaro Pazuri in Moshi.
-- [Custom web apps and dashboards](https://pastatrade101.com/web-app-development/): Custom web apps and dashboards: data dashboards, member sign-in, paid plans and admins, as built for Pastatrade101, my own crypto analytics platform.
+- [Custom web apps and dashboards](https://pastatrade101.com/web-app-development/): Custom web apps and dashboards: admins, data dashboards, sign-in and reports, as built for SEO Check, my own website audit tool, and my clients’ sites.
 - [Website redesign and migration](https://pastatrade101.com/website-redesign/): Website redesign and migration: pages and blog posts carried over, a preview address before the switch, old links redirected and upkeep after launch.
 - [Websites by industry](https://pastatrade101.com/industries/): What a website or web app does for safari companies, hotels, schools, clinics, firms, shops and finance businesses, from a developer in Tanzania.
 
 ## Work
 
-- [Pastatrade101](https://pastatrade101.com/work/pastatrade101/): crypto analytics web app. My own platform for crypto investors: market scores, cycle labs and reports in English and Kiswahili, with paid plans. I designed it, built it and run it. Live: https://app.pastatrade101.com
 - [SEO Check](https://pastatrade101.com/work/seo-check/): website audit tool. A free tool that checks a whole website for technical SEO problems and explains, in plain words, what to fix first. I designed it, wrote the crawler and the app, and run it. Live: https://seo.pastatrade101.com
 - [Goldfinch Adventures](https://pastatrade101.com/work/goldfinch/): safari company website. Website and CMS for an East Africa safari company: 61 tours, 55 places to stay, a trip finder and an AI travel advisor, run from one admin. Live: https://goldfinch-adventures.com
 - [Zuvoyra](https://pastatrade101.com/work/zuvoyra/): Tanzania travel website. Travel website and sales platform with 102 written itineraries, five free planning tools and an AI sales agent. Goldfinch Adventures prices and runs the trips. Live: https://zuvoyra.com

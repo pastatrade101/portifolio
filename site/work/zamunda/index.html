@@ -33,7 +33,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/system.css">
 <link rel="stylesheet" href="../../assets/ui/cards.css">
-<link rel="stylesheet" href="../../assets/motion/motion.css">
+<link rel="stylesheet" href="../../assets/motion/motion.css?v=f072e6c8">
 <link rel="stylesheet" href="../../assets/layout/layout.css">
 <link rel="stylesheet" href="../../assets/icons/icon.css">
 <style>
@@ -52,7 +52,9 @@
   --ly-scale: 1;
 }
 </style>
-<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),900)</script>
+<link rel="modulepreload" href="../../assets/system.js">
+<link rel="modulepreload" href="../../assets/motion/motion.js?v=9805b935">
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 <link rel="modulepreload" href="../../assets/moments/moments.js">
 <link rel="modulepreload" href="../../assets/moments/lib.js">
@@ -128,7 +130,7 @@ html[data-buttons="pill"] .btn--wa { padding-inline: 6px 22px; gap: 12px; }
 .tile__media.browser img { transition: transform 600ms var(--ease); }
 /* the dark band's chapters stage is one window too: the bar over the stacked pages */
 main [data-moment="photo-chapters"].is-live .mo-ph__stage { --bh: 30px; --chrome: color-mix(in srgb, var(--surface) 70%, var(--bg)); --dot: color-mix(in srgb, var(--ink) 22%, transparent); border-radius: var(--r-md); }
-main [data-moment="photo-chapters"].is-live .mo-ph__stage::after { content: "app.pastatrade101.com"; }
+main [data-moment="photo-chapters"].is-live .mo-ph__stage::after { content: attr(data-host); }
 main [data-moment="photo-chapters"].is-live .mo-ph__stage > .mo-ph__pic { inset: var(--bh) 0 0 0; }
 [data-moment="photo-chapters"] .mo-ph__pic { border-radius: var(--r-md); }
 /* its chapter card: a card of its own over the window on a tablet and a phone; on a desktop the words take
@@ -353,6 +355,21 @@ figure.develop--portrait > img { object-fit: cover; object-position: 50% 8%; }
 .text-link:hover { text-decoration-color: currentColor; }
 html.m-rv [data-rv]:not(.is-rv) { opacity: 0; }
 @media print { html.m-rv [data-rv] { opacity: 1 !important; } }
+/* a phone or a tablet: every section as tall as its words and pictures, no empty screen under a short
+   list (the owner asked, 14 Dec 2026); the moments keep the heights they pin to */
+@media (max-width: 1023px) {
+  html main > :is(section, .section):not(.hero, .section--hero, [data-moment]), html footer.closing { min-height: 0; }
+  html main > :is(section, .section) > .wrap > .fill { flex: 0 0 auto; }
+}
+@media (max-width: 639px) { :root { --padt: 80px; --padb: 40px; } }
+/* the free SEO check breathes: a soft ring leaves its Free chip every few seconds */
+@media (prefers-reduced-motion: no-preference) {
+  .btn--seo > .btn__free { position: relative; animation: seo-breathe 3.2s cubic-bezier(.4, 0, .2, 1) infinite; }
+  @keyframes seo-breathe {
+    0% { box-shadow: 0 0 0 0 rgb(247 147 26 / .55); }
+    60%, 100% { box-shadow: 0 0 0 10px rgb(247 147 26 / 0); }
+  }
+}
 
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://pastatrade101.com/#website","url":"https://pastatrade101.com/","name":"Pastory Joseph","inLanguage":"en","publisher":{"@id":"https://pastatrade101.com/#person"}},{"@type":"Person","@id":"https://pastatrade101.com/#person","name":"Pastory Joseph","url":"https://pastatrade101.com/","image":"https://pastatrade101.com/media/portrait.jpg","jobTitle":"Website designer and developer","telephone":"+255752093014","knowsLanguage":["en","sw"],"address":[{"@type":"PostalAddress","addressLocality":"Dodoma","addressCountry":"TZ"},{"@type":"PostalAddress","addressLocality":"Arusha","addressCountry":"TZ"}],"workLocation":[{"@type":"City","name":"Dodoma","address":{"@type":"PostalAddress","addressLocality":"Dodoma","addressCountry":"TZ"}},{"@type":"City","name":"Arusha","address":{"@type":"PostalAddress","addressLocality":"Arusha","addressCountry":"TZ"}}],"areaServed":[{"@type":"City","name":"Dodoma"},{"@type":"City","name":"Arusha"},{"@type":"Country","name":"Tanzania"}],"knowsAbout":["Website design","Web development","Safari and tour operator websites","Hotel and villa websites","Web apps and dashboards","Technical SEO"]},{"@type":"WebPage","@id":"https://pastatrade101.com/work/zamunda/#webpage","url":"https://pastatrade101.com/work/zamunda/","name":"Zamunda Tours & Safaris: safari booking website by Pastory Joseph","description":"New website and booking platform for a tour operator in Arusha, moved over from Wix with its blog. Live at tanzaniasafari.tours since December 2026.","inLanguage":"en","isPartOf":{"@id":"https://pastatrade101.com/#website"},"author":{"@id":"https://pastatrade101.com/#person"},"breadcrumb":{"@id":"https://pastatrade101.com/work/zamunda/#breadcrumb"},"mainEntity":{"@id":"https://pastatrade101.com/work/zamunda/#work"}},{"@type":"BreadcrumbList","@id":"https://pastatrade101.com/work/zamunda/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://pastatrade101.com/"},{"@type":"ListItem","position":2,"name":"Website redesign","item":"https://pastatrade101.com/website-redesign/"},{"@type":"ListItem","position":3,"name":"Zamunda Tours & Safaris","item":"https://pastatrade101.com/work/zamunda/"}]}]}</script>
@@ -367,7 +384,6 @@ html.m-rv [data-rv]:not(.is-rv) { opacity: 0; }
     <nav class="nav__links" aria-label="Main">
       <div class="nav__item"><a class="nav__link" href="../../#work">Work</a></div>
       <div class="nav__item"><a class="nav__link" href="../../#services">Services</a></div>
-      <div class="nav__item"><a class="nav__link" href="../../work/pastatrade101/">Pastatrade101</a></div>
       <div class="nav__item"><a class="nav__link" href="../../about/">About</a></div>
     </nav>
     <div class="nav__actions">
@@ -438,7 +454,7 @@ html.m-rv [data-rv]:not(.is-rv) { opacity: 0; }
         <div class="frame frame--photo frame--shot browser span-6" data-host="tanzaniasafari.tours"><img class="frame__img" src="../../media/shots/zm-blog.jpg" alt="Zamunda Tanzania safari travel guide, the blog" width="1600" height="1000" loading="lazy"></div>
         <div class="frame frame--photo frame--shot browser span-6" data-host="tanzaniasafari.tours"><img class="frame__img" src="../../media/shots/zm-destinations.jpg" alt="Zamunda destinations page with a cheetah in long grass" width="1600" height="1000" loading="lazy"></div>
       </div>
-      <p class="next-link"><a class="link" href="../../website-redesign/">Read about website redesign and migration</a><a class="link" href="../../safari-website-design/">Read about safari website design</a><a class="link" href="../../work/pastatrade101/">Similar work: Pastatrade101</a><a class="link" href="../../work/pazuri/">Next project: Kilimanjaro Pazuri</a></p>
+      <p class="next-link"><a class="link" href="../../website-redesign/">Read about website redesign and migration</a><a class="link" href="../../safari-website-design/">Read about safari website design</a><a class="link" href="../../work/zuvoyra/">Similar work: Zuvoyra</a><a class="link" href="../../work/pazuri/">Next project: Kilimanjaro Pazuri</a></p>
     </div>
   </section>
 </main>
@@ -460,8 +476,8 @@ html.m-rv [data-rv]:not(.is-rv) { opacity: 0; }
           <p class="footer__lede">Websites and web apps, built in Tanzania.</p>
         </div>
         <div class="span-3 footer__col"><h3>Services</h3><ul><li><a href="../../safari-website-design/">Safari and tour operator websites</a></li><li><a href="../../hotel-website-design/">Hotel, lodge and villa websites</a></li><li><a href="../../web-app-development/">Custom web apps and dashboards</a></li><li><a href="../../website-redesign/">Website redesign and migration</a></li><li><a href="../../industries/">Websites by industry</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Work</h3><ul><li><a href="../../work/pastatrade101/">Pastatrade101</a></li><li><a href="../../work/seo-check/">SEO Check</a></li><li><a href="../../work/goldfinch/">Goldfinch Adventures</a></li><li><a href="../../work/zuvoyra/">Zuvoyra</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>More work</h3><ul><li><a href="../../work/key2africa/">Key2Africa Safaris</a></li><li><a href="../../work/emnel/">Emnel Adventures</a></li><li><a href="../../work/zamunda/">Zamunda Tours &amp; Safaris</a></li><li><a href="../../work/pazuri/">Kilimanjaro Pazuri</a></li><li><a href="../../work/makutano-sites/">Makutano Sites</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Work</h3><ul><li><a href="../../work/seo-check/">SEO Check</a></li><li><a href="../../work/goldfinch/">Goldfinch Adventures</a></li><li><a href="../../work/zuvoyra/">Zuvoyra</a></li><li><a href="../../work/key2africa/">Key2Africa Safaris</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>More work</h3><ul><li><a href="../../work/emnel/">Emnel Adventures</a></li><li><a href="../../work/zamunda/">Zamunda Tours &amp; Safaris</a></li><li><a href="../../work/pazuri/">Kilimanjaro Pazuri</a></li><li><a href="../../work/makutano-sites/">Makutano Sites</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Pages</h3><ul><li><a href="../../#prices">Website prices</a></li><li><a href="../../#questions">Questions</a></li><li><a href="../../about/">About</a></li></ul></div>
       </div>
       <div class="footer__legal">
@@ -473,7 +489,7 @@ html.m-rv [data-rv]:not(.is-rv) { opacity: 0; }
   </div>
 </footer>
 <script type="module" src="../../assets/system.js"></script>
-<script type="module" src="../../assets/motion/motion.js"></script>
+<script type="module" src="../../assets/motion/motion.js?v=9805b935"></script>
 <script type="module" src="../../assets/layout/layout.js"></script>
 <script type="module" src="../../assets/reveal.js?v=f8b10255"></script>
 </body>

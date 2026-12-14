@@ -50,7 +50,6 @@ const shot = (p, src, kind) => `${p}media/shots/${src}${kind === 'hero' ? '-hero
 
 // two phone screenshots per case study (390x844 captures of the live pages, 600x1299)
 const PHONES = {
-  pastatrade101: [['pt-home-m', 'Pastatrade101 home page on a phone'], ['pt-pricing-m', 'Pastatrade101 membership plans on a phone']],
   'seo-check': [['sc-home-m', 'SEO Check start page on a phone'], ['sc-report-m', 'SEO Check report on a phone']],
   goldfinch: [['gf-home-m', 'Goldfinch Adventures home page on a phone'], ['gf-plan-m', 'Goldfinch Adventures trip planner on a phone']],
   zuvoyra: [['zv-home-m', 'Zuvoyra home page on a phone'], ['zv-planner-m', 'Zuvoyra safari trip planner on a phone']],
@@ -130,7 +129,22 @@ const crumbsNav = (p, crumbs) => (crumbs.length ? `<nav class="crumbs" aria-labe
   ? `<li><span aria-current="page">${esc(name)}</span></li>` : `<li><a href="${p}${href}">${esc(name)}</a></li>`)).join('')}</ol></nav>` : '');
 // a block waiting for its entrance (tools/reveal.js adds html.m-rv only when it will run them)
 const REVEAL_CSS = `html.m-rv [data-rv]:not(.is-rv) { opacity: 0; }
-@media print { html.m-rv [data-rv] { opacity: 1 !important; } }`;
+@media print { html.m-rv [data-rv] { opacity: 1 !important; } }
+/* a phone or a tablet: every section as tall as its words and pictures, no empty screen under a short
+   list (the owner asked, 14 Dec 2026); the moments keep the heights they pin to */
+@media (max-width: 1023px) {
+  html main > :is(section, .section):not(.hero, .section--hero, [data-moment]), html footer.closing { min-height: 0; }
+  html main > :is(section, .section) > .wrap > .fill { flex: 0 0 auto; }
+}
+@media (max-width: 639px) { :root { --padt: 80px; --padb: 40px; } }
+/* the free SEO check breathes: a soft ring leaves its Free chip every few seconds */
+@media (prefers-reduced-motion: no-preference) {
+  .btn--seo > .btn__free { position: relative; animation: seo-breathe 3.2s cubic-bezier(.4, 0, .2, 1) infinite; }
+  @keyframes seo-breathe {
+    0% { box-shadow: 0 0 0 0 rgb(247 147 26 / .55); }
+    60%, 100% { box-shadow: 0 0 0 10px rgb(247 147 26 / 0); }
+  }
+}`;
 const CRUMBS_CSS = `
 .crumbs { margin-bottom: var(--s-5); font-size: var(--t-small, 0.875rem); line-height: 1.4; color: var(--muted); }
 .crumbs ol { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-2); margin: 0; padding: 0; list-style: none; }
@@ -154,7 +168,6 @@ const LINK_TARGETS = [
   ['work/emnel/', ['Emnel Adventures', 'Emnel']],
   ['work/zamunda/', ['Zamunda Tours &amp; Safaris', 'Zamunda']],
   ['work/pazuri/', ['Kilimanjaro Pazuri', 'Pazuri']],
-  ['work/pastatrade101/', ['Pastatrade101']],
   ['work/seo-check/', ['SEO Check']],
   ['work/makutano-sites/', ['Makutano Sites']],
   ['safari-website-design/#planners', ['trip planners', 'trip planner', 'quote planners', 'quote planner'], true],
@@ -229,7 +242,7 @@ const workLd = (x) => {
   const client = (x.facts.find(([k]) => k === 'Client') || [])[1];
   return ld(x.own
     ? { '@type': 'WebApplication', '@id': `${url}#work`, name: x.name, description: x.lead, url: x.url, mainEntityOfPage: url, operatingSystem: 'Web',
-      applicationCategory: x.slug === 'pastatrade101' ? 'FinanceApplication' : 'BusinessApplication', creator: { '@id': PERSON_ID }, ...image,
+      applicationCategory: 'BusinessApplication', creator: { '@id': PERSON_ID }, ...image,
       ...(/\bfree\b/i.test(x.lead) ? { offers: { '@type': 'Offer', price: 0, priceCurrency: 'TZS' } } : {}) }
     : { '@type': 'CreativeWork', '@id': `${url}#work`, name: `${x.name}: ${x.kind}`, headline: x.h1, description: x.lead, url, genre: x.kind,
       creator: { '@id': PERSON_ID }, about: { '@type': 'Organization', name: client || x.name, url: x.url }, ...image });
@@ -277,7 +290,7 @@ function head({ p, title, description, page = '', moments = [], css = '', jsonld
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${p}assets/system.css">
 <link rel="stylesheet" href="${p}assets/ui/cards.css">
-<link rel="stylesheet" href="${p}assets/motion/motion.css">
+<link rel="stylesheet" href="${p}${busted('assets/motion/motion.css')}">
 <link rel="stylesheet" href="${p}assets/layout/layout.css">
 <link rel="stylesheet" href="${p}assets/icons/icon.css">
 <style>
@@ -296,7 +309,9 @@ function head({ p, title, description, page = '', moments = [], css = '', jsonld
   --ly-scale: 1;
 }
 </style>
-<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),900)</script>
+<link rel="modulepreload" href="${p}assets/system.js">
+<link rel="modulepreload" href="${p}${busted('assets/motion/motion.js')}">
 ${moments.length ? `<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 <link rel="modulepreload" href="${p}assets/moments/moments.js">
 <link rel="modulepreload" href="${p}assets/moments/lib.js">
@@ -372,7 +387,7 @@ html[data-buttons="pill"] .btn--wa { padding-inline: 6px 22px; gap: 12px; }
 .tile__media.browser img { transition: transform 600ms var(--ease); }
 /* the dark band's chapters stage is one window too: the bar over the stacked pages */
 main [data-moment="photo-chapters"].is-live .mo-ph__stage { --bh: 30px; --chrome: color-mix(in srgb, var(--surface) 70%, var(--bg)); --dot: color-mix(in srgb, var(--ink) 22%, transparent); border-radius: var(--r-md); }
-main [data-moment="photo-chapters"].is-live .mo-ph__stage::after { content: "app.pastatrade101.com"; }
+main [data-moment="photo-chapters"].is-live .mo-ph__stage::after { content: attr(data-host); }
 main [data-moment="photo-chapters"].is-live .mo-ph__stage > .mo-ph__pic { inset: var(--bh) 0 0 0; }
 [data-moment="photo-chapters"] .mo-ph__pic { border-radius: var(--r-md); }
 /* its chapter card: a card of its own over the window on a tablet and a phone; on a desktop the words take
@@ -602,7 +617,6 @@ function nav(p, current) {
     <nav class="nav__links" aria-label="Main">
       ${item(`${p}#work`, 'Work', 'work')}
       ${item(`${p}#services`, 'Services', 'services')}
-      ${item(`${p}work/pastatrade101/`, 'Pastatrade101', 'pastatrade101')}
       ${item(`${p}about/`, 'About', 'about')}
     </nav>
     <div class="nav__actions">
@@ -654,7 +668,7 @@ function footer(p, { closeH = 'Request a quote for your website', closeLine = 'S
 
 function scripts(p) {
   return `<script type="module" src="${p}assets/system.js"></script>
-<script type="module" src="${p}assets/motion/motion.js"></script>
+<script type="module" src="${p}${busted('assets/motion/motion.js')}"></script>
 <script type="module" src="${p}assets/layout/layout.js"></script>
 <script type="module" src="${p}${busted('assets/reveal.js')}"></script>
 </body>
@@ -693,7 +707,7 @@ const LOGO_PAD = ['key2africa', 'emnel'];
 // my own platform carries the portfolio's mark (the user's ask, 11 Dec), an SVG; the clients' icons are PNGs
 const logoFile = (id) => `media/logos/${id}.${id === 'pastory-joseph' ? 'svg' : 'png'}`;
 // every logo opens its project's page on this site (the user's ask, 11 Dec)
-const logoProject = (id) => projects.find((x) => x.slug === (id === 'pastory-joseph' ? 'pastatrade101' : id));
+const logoProject = (id) => projects.find((x) => x.slug === (id === 'pastory-joseph' ? 'seo-check' : id));
 // the hero's client dock: [project slug, the short name under its icon]; each opens that client's case study
 const DOCK = [['goldfinch', 'Goldfinch'], ['zuvoyra', 'Zuvoyra'], ['key2africa', 'Key2Africa'], ['zamunda', 'Zamunda'], ['emnel', 'Emnel'], ['pazuri', 'Pazuri']];
 const dock = (p) => `<ul class="pt-dock" aria-label="Clients">${DOCK.map(([slug, short], i) => `
@@ -707,6 +721,7 @@ const homeCss = `
    the wrap keeps the page's left line, so the words and the reel line up with the logo and the quote button */
 main > .hero.hero--portrait { overflow-x: clip; padding: var(--nav) 0 var(--bar); }
 .hero--portrait > .wrap { row-gap: 0; }
+.hero--portrait .pt-card { overflow: clip; }   /* not a scroll box: a focused button or find-in-page cannot slide the portrait under the nav */
 .hero--portrait .pt-card { margin-inline: calc((100% - 100vw) / 2); --edge: max(var(--gut), (100% - var(--container)) / 2); }
 .hero--portrait .hero__media > picture > img.pt-card__pic { object-position: 100% 16%; }
 .pt-card__copy { position: relative; z-index: 2; height: 100%; box-sizing: border-box; width: 58%;
@@ -747,6 +762,7 @@ main > .hero.hero--portrait { overflow-x: clip; padding: var(--nav) 0 var(--bar)
 .btn--seo { gap: 10px; padding-left: 8px; }
 .btn--seo > .btn__free { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 999px; background: var(--brand-orange); color: #12151b; font-size: var(--t-small); font-weight: 600; letter-spacing: .01em; }
 .btn--seo > .out { width: 11px; height: 11px; opacity: .8; }
+.btn--seo > .seo-short { display: none; }
 .pt-card__facts { display: flex; margin: 0; width: fit-content; }
 .pt-card__facts > div { display: grid; gap: 2px; padding-inline: 24px; border-left: 1px solid rgb(255 255 255 / .22); }
 .pt-card__facts > div:first-child { padding-left: 0; border-left: 0; }
@@ -788,13 +804,24 @@ main > .hero.hero--portrait { overflow-x: clip; padding: var(--nav) 0 var(--bar)
   .pt-reel__label small { display: none; }
   .pt-reel__disc { width: 36px; height: 36px; margin: 0; }
 }
-/* a phone: the portrait keeps its size and the words start under the face, the card growing with the dock
-   (two rows of three) */
+/* a phone: the portrait keeps its size and the words start under the face; the dock is one row of six */
 @media (max-width: 639px) {
   .hero--portrait .hero__media > picture > img.pt-card__pic { height: 118vw; /* fades sooner: the headline sits over the white collar */
     -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 44%, rgb(0 0 0 / .42) 62%, transparent 92%); mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 44%, rgb(0 0 0 / .42) 62%, transparent 92%); }
   .pt-card__copy { padding-top: 81vw; }
-  .pt-dock { display: grid; grid-template-columns: repeat(3, max-content); gap: 16px 28px; }
+  /* the two actions side by side (the SEO one says "SEO check"), then the six clients on one line */
+  .pt-card__words { gap: var(--s-6); }
+  .pt-card__words > .btn-row { flex-direction: row; flex-wrap: wrap; align-items: stretch; gap: 10px; }
+  .pt-card__words > .btn-row > .btn { flex: 1 1 auto; width: auto; min-width: 0; justify-content: center; font-size: 15px; padding-inline: 14px; }
+  .pt-card__words > .btn-row > .btn--primary > .m-arrow { display: none; }   /* side by side there is no room for the disc */
+  .pt-card__words > .btn-row > .btn--seo { gap: 8px; padding-left: 6px; }
+  .pt-card__words > .btn-row > .btn--seo > .btn__free { height: 24px; padding: 0 8px; }
+  .btn--seo > .seo-long { display: none; }
+  .btn--seo > .seo-short { display: inline; }
+  .pt-dock { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px 4px; margin-top: var(--s-2); }
+  .pt-dock > li { display: grid; justify-items: center; }
+  .pt-dock a { gap: 6px; font-size: clamp(10px, 2.9vw, 12px); }
+  .pt-dock__logo { width: clamp(36px, 11vw, 44px); height: clamp(36px, 11vw, 44px); border-radius: 12px; }
 }
 /* a short tablet (768x1024): the portrait moves up so the headline starts under the chin */
 @media (min-width: 640px) and (max-width: 1023px) and (max-height: 1100px) {
@@ -874,12 +901,6 @@ function home() {
   const app = projects.find((x) => x.app);
   const seo = projects.find((x) => x.slug === 'seo-check');
   const tiles = clients.map((x) => tile(p, x));
-  const chapters = [
-    ['pt-home', 'Pastatrade101 home page: crypto market intelligence in English and Kiswahili', 'One read of the market, in two languages', 'Bitcoin risk, altcoin strength, macro and sentiment on one page, in English or Kiswahili.'],
-    ['pt-methodology', 'Pastatrade101 methodology page listing the principles behind every model', 'Every model explained in public', 'Each score has a page: what it measures, the data behind it and where it stops.'],
-    ['pt-insights', 'Pastatrade101 market insights page with daily and weekly reports', 'Reports every day, week and month', 'Members get the full reports; the public insights run on the same data.'],
-    ['pt-pricing', 'Pastatrade101 membership plans: Free, Mid and Premium in Tanzanian shillings', 'Plans paid in shillings', 'Free, Mid and Premium plans with Snippe checkout and Google sign-in.'],
-  ];
   // what I build: each row opens its service page, the window shows a page built that way
   const label = Object.fromEntries([...services, industryPage].map((s) => [s.slug, s.label]));
   const kinds = [
@@ -887,18 +908,18 @@ function home() {
     { key: 'planner', src: 'k2a-plan', host: 'key2africasafaris.com', alt: 'Key2Africa trip planner choosing destination countries', href: 'safari-website-design/#planners', name: 'Trip planners and quote forms', line: 'Step-by-step planners that send the whole trip brief to your team.', who: 'Key2Africa, Emnel', logos: ['key2africa', 'emnel'] },
     { key: 'villa', src: 'pz-rooms', host: 'kilimanjaropazurivilla.com', alt: 'Kilimanjaro Pazuri rooms and rates page', href: 'hotel-website-design/', name: label['hotel-website-design'], line: 'Room pages with nightly rates, a gallery and an enquiry inbox.', who: 'Kilimanjaro Pazuri', logos: ['pazuri'] },
     { key: 'blog', src: 'zm-blog', host: 'tanzaniasafari.tours', alt: 'Zamunda safari travel guide blog', href: 'website-redesign/', name: label['website-redesign'], line: 'Old pages and blog posts carried over from Wix, then edited in your own admin.', who: 'Zamunda', logos: ['zamunda'] },
-    { key: 'apps', src: 'pt-insights', host: 'app.pastatrade101.com', alt: 'Pastatrade101 market insights page with daily and weekly reports', href: 'web-app-development/', name: label['web-app-development'], line: 'Sign-in, paid plans, member reports and dashboards over your own data.', who: 'Pastatrade101, SEO Check', logos: ['pastory-joseph'] },
+    { key: 'apps', src: 'sc-report', host: 'seo.pastatrade101.com', alt: 'SEO Check report for pastatrade101.com: Technical SEO Health 99 out of 100, Strong foundation', href: 'web-app-development/', name: label['web-app-development'], line: 'Dashboards over your own data, staff sign-in, reports and an admin your team runs.', who: 'SEO Check, Makutano Sites', logos: ['pastory-joseph'] },
   ];
   const jsonld = ld({ '@graph': [
     { '@type': 'FAQPage', '@id': `${SITE}/#questions`, mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: plain(a) } })) },
   ] });
-  const html = `${head({ p, title: `Website design and development in Tanzania · ${person.name}`, page: '', description: HOME_DESCRIPTION, moments: ['photo-chapters', 'word-highlight'], css: `${peekHosts('services', kinds)}
+  const html = `${head({ p, title: `Website design and development in Tanzania · ${person.name}`, page: '', description: HOME_DESCRIPTION, moments: ['word-highlight'], css: `${peekHosts('services', kinds)}
 ${homeCss}`, jsonld })}
 <body>
 <!-- type: service
      deal: hero film, nav nav-centre, close close-type, footer footer-columns (footer-visit re-dealt: no address),
      rhythm dark-band, buttons arrow, mark arc
-     moments: photo-chapters (#pastatrade), word-highlight (#about)
+     moments: word-highlight (#about)
      restyle 4 Dec: hero portrait (the suit photograph) on a dark card, pill buttons, pill nav -->
 ${nav(p, '')}
 
@@ -911,7 +932,7 @@ ${nav(p, '')}
           <div class="pt-card__words">
             <h1 id="hero-h">Web designer and developer in <em>Tanzania</em></h1>
             <p class="hero__lead">I’m ${esc(person.name)}. I build websites and web apps with trip planners, quote forms and their own admin.</p>
-            <div class="btn-row"><a class="btn btn--primary" href="contact/#quote">${MAIN}${arrow}</a><a class="btn btn--secondary" href="#work">See the work</a><a class="btn btn--secondary btn--seo" href="${seo.url}" target="_blank" rel="noopener" aria-label="Free: check your site’s SEO with ${esc(seo.name)} (opens ${esc(seo.host)})"><span class="btn__free" aria-hidden="true">Free</span>Check your site’s SEO${OUT}</a></div>
+            <div class="btn-row"><a class="btn btn--primary" href="contact/#quote">${MAIN}${arrow}</a><a class="btn btn--secondary btn--seo" href="${seo.url}" target="_blank" rel="noopener" aria-label="Free: check your site’s SEO with ${esc(seo.name)} (opens ${esc(seo.host)})"><span class="btn__free" aria-hidden="true">Free</span><span class="seo-long">Check your site’s SEO</span><span class="seo-short" aria-hidden="true">SEO check</span>${OUT}</a></div>
             ${dock(p)}
           </div>
           <dl class="pt-card__facts">
@@ -961,18 +982,6 @@ ${nav(p, '')}
     </div>
   </section>
 
-  <section class="section ground-inverse" id="pastatrade" data-moment="photo-chapters" aria-labelledby="pastatrade-h">
-    <div class="wrap mo-ph">
-      <div class="mo-ph__head"><h2 id="pastatrade-h">Pastatrade101, my own analytics platform</h2><p>A crypto market platform I designed, built and run, from the data pipeline to the checkout.</p><p class="pt-links"><a class="link" href="work/pastatrade101/">Read the case study</a>${liveLink(projects[0])}</p></div>
-      <ol class="mo-ph__list">${chapters.map(([src, alt, h, t]) => `
-        <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="${shot(p, src, true)}" alt="${esc(alt)}" width="1600" height="2000"></figure>
-          <h3>${esc(h)}</h3>
-          <p>${esc(t)}</p>
-        </li>`).join('')}
-      </ol>
-    </div>
-  </section>
 
   <section class="section" id="seo-check" aria-labelledby="seo-check-h">
     <div class="wrap">
@@ -1066,7 +1075,6 @@ ${scripts(p)}`;
 /* ------------------------------------------------------------------ case studies */
 // a phone: #built grows with its content; two projects need a nudge to stay one or two whole screens
 const CASE_PHONE_CSS = {
-  pastatrade101: '@media (max-width: 639px) { #built > .wrap { row-gap: var(--s-5); } #built .develop { aspect-ratio: 16 / 9; margin-top: var(--s-4); } #built .phone { aspect-ratio: 390 / 520; } }',
   emnel: '@media (max-width: 639px) { #built { --hm: 2; } }',
 };
 function caseStudy(x, i) {
@@ -1076,7 +1084,7 @@ function caseStudy(x, i) {
   const html = `${head({ p, title: `${x.name}: ${x.kind} by ${person.name}`, description: x.description || x.lead, page: `work/${x.slug}/`, moments: ['picture-develops'], css: CASE_PHONE_CSS[x.slug] || '', crumbs, mainId: `${SITE}/work/${x.slug}/#work`, jsonld: workLd(x) })}
 <body>
 <!-- type: service; case study. deal as the home page; hero split (6/6); moment picture-develops (#built) -->
-${nav(p, x.slug === 'pastatrade101' ? 'pastatrade101' : '')}
+${nav(p, '')}
 
 <main id="top">
   <section class="hero hero--split" data-enter aria-labelledby="hero-h">
@@ -1286,7 +1294,7 @@ ${nav(p, 'about')}
       <div class="grid grid--top">
         <ul class="rows span-6">${rowsOf(how, p)}
         </ul>
-        <div class="frame frame--photo frame--shot browser span-6 start-7" data-host="app.pastatrade101.com"><img class="frame__img" src="${shot(p, 'pt-journey')}" alt="Pastatrade101 journey page with ${esc(person.name)}’s story" width="1600" height="1000" loading="lazy"></div>
+        <div class="frame frame--photo frame--shot browser span-6 start-7" data-host="goldfinch-adventures.com"><img class="frame__img" src="${shot(p, 'gf-home')}" alt="Goldfinch Adventures home page with a safari vehicle and the trip search bar" width="1600" height="1000" loading="lazy"></div>
       </div>
     </div>
   </section>
@@ -1300,7 +1308,7 @@ ${nav(p, 'about')}
             <div class="tool-group"><p class="tool-group__name">${esc(name)}</p><div class="ic-chip-row">${ids.map((id) => chip(p, id)).join('')}</div></div>`).join('')}
           </div>
         </div>
-        <div class="span-6 start-7">${phones(p, [['zv-home-m', 'Zuvoyra home page on a phone'], ['pt-home-m', 'Pastatrade101 home page on a phone']])}</div>
+        <div class="span-6 start-7">${phones(p, [['zv-home-m', 'Zuvoyra home page on a phone'], ['sc-report-m', 'SEO Check report on a phone']])}</div>
       </div>
     </div>
   </section>
