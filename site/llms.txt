@@ -21,6 +21,8 @@ Pastory Joseph designs and builds websites and web apps, from the first layout t
 - [Emnel Adventures](https://pastatrade101.com/work/emnel/): private safari website. Website and admin for a safari company planning private Tanzania trips from Arusha, with 45 public pages and a four-step quote planner. Live: https://www.emneladventures.com
 - [Zamunda Tours & Safaris](https://pastatrade101.com/work/zamunda/): safari booking website. New website and booking platform for a tour operator in Arusha, moved over from Wix with its blog. Live at tanzaniasafari.tours since December 2026. Live: https://www.tanzaniasafari.tours
 - [Kilimanjaro Pazuri](https://pastatrade101.com/work/pazuri/): boutique villa website. Website and booking backend for a boutique villa in Moshi: six room pages with rates, a gallery, and booking enquiries that land in the owner’s inbox. Live: https://kilimanjaropazurivilla.com
+- [Kstar International](https://pastatrade101.com/work/kstar/): organisation website. Website for Kstar International: creativity, sports and music programmes, two partner organisations and an event page with a live countdown. Live: https://kstar.co.tz
+- [SmartClass](https://pastatrade101.com/work/smartclass/): online learning platform. SmartClass: lessons, AI quizzes and practice on the Tanzanian syllabus or Cambridge, Standard One to Form Four, with a parent dashboard. Live: https://smartclass.co.tz
 - [Makutano Sites](https://pastatrade101.com/work/makutano-sites/): mobile app for tour companies. An iPhone app for tour companies on Makutano. It reads the website’s CMS through its API, so a new enquiry or email is in the app as soon as the website has it. Live: https://apps.apple.com/app/id6844922723
 
 ## Prices

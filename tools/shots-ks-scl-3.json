@@ -1,0 +1,22 @@
+[
+{
+"name": "scl-home",
+"url": "https://smartclass.co.tz/home",
+"run": "const st = document.createElement('style'); st.textContent = 'iframe[src*=\"youtube\"] { opacity: 0 !important; }'; document.head.append(st); document.querySelectorAll('iframe[src*=\"youtube\"]').forEach((f) => { const b = f.parentElement; b.style.background = 'url(https://i.ytimg.com/vi/EAQN6j8daiA/maxresdefault.jpg) center / cover no-repeat'; }); new Promise((r) => setTimeout(r, 2500))"
+},
+{
+"name": "scl-home-hero",
+"url": "https://smartclass.co.tz/home",
+"tallH": 2880,
+"run": "const st = document.createElement('style'); st.textContent = 'iframe[src*=\"youtube\"] { opacity: 0 !important; }'; document.head.append(st); document.querySelectorAll('iframe[src*=\"youtube\"]').forEach((f) => { const b = f.parentElement; b.style.background = 'url(https://i.ytimg.com/vi/EAQN6j8daiA/maxresdefault.jpg) center / cover no-repeat'; }); new Promise((r) => setTimeout(r, 2500))"
+},
+{
+"name": "scl-home-m",
+"url": "https://smartclass.co.tz/home",
+"w": 390,
+"h": 844,
+"dpr": 3,
+"mobile": true,
+"run": "const st = document.createElement('style'); st.textContent = 'iframe[src*=\"youtube\"] { opacity: 0 !important; }'; document.head.append(st); document.querySelectorAll('iframe[src*=\"youtube\"]').forEach((f) => { const b = f.parentElement; b.style.background = 'url(https://i.ytimg.com/vi/EAQN6j8daiA/maxresdefault.jpg) center / cover no-repeat'; }); new Promise((r) => setTimeout(r, 2500))"
+}
+]

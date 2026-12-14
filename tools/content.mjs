@@ -247,6 +247,76 @@ export const projects = [
     ],
   },
   {
+    // a client site, added 14 Dec 2026 (the owner's ask). Facts from its repo (~/Desktop/kstar-website) and the live site.
+    more: true,
+    slug: 'kstar',
+    name: 'Kstar International',
+    kind: 'organisation website',
+    h1: 'Kstar International, a website for a talent organisation',
+    lead: 'Website for an organisation that runs creativity, sports and music programmes, with pages for its two partner organisations and its rap competition.',
+    description: 'Website for Kstar International: creativity, sports and music programmes, two partner organisations and an event page with a live countdown.',
+    url: 'https://kstar.co.tz',
+    host: 'kstar.co.tz',
+    status: 'Live',
+    facts: [['Client', 'Kstar International'], ['Built with', 'SvelteKit, Tailwind CSS'], ['Year', '2026']],
+    card: 'Programmes, two partner organisations and an event page with a live countdown.',
+    hero: { src: 'ks-home', alt: 'Kstar International home page: Turning Passion Into Possibility, with the team holding rap competition posters' },
+    featuresH: 'What I built for Kstar',
+    featuresLead: 'A SvelteKit website in three parts: the site, a shared design system, and every word of copy kept as typed data.',
+    features: [
+      ['Three departments, two organisations', 'Creativity, sports and music each have a page; Kstar Malezi Foundation and ClickData Tanzania keep their own colour.'],
+      ['An event page with a countdown', 'The KSTAR Rap Competition 2026: date, venue, prize, how to take part, and a live countdown to the night.'],
+      ['Dark and light themes', 'Deep navy by default, with a light theme one click away in the header.'],
+      ['Forms that reach the team', 'Contact and Get Involved forms check every field, turn away spam bots and send each message by email.'],
+      ['Pages built ahead of time', 'Every page is prerendered for speed; only the two form pages run on the server.'],
+    ],
+    tools: ['svelte-kit', 'typescript', 'tailwindcss', 'docker'],
+    develop: { src: 'ks-rap', alt: 'KSTAR Rap Competition 2026 page: win TSh 5 million, 18 December in Dodoma, with a countdown' },
+    pairH: 'Two organisations, one design system',
+    pairLead: 'Kstar Malezi Foundation in orange and ClickData Tanzania in teal, each with its own pages on the same site.',
+    pair: [
+      { src: 'ks-foundation', alt: 'Kstar Malezi Foundation page: Every Gift Deserves the Opportunity to Grow, with orange buttons' },
+      { src: 'ks-clickdata', alt: 'ClickData Tanzania page: Turning Data Into Decisions That Matter, with teal buttons' },
+    ],
+  },
+  {
+    // a Makutano Digital product, added 14 Dec 2026 (the owner's ask). Facts from its repo
+    // (~/Desktop/Makutano-Digital/smartclass) and the live site. Not claimed: the live counters (quizzes, students).
+    more: true,
+    slug: 'smartclass',
+    name: 'SmartClass',
+    kind: 'online learning platform',
+    h1: 'SmartClass, an online learning platform',
+    lead: 'Lessons, AI quizzes and practice on the Tanzanian syllabus or Cambridge, from Standard One to Form Four, with a dashboard where parents follow every child.',
+    description: 'SmartClass: lessons, AI quizzes and practice on the Tanzanian syllabus or Cambridge, Standard One to Form Four, with a parent dashboard.',
+    url: 'https://smartclass.co.tz',
+    host: 'smartclass.co.tz',
+    status: 'Live',
+    // the SOMA KIJANJA film on YouTube, the one the site plays on its home page (the owner's ask, 14 Dec)
+    video: { url: 'https://youtu.be/EAQN6j8daiA', label: 'Watch the video' },
+    facts: [['Product of', 'Makutano Digital'], ['Built with', 'Next.js, Firebase'], ['Year', '2026']],
+    card: 'Two curricula, AI quizzes on six levels of thinking and a parent dashboard.',
+    hero: { src: 'scl-home', alt: 'SmartClass home page: Clear lessons. Daily practice. Exam-ready.' },
+    featuresH: 'What I built for SmartClass',
+    featuresLead: 'A Next.js web app on Firebase, with Google’s Genkit behind the AI quizzes, and an admin of 20 pages for the team.',
+    features: [
+      ['Two curricula, one app', 'The Tanzanian syllabus from Standard I to Form IV, or Cambridge Stages 1 to 9; every quiz follows the one chosen.'],
+      ['AI quizzes on six levels', 'Fresh questions on every topic, climbing six levels of thinking; each level opens only after steady work.'],
+      ['Early years, spoken aloud', 'Five worlds of play for Standard I to III, every instruction read out in English or Kiswahili.'],
+      ['Missions and rewards', 'Parents set a goal and a reward; progress counts from real work, with an alert the moment it is done.'],
+      ['Parents and schools', 'One parent account for all their children; schools see gains from baseline to endline on their own dashboard.'],
+      ['Admin with 20 pages', 'Users, schools, exams, curriculum notes, plans, SMS, revenue and reports, run by the SmartClass team.'],
+    ],
+    tools: ['nextjs', 'react', 'typescript', 'firebase', 'tailwindcss'],
+    develop: { src: 'scl-levels', alt: 'SmartClass AI quiz levels: six levels of thinking, from Remembering to Creating, with what it takes to pass each' },
+    pairH: 'Curricula and missions',
+    pairLead: 'The two curricula a family can choose, and the missions parents set for their children.',
+    pair: [
+      { src: 'scl-curricula', alt: 'SmartClass curricula: the Tanzanian syllabus from Standard I to Form IV, and Cambridge Stages 1 to 9' },
+      { src: 'scl-missions', alt: 'SmartClass missions: a parent sets five AI quizzes this week with a reward' },
+    ],
+  },
+  {
     // a phone app, not a site: app: true gives it its own page layout (appStudy) and its own home section.
     // Facts from its code (makutano-site-app, 2.0.x) and its App Store listing, checked 11 Dec 2026.
     // Push alerts are Android only for now, so no line here promises an iPhone notification.
@@ -296,5 +366,5 @@ export const toolNames = {
   express: 'Express', fastify: 'Fastify', postgres: 'PostgreSQL', supabase: 'Supabase', docker: 'Docker',
   cloudflare: 'Cloudflare', claude: 'Claude', photoshop: 'Photoshop', 'after-effects': 'After Effects',
   flutter: 'Flutter', python: 'Python', premiere: 'Premiere Pro', indesign: 'InDesign', github: 'GitHub', caddy: 'Caddy',
-  rust: 'Rust', laravel: 'Laravel', react: 'React',
+  rust: 'Rust', laravel: 'Laravel', react: 'React', nextjs: 'Next.js', firebase: 'Firebase',
 };

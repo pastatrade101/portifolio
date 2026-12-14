@@ -1,0 +1,19 @@
+[
+{ "name": "ks-home", "url": "https://kstar.co.tz/" },
+{ "name": "ks-home-hero", "url": "https://kstar.co.tz/", "tallH": 2880 },
+{ "name": "ks-home-m", "url": "https://kstar.co.tz/", "w": 390, "h": 844, "dpr": 3, "mobile": true },
+{ "name": "ks-rap", "url": "https://kstar.co.tz/kstar-rap-2026" },
+{ "name": "ks-rap-tall", "url": "https://kstar.co.tz/kstar-rap-2026", "tallH": 1800 },
+{ "name": "ks-rap-m", "url": "https://kstar.co.tz/kstar-rap-2026", "w": 390, "h": 844, "dpr": 3, "mobile": true },
+{ "name": "ks-orgs", "url": "https://kstar.co.tz/organizations" },
+{ "name": "ks-involved", "url": "https://kstar.co.tz/get-involved" },
+{ "name": "scl-home", "url": "https://smartclass.co.tz/home" },
+{ "name": "scl-home-hero", "url": "https://smartclass.co.tz/home", "tallH": 2880 },
+{ "name": "scl-home-m", "url": "https://smartclass.co.tz/home", "w": 390, "h": 844, "dpr": 3, "mobile": true },
+{ "name": "scl-levels", "url": "https://smartclass.co.tz/home", "selector": "#levels", "offset": 80 },
+{ "name": "scl-levels-tall", "url": "https://smartclass.co.tz/home", "selector": "#levels", "offset": 80, "tallH": 1800 },
+{ "name": "scl-curricula", "url": "https://smartclass.co.tz/home", "selector": "#curricula", "offset": 80 },
+{ "name": "scl-missions", "url": "https://smartclass.co.tz/home", "selector": "#missions", "offset": 80 },
+{ "name": "scl-early", "url": "https://smartclass.co.tz/home", "selector": "#early-learning", "offset": 80 },
+{ "name": "scl-register-m", "url": "https://smartclass.co.tz/register", "w": 390, "h": 844, "dpr": 3, "mobile": true }
+]

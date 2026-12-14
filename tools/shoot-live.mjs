@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Screenshots of live public pages for the portfolio case studies.
 // node tools/shoot-live.mjs tools/shots.json raw-shots
-// Each job: { name, url, w, h, dpr, mobile, full, maxH, tallH, scrollY, selector, clickText, wait, reduced }
+// Each job: { name, url, w, h, dpr, mobile, full, maxH, tallH, scrollY, selector, clickText, wait, reduced, run }
 // clickText: press the first button or link with exactly this text before the shot (a tab, a section)
 // transparent: no page background (alpha PNG); clip: a selector, the shot is that element's box (mockups)
 // tallH: the page from its top, tallH CSS px tall, at the w x h viewport (100vh heroes keep the viewport's height)
@@ -109,6 +109,9 @@ for (const j of jobs) {
     if (y == null) console.warn(j.name, 'selector not found', j.selector);
     else await evaluate(`scrollTo(0, ${y})`);
   } else if (j.scrollY) await evaluate(`scrollTo(0, ${j.scrollY})`);
+  // run: page script before the shot (SmartClass: its YouTube film shows as its own poster, since headless
+  // Chrome cannot play it and leaves a black box)
+  if (j.run) { await evaluate(j.run); await sleep(1500); }
   await sleep(1500);
   removed += await evaluate(CLEAN);
   let shot;
@@ -116,7 +119,9 @@ for (const j of jobs) {
     const r = await evaluate(`(() => { const b = document.querySelector(${JSON.stringify(j.clip)}).getBoundingClientRect(); return { x: b.left + scrollX, y: b.top + scrollY, width: b.width, height: b.height }; })()`);
     shot = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: { ...r, scale: 1 } });
   } else if (j.tallH) {
-    shot = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: { x: 0, y: 0, width: w, height: j.tallH, scale: 1 } });
+    // fromScroll: the tall shot starts where the selector or scrollY left the page, not at its top
+    const y0 = j.fromScroll ? await evaluate('scrollY') : 0;
+    shot = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: { x: 0, y: y0, width: w, height: j.tallH, scale: 1 } });
   } else if (j.full) {
     const H = Math.min(await evaluate('document.documentElement.scrollHeight'), j.maxH || 12000);
     await send('Emulation.setDeviceMetricsOverride', { width: w, height: H, deviceScaleFactor: dpr, mobile });

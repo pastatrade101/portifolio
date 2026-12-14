@@ -1,0 +1,41 @@
+[
+{
+"name": "scl-home",
+"url": "https://smartclass.co.tz/home",
+"run": "document.querySelectorAll('iframe[src*=\"youtube\"]').forEach((f) => { const i = document.createElement('img'); i.src = 'https://i.ytimg.com/vi/EAQN6j8daiA/maxresdefault.jpg'; i.alt = ''; i.style.cssText = 'width:100%;height:100%;object-fit:cover;display:block'; f.replaceWith(i); }); new Promise((r) => setTimeout(r, 2000))"
+},
+{
+"name": "scl-home-hero",
+"url": "https://smartclass.co.tz/home",
+"tallH": 2880,
+"run": "document.querySelectorAll('iframe[src*=\"youtube\"]').forEach((f) => { const i = document.createElement('img'); i.src = 'https://i.ytimg.com/vi/EAQN6j8daiA/maxresdefault.jpg'; i.alt = ''; i.style.cssText = 'width:100%;height:100%;object-fit:cover;display:block'; f.replaceWith(i); }); new Promise((r) => setTimeout(r, 2000))"
+},
+{
+"name": "scl-home-m",
+"url": "https://smartclass.co.tz/home",
+"w": 390,
+"h": 844,
+"dpr": 3,
+"mobile": true,
+"run": "document.querySelectorAll('iframe[src*=\"youtube\"]').forEach((f) => { const i = document.createElement('img'); i.src = 'https://i.ytimg.com/vi/EAQN6j8daiA/maxresdefault.jpg'; i.alt = ''; i.style.cssText = 'width:100%;height:100%;object-fit:cover;display:block'; f.replaceWith(i); }); new Promise((r) => setTimeout(r, 2000))"
+},
+{
+"name": "ks-orgs",
+"url": "https://kstar.co.tz/organizations",
+"scrollY": 640
+},
+{
+"name": "ks-take-part",
+"url": "https://kstar.co.tz/kstar-rap-2026",
+"selector": "#take-part",
+"offset": 90
+},
+{
+"name": "scl-levels-tall",
+"url": "https://smartclass.co.tz/home",
+"selector": "#levels",
+"offset": 80,
+"tallH": 1800,
+"fromScroll": true
+}
+]

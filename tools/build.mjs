@@ -55,6 +55,8 @@ const PHONES = {
   zuvoyra: [['zv-home-m', 'Zuvoyra home page on a phone'], ['zv-planner-m', 'Zuvoyra safari trip planner on a phone']],
   key2africa: [['k2a-home-m', 'Key2Africa Safaris home page on a phone'], ['k2a-plan-m', 'Key2Africa trip planner on a phone']],
   emnel: [['em-home-m', 'Emnel Adventures home page on a phone'], ['em-plan-m', 'Emnel quote planner on a phone']],
+  kstar: [['ks-home-m', 'Kstar International home page on a phone'], ['ks-rap-m', 'KSTAR Rap Competition 2026 page on a phone']],
+  smartclass: [['scl-home-m', 'SmartClass home page on a phone'], ['scl-register-m', 'SmartClass sign-up page on a phone']],
   zamunda: [['zm-home-m', 'Zamunda home page on a phone'], ['zm-safaris-m', 'Zamunda safari tours page on a phone']],
   pazuri: [['pz-home-m', 'Kilimanjaro Pazuri home page on a phone'], ['pz-room-m', 'Kilimanjaro Pazuri room page on a phone']],
 };
@@ -411,40 +413,48 @@ html main [data-moment="photo-chapters"].is-live .mo-ph__panel { background: var
 @media (max-width: 1023px) { .hero-split > .hero-visual.mock { flex: none; height: auto; min-height: 0; } }
 @media (max-width: 639px) { .ic-chip.ic-chip--text { padding-inline: 12px; } }
 /* the work: six client sites in two rows of three, each a window with its name and status under it */
-#work .work-rows { display: grid; row-gap: var(--s-6); }
-#work .tile { gap: var(--s-3); container-type: inline-size; }
-#work .tile__media { aspect-ratio: 16 / 10; }
-#work .tile__head > h3 { font: 500 17px/1.3 var(--font-text); letter-spacing: -0.005em; }
-#work .tile__price { display: inline-flex; align-items: center; gap: 8px; font-size: var(--t-small); color: var(--muted); }
-#work .tile__price::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #2c9a5a; }
-#work .tile__price[data-status="Preview"]::before { background: #c8902a; }
-#work .tile > p { display: none; }
-#work .work-item { display: grid; align-content: start; gap: var(--s-2); min-width: 0; }
-#work .work-item > .link--out { justify-self: start; max-width: 100%; min-width: 0; overflow-wrap: anywhere; font-size: var(--t-small); color: var(--muted); }
-#work .work-item > .link--out:hover { color: var(--ink); }
+:is(#work, #more-work) .work-rows { display: grid; row-gap: var(--s-6); }
+:is(#work, #more-work) .tile { gap: var(--s-3); container-type: inline-size; }
+:is(#work, #more-work) .tile__media { aspect-ratio: 16 / 10; }
+:is(#work, #more-work) .tile__head > h3 { font: 500 17px/1.3 var(--font-text); letter-spacing: -0.005em; }
+:is(#work, #more-work) .tile__price { display: inline-flex; align-items: center; gap: 8px; font-size: var(--t-small); color: var(--muted); }
+:is(#work, #more-work) .tile__price::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #2c9a5a; }
+:is(#work, #more-work) .tile__price[data-status="Preview"]::before { background: #c8902a; }
+:is(#work, #more-work) .tile > p { display: none; }
+:is(#work, #more-work) .work-item { display: grid; align-content: start; gap: var(--s-2); min-width: 0; }
+:is(#work, #more-work) .work-item > .link--out { justify-self: start; max-width: 100%; min-width: 0; overflow-wrap: anywhere; font-size: var(--t-small); color: var(--muted); }
+:is(#work, #more-work) .work-item > .link--out:hover { color: var(--ink); }
 .link--out::after { content: none; }
 .link--out > .out, .btn > .out { width: 11px; height: 11px; flex: none; transition: transform var(--dur) var(--ease); }
 @media (hover: hover) and (pointer: fine) { .link--out:hover > .out, .btn:hover > .out { transform: translate(2px, -2px); } }
 .pt-links { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); }
-@media (min-width: 1024px) { #work .section-head--row > p { flex: 0 0 calc((100% - 11 * var(--gutter)) / 12 * 5 + 4 * var(--gutter)); max-width: none; } }
+/* a case study's film link (SmartClass): a small orange play disc before the words */
+.btn--video { gap: 10px; padding-left: 8px; }
+.btn--video > .btn__play { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--brand-orange); color: #12151b; flex: none; }
+.btn--video > .btn__play > svg { width: 11px; height: 11px; margin-left: 2px; }
+@media (min-width: 1024px) { :is(#work, #more-work) .section-head--row > p { flex: 0 0 calc((100% - 11 * var(--gutter)) / 12 * 5 + 4 * var(--gutter)); max-width: none; } }
 /* a desktop screen holds both rows: the windows stay 16:10 and give way only on a short screen */
-@media (min-width: 1280px) { #work .tile__media { aspect-ratio: auto; height: min(62.5cqw, calc(50svh - 240px)); } }
+@media (min-width: 1280px) { :is(#work, #more-work) .tile__media { aspect-ratio: auto; height: min(62.5cqw, calc(50svh - 240px)); } }
 /* a tablet and a phone: each site as a phone shows it (its 390px capture, from the top), no bar;
    three up on a tablet, two up on a phone (the two rows run as one) */
 @media (max-width: 1023px) {
-  #work .tile__media { aspect-ratio: 390 / 640; }
-  #work .tile__media.browser { --bh: 0px; border-radius: 10px; }
-  #work .tile__media.browser::after { display: none; }
-  #work .grid > .work-item { grid-column: auto / span 4; }
-  #work .tile__head { flex-direction: column; align-items: flex-start; gap: 2px; }
+  :is(#work, #more-work) .tile__media { aspect-ratio: 390 / 640; }
+  :is(#work, #more-work) .tile__media.browser { --bh: 0px; border-radius: 10px; }
+  :is(#work, #more-work) .tile__media.browser::after { display: none; }
+  :is(#work, #more-work) .grid > .work-item { grid-column: auto / span 4; }
+  :is(#work, #more-work) .tile__head { flex-direction: column; align-items: flex-start; gap: 2px; }
 }
 @media (max-width: 639px) {
-  #work .work-rows { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-7) var(--gutter); }
-  #work .tile__media { aspect-ratio: 390 / 700; }
-  #work .work-rows > .grid { display: contents; }
-  #work .grid > .work-item { grid-column: auto; }
-  #work .tile__head > h3 { font-size: 16px; }
+  :is(#work, #more-work) .work-rows { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-7) var(--gutter); }
+  :is(#work, #more-work) .tile__media { aspect-ratio: 390 / 700; }
+  :is(#work, #more-work) .work-rows > .grid { display: contents; }
+  :is(#work, #more-work) .grid > .work-item { grid-column: auto; }
+  :is(#work, #more-work) .tile__head > h3 { font-size: 16px; }
 }
+/* the row beyond safari: two tiles at half width each, taller windows (one row on the screen, not two) */
+@media (min-width: 640px) { #more-work .grid > .work-item { grid-column: auto / span 6; } }
+@media (min-width: 1280px) { #more-work .tile__media { height: min(62.5cqw, calc(100svh - 440px)); } }
+@media (min-width: 640px) and (max-width: 1023px) { #more-work .tile__media { aspect-ratio: 390 / 520; } }
 /* a list beside one window that shows the row's page (data-peek): tall captures on home and the industries
    page, 16:10 ones beside the planners; each window's address follows its picture (peekHosts, per page) */
 :is(#services, #live) .frame--shot { --ratio: 80%; }
@@ -897,7 +907,9 @@ ${APP_CSS}
 function home() {
   const p = '';
   // the clients' sites; my own products (own: true) and the app have their own sections
-  const clients = projects.filter((x) => !x.own && !x.app);
+  const clients = projects.filter((x) => !x.own && !x.app && !x.more);
+  // client work outside tourism (more: true): its own row under the safari grid
+  const moreTiles = projects.filter((x) => x.more).map((x) => tile(p, x));
   const app = projects.find((x) => x.app);
   const seo = projects.find((x) => x.slug === 'seo-check');
   const tiles = clients.map((x) => tile(p, x));
@@ -937,7 +949,7 @@ ${nav(p, '')}
           </div>
           <dl class="pt-card__facts">
             <div><dt>Experience</dt><dd data-m-count>7 years</dd></div>
-            <div><dt>Live sites</dt><dd data-m-count>7</dd></div>
+            <div><dt>Live sites</dt><dd data-m-count>${projects.filter((x) => !x.app).length}</dd></div>
             <div><dt>Websites</dt><dd>${esc(PRICE.business)}</dd></div>
           </dl>
         </div>
@@ -963,6 +975,19 @@ ${nav(p, '')}
         <div class="grid">${tiles.slice(0, 3).join('')}
         </div>
         <div class="grid">${tiles.slice(3).join('')}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="more-work" aria-labelledby="more-work-h">
+    <div class="wrap">
+      <div class="section-head section-head--row">
+        <div><h2 id="more-work-h">Websites and web apps beyond safari</h2></div>
+        <p>A website for a talent organisation and an online learning platform. Both are live; I built them and I keep them running.</p>
+      </div>
+      <div class="work-rows">
+        <div class="grid">${moreTiles.join('')}
         </div>
       </div>
     </div>
@@ -1096,7 +1121,8 @@ ${nav(p, '')}
           <p class="t-lead">${esc(x.lead)}</p>
           <div class="btn-row">
             <a class="btn btn--primary" href="${p}contact/#quote">${MAIN}${arrow}</a>
-            <a class="btn btn--secondary" href="${x.url}" target="_blank" rel="noopener">${esc(x.linkLabel || 'See the live site')}${OUT}</a>
+            <a class="btn btn--secondary" href="${x.url}" target="_blank" rel="noopener">${esc(x.linkLabel || 'See the live site')}${OUT}</a>${x.video ? `
+            <a class="btn btn--secondary btn--video" href="${x.video.url}" target="_blank" rel="noopener" aria-label="Watch the ${esc(x.name)} video on YouTube (opens in a new tab)"><span class="btn__play" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M4.5 2.6v12.8c0 .8.9 1.3 1.6.9l10.3-6.4c.6-.4.6-1.3 0-1.7L6.1 1.7c-.7-.4-1.6.1-1.6.9Z" fill="currentColor"/></svg></span>${esc(x.video.label)}</a>` : ''}
           </div>
           <dl class="hero-facts">${x.facts.map(([k, v]) => `
             <div><dt>${esc(k)}</dt>${factDd(k, v)}</div>`).join('')}
@@ -1416,7 +1442,7 @@ ${nav(p, '')}
             ${waBtn(p)}
           </div>
           <dl class="hero-facts">
-            <div><dt>Live sites</dt><dd data-m-count>7</dd></div>
+            <div><dt>Live sites</dt><dd data-m-count>${projects.filter((x) => !x.app).length}</dd></div>
             <div><dt>Works in</dt><dd>English and Kiswahili</dd></div>
             <div><dt>Based in</dt><dd>Tanzania</dd></div>
           </dl>

@@ -1,6 +1,6 @@
 {
  "/": {
-  "sig": "c29f18830b1dcd676ba8aab10bbe36a7190a6514",
+  "sig": "e257dda9009db9f531411fc7db176f2803481066",
   "date": "2026-12-14"
  },
  "/safari-website-design/": {
@@ -20,7 +20,7 @@
   "date": "2026-12-14"
  },
  "/industries/": {
-  "sig": "ee50cae97ad63a6f5e45cde1b7201d1ded723e37",
+  "sig": "360aa8cc812eb83a52aa5b7c9f606ca9087bb95e",
   "date": "2026-12-14"
  },
  "/work/pastatrade101/": {
@@ -28,7 +28,7 @@
   "date": "2026-12-13"
  },
  "/work/seo-check/": {
-  "sig": "758e9f4cf7f8989891ae190263486d23aa9519d8",
+  "sig": "d912440f5ce922ccb0c261680e26fedb0f4ae761",
   "date": "2026-12-14"
  },
  "/work/goldfinch/": {
@@ -52,11 +52,11 @@
   "date": "2026-12-14"
  },
  "/work/pazuri/": {
-  "sig": "bbcf87374b50788dcb7517ac306869274ab9288b",
-  "date": "2026-12-13"
+  "sig": "f3d37a1d50358645adbc5233fe082b6f53b3b332",
+  "date": "2026-12-14"
  },
  "/work/makutano-sites/": {
-  "sig": "2caeb0f523b4a7f84dd6ee267cfb8e9971dfe3a9",
+  "sig": "abea9bcdf9fd6e02c04ad6a06ae41498cb39336b",
   "date": "2026-12-14"
  },
  "/about/": {
@@ -64,7 +64,15 @@
   "date": "2026-12-14"
  },
  "/contact/": {
-  "sig": "40ac11315590aefee0b6aa259323d0029e1f9e47",
-  "date": "2026-12-13"
+  "sig": "7032e3c7ff4e14d29e5a487a8610852029b23785",
+  "date": "2026-12-14"
+ },
+ "/work/kstar/": {
+  "sig": "5f53dcf8a9d2f7e0f6c04c98f1103495eace6ecf",
+  "date": "2026-12-14"
+ },
+ "/work/smartclass/": {
+  "sig": "1942b3d77f22e3eab2aa1764e7bd3b25bc9791f6",
+  "date": "2026-12-14"
  }
 }
