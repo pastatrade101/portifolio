@@ -1689,17 +1689,42 @@ const reviewCss = `${STARS_CSS}
 .rv__lead[hidden] { display: none; }
 .rv-card { padding: clamp(22px, 4vw, 40px); border-radius: var(--r-lg); background: var(--surface); }
 .rv-card[hidden] { display: none; }
-.rv-form { display: grid; gap: var(--s-6); --field-line: color-mix(in oklab, var(--ink) 30%, transparent); --error: color-mix(in oklab, #d92d20 72%, var(--ink)); }
+.rv-form { display: grid; gap: var(--s-7); counter-reset: rv-step; --indent: 0px;
+  --field-line: color-mix(in oklab, var(--ink) 30%, transparent); --error: color-mix(in oklab, #d92d20 72%, var(--ink)); }
+@media (max-width: 639px) { .rv-form { gap: var(--s-6); } }
+@media (min-width: 640px) { .rv-form { --indent: 44px; } }
 .rv-form .field :is(input, textarea) { border-color: var(--field-line); background: #fff; }
 .rv-form .field :is(input, textarea):focus { border-color: var(--accent); outline: 2px solid color-mix(in oklab, var(--accent) 28%, transparent); outline-offset: 0; }
-.rv-form .field textarea { min-height: 128px; }
-.rv-form .field__hint { margin: 0; font-weight: 400; color: var(--muted); }
+.rv-form .field input[aria-invalid="true"] { border-color: var(--error); }
+.rv-form .field__hint { margin: 0; font-weight: 400; line-height: 1.45; color: var(--muted); }
+/* a step: its number, its title, and what belongs to it set in under the title */
+.rv-group { display: grid; gap: var(--s-2); margin: 0; padding: 0; border: 0; min-width: 0; }
+.rv-group > :not(.rv-step) { margin-left: var(--indent); }
+.rv-step { float: left; width: 100%; display: flex; align-items: center; gap: var(--s-3); padding: 0; margin: 0 0 var(--s-1);
+  font: 600 var(--t-body)/1.3 var(--font-text); color: var(--ink); }
+.rv-step::before { counter-increment: rv-step; content: counter(rv-step); flex: none; display: grid; place-items: center; width: 32px; height: 32px;
+  border-radius: 50%; background: color-mix(in oklab, var(--accent) 16%, var(--bg)); color: color-mix(in oklab, var(--accent) 62%, var(--ink));
+  font: 600 14px/1 var(--font-text); }
+.rv-group > .rv-step + * { clear: both; }
+/* the review box: the words and, at its foot, how many there are */
+.rv-box { display: grid; border: 1px solid var(--field-line); border-radius: var(--r-sm); background: #fff; transition: border-color .12s; }
+.rv-box:focus-within { border-color: var(--accent); outline: 2px solid color-mix(in oklab, var(--accent) 28%, transparent); }
+.rv-box:has(textarea[aria-invalid="true"]) { border-color: var(--error); box-shadow: 0 0 0 1px var(--error); }
+.rv-form .rv-box textarea, .rv-form .rv-box textarea[aria-invalid="true"] { min-height: 132px; border: 0; border-radius: var(--r-sm) var(--r-sm) 0 0; background: transparent; resize: none; }
+.rv-form .rv-box textarea:focus { outline: none; }
+.rv-box__foot { display: flex; justify-content: flex-end; margin: 0; padding: 0 var(--s-3) var(--s-2); cursor: text; }
+.rv-count { font: 400 var(--t-small)/1.4 var(--font-text); color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rv-count.is-ok { color: color-mix(in oklab, #1f8a4c 80%, var(--ink)); }
+/* name and company side by side: label, hint, box and error each on one line across both */
 .rv-fields { display: grid; gap: var(--s-5); }
-.rv-under { display: flex; justify-content: space-between; align-items: start; gap: var(--s-4); }
-.rv-count { margin-left: auto; font-weight: 400; color: var(--muted); white-space: nowrap; }
-.rv-stars { display: grid; gap: var(--s-2); margin: 0; padding: 0; border: 0; min-width: 0; }
-.rv-stars legend { float: left; width: 100%; padding: 0; margin-bottom: var(--s-2); font: 500 var(--t-small)/1.4 var(--font-text); }
-.rv-stars__line { clear: both; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-4); }
+.rv-fields .field { align-content: start; }
+@media (min-width: 640px) {
+  .rv-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(4, auto); gap: 0 var(--s-5); }
+  .rv-fields > .field { grid-row: span 4; grid-template-rows: subgrid; }
+}
+.rv-stars__word { margin: 0; font: 500 var(--t-body)/1.3 var(--font-text); color: var(--ink); }
+.rv-stars__word.is-empty { font-weight: 400; font-size: var(--t-small); color: var(--muted); }
+.rv-stars__line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-4); }
 .rv-stars__row { display: inline-flex; gap: 2px; margin-left: -6px; border-radius: 14px; }
 .rv-star { position: relative; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 12px; cursor: pointer;
   color: color-mix(in oklab, var(--ink) 20%, var(--surface)); transition: color .12s, transform .12s; -webkit-tap-highlight-color: transparent; }
@@ -1710,11 +1735,15 @@ const reviewCss = `${STARS_CSS}
 .rv-star:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 1px; }
 .rv-star:active { transform: scale(.9); }
 .rv-stars__row[aria-invalid="true"] { box-shadow: 0 0 0 2px var(--error); }
-.rv-stars__word { margin: 0; font: 500 var(--t-body)/1.3 var(--font-text); color: var(--ink); }
-.rv-consent { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s-3); align-items: start; cursor: pointer; font: 400 var(--t-body)/1.45 var(--font-text); color: var(--ink); }
+/* agreeing to be shown: the box, what it means and what is shown, in one soft panel */
+.rv-agree { display: grid; gap: var(--s-2); padding: var(--s-4) var(--s-5); border-radius: var(--r-md); background: var(--bg); }
+.rv-consent { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s-3); align-items: start; cursor: pointer; font: 500 var(--t-body)/1.45 var(--font-text); color: var(--ink); }
 .rv-consent input { width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--accent); cursor: pointer; }
 .rv-consent input[aria-invalid="true"] { outline: 2px solid var(--error); outline-offset: 2px; }
+.rv-agree > :not(.rv-consent) { margin: 0 0 0 calc(22px + var(--s-3)); }
 .rv-note { margin: calc(var(--s-3) * -1) 0 0; font-size: var(--t-small); color: var(--muted); }
+.rv-agree .rv-note { line-height: 1.45; }
+.rv-send { display: grid; gap: var(--s-3); justify-items: start; }
 .rv-status { margin: 0; font-size: var(--t-small); color: var(--ink); }
 .rv-status:empty { display: none; }
 .rv-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
@@ -1729,7 +1758,6 @@ const reviewCss = `${STARS_CSS}
 .rv-sent__who { font-size: var(--t-small); color: var(--muted); }
 .rv-loading { color: var(--muted); }
 .rv-foot { padding: var(--s-6) 0 var(--s-7); font-size: var(--t-small); color: var(--muted); text-align: center; }
-@media (min-width: 640px) { .rv-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rv-fields > .field--full { grid-column: 1 / -1; } }
 @media (max-width: 479px) { .rv__intro { grid-template-columns: minmax(0, 1fr); } .rv__face { width: 60px; height: 60px; } .rv-star { width: 48px; height: 48px; } .rv-star svg { width: 36px; height: 36px; } }
 `;
 
@@ -1764,32 +1792,48 @@ function reviewPage() {
       <noscript><div class="rv-card"><p>This page needs JavaScript to send your review. · Ukurasa huu unahitaji JavaScript ili kutuma maoni yako.</p></div></noscript>
 
       <form class="rv-card rv-form" data-rv-view="form" data-rv-form novalidate hidden>
-        <fieldset class="rv-stars">
-          <legend data-t="rating">Your rating</legend>
+        <fieldset class="rv-group rv-stars">
+          <legend class="rv-step">${t('rating', 'Your rating')}</legend>
           <div class="rv-stars__line">
             <div class="rv-stars__row" data-rv-stars aria-describedby="rv-rating-err">${[1, 2, 3, 4, 5].map((n) => `<label class="rv-star"><input type="radio" name="rating" value="${n}">${star()}</label>`).join('')}</div>
-            <p class="rv-stars__word" data-rv-word aria-hidden="true"></p>
+            <p class="rv-stars__word is-empty" data-rv-word aria-hidden="true">Tap a star</p>
           </div>
           <p class="field__error" id="rv-rating-err" data-t="errRating" hidden>Choose 1 to 5 stars.</p>
         </fieldset>
-        <div class="rv-fields">
-          <div class="field field--full"><label for="rv-text">${t('text', 'Your review')}</label>
-            <p class="field__hint" id="rv-text-hint" data-t="textHint">Two or three sentences: what we built, and what changed for your business.</p>
-            <textarea id="rv-text" name="text" rows="4" minlength="60" maxlength="280" aria-describedby="rv-text-hint rv-text-err rv-text-count"></textarea>
-            <div class="rv-under"><p class="field__error" id="rv-text-err" data-t="errText" hidden>Write at least 60 characters: about one full sentence.</p><span class="rv-count" id="rv-text-count" data-rv-count></span></div></div>
-          <div class="field"><label for="rv-name">${t('name', 'Your name, as it will show')}</label>
-            <input id="rv-name" name="name" type="text" autocomplete="name" maxlength="80" aria-describedby="rv-name-hint rv-name-err">
-            <p class="field__hint" id="rv-name-hint" data-t="nameHint">For example Neema J.</p>
-            <p class="field__error" id="rv-name-err" data-t="errName" hidden>Write your name.</p></div>
-          <div class="field"><label for="rv-company">${t('company', 'Company')} <span class="field__hint" data-t="optional">Optional</span></label>
-            <input id="rv-company" name="company" type="text" autocomplete="organization" maxlength="120"></div>
+
+        <div class="rv-group field">
+          <label class="rv-step" for="rv-text">${t('text', 'Your review')}</label>
+          <p class="field__hint" id="rv-text-hint" data-t="textHint">Two or three sentences: what we built, and what changed for your business.</p>
+          <div class="rv-box">
+            <textarea id="rv-text" name="text" rows="4" minlength="60" maxlength="280" aria-describedby="rv-text-hint rv-text-count rv-text-err"></textarea>
+            <p class="rv-box__foot" data-rv-box-foot><span class="rv-count" id="rv-text-count" data-rv-count></span></p>
+          </div>
+          <p class="field__error" id="rv-text-err" data-t="errText" hidden>Write at least 60 characters: about one full sentence.</p>
         </div>
-        <label class="rv-consent"><input type="checkbox" name="consent" aria-describedby="rv-consent-err"><span data-t="consent">Pastory Joseph may show this review, with my name and company, on pastatrade101.com.</span></label>
-        <p class="field__error" id="rv-consent-err" data-t="errConsent" hidden>Tick the box so I may show your review.</p>
-        <p class="rv-note" data-t="shown">Only your name, company, stars and words are shown.</p>
+
+        <fieldset class="rv-group">
+          <legend class="rv-step">${t('about', 'About you')}</legend>
+          <div class="rv-fields">
+            <div class="field"><label for="rv-name">${t('name', 'Your name')}</label>
+              <p class="field__hint" id="rv-name-hint" data-t="nameHint">As it will show, for example Neema J.</p>
+              <input id="rv-name" name="name" type="text" autocomplete="name" maxlength="80" aria-describedby="rv-name-hint rv-name-err">
+              <p class="field__error" id="rv-name-err" data-t="errName" hidden>Write your name.</p></div>
+            <div class="field"><label for="rv-company">${t('company', 'Company')}</label>
+              <p class="field__hint" id="rv-company-hint" data-t="companyHint">Optional. It shows under your name.</p>
+              <input id="rv-company" name="company" type="text" autocomplete="organization" maxlength="120" aria-describedby="rv-company-hint"></div>
+          </div>
+        </fieldset>
+
+        <div class="rv-agree">
+          <label class="rv-consent"><input type="checkbox" name="consent" aria-describedby="rv-consent-note rv-consent-err"><span data-t="consent">Pastory Joseph may show this review, with my name and company, on pastatrade101.com.</span></label>
+          <p class="rv-note" id="rv-consent-note" data-t="shown">Only your name, company, stars and words are shown.</p>
+          <p class="field__error" id="rv-consent-err" data-t="errConsent" hidden>Tick the box so I may show your review.</p>
+        </div>
         <div class="rv-hp" aria-hidden="true"><label for="rv-website">Website</label><input id="rv-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-        <div class="btn-row"><button class="btn btn--primary" type="submit" data-rv-submit>Send my review</button></div>
-        <p class="rv-status" role="status" data-rv-status></p>
+        <div class="rv-send">
+          <div class="btn-row"><button class="btn btn--primary" type="submit" data-rv-submit>Send my review</button></div>
+          <p class="rv-status" role="status" data-rv-status></p>
+        </div>
       </form>
 
       <div class="rv-card rv-msg" data-rv-view="done" hidden>

@@ -14,14 +14,16 @@ const T = {
     lead: (first, project) => `${first ? `Hi ${first}, thank you` : 'Thank you'} for working with me${project ? ` on ${project}` : ''}. A short review helps other businesses choose with confidence. It takes about a minute.`,
     loading: 'Loading your review page…',
     rating: 'Your rating',
+    tapStar: 'Tap a star',
     stars: ['Poor', 'Fair', 'Good', 'Very good', 'Excellent'],
     text: 'Your review',
     textHint: 'Two or three sentences: what we built, and what changed for your business.',
     count: (n) => (n < MIN ? `${n} / ${MAX} · write at least ${MIN}` : `${n} / ${MAX}`),
-    name: 'Your name, as it will show',
-    nameHint: 'For example Neema J.',
+    about: 'About you',
+    name: 'Your name',
+    nameHint: 'As it will show, for example Neema J.',
     company: 'Company',
-    optional: 'Optional',
+    companyHint: 'Optional. It shows under your name.',
     consent: 'Pastory Joseph may show this review, with my name and company, on pastatrade101.com.',
     shown: 'Only your name, company, stars and words are shown.',
     send: 'Send my review',
@@ -53,14 +55,16 @@ const T = {
     lead: (first, project) => `${first ? `Habari ${first}, asante` : 'Asante'} kwa kufanya kazi nami${project ? ` kwenye ${project}` : ''}. Maoni mafupi yanasaidia biashara nyingine kuchagua kwa uhakika. Inachukua kama dakika moja.`,
     loading: 'Inafungua ukurasa wako wa maoni…',
     rating: 'Alama yako',
+    tapStar: 'Gusa nyota',
     stars: ['Mbaya', 'Wastani', 'Nzuri', 'Nzuri sana', 'Bora kabisa'],
     text: 'Maoni yako',
     textHint: 'Sentensi mbili au tatu: tulitengeneza nini, na nini kimebadilika kwenye biashara yako.',
     count: (n) => (n < MIN ? `${n} / ${MAX} · andika angalau ${MIN}` : `${n} / ${MAX}`),
-    name: 'Jina lako, kama litakavyoonekana',
-    nameHint: 'Kwa mfano Neema J.',
+    about: 'Kuhusu wewe',
+    name: 'Jina lako',
+    nameHint: 'Kama litakavyoonekana, kwa mfano Neema J.',
     company: 'Kampuni',
-    optional: 'Si lazima',
+    companyHint: 'Si lazima. Inaonekana chini ya jina lako.',
     consent: 'Ninakubali Pastory Joseph aonyeshe maoni haya, pamoja na jina langu na kampuni, kwenye pastatrade101.com.',
     shown: 'Ni jina lako, kampuni, nyota na maneno yako tu ndivyo vitaonekana.',
     send: 'Tuma maoni yangu',
@@ -128,8 +132,9 @@ function paint() {
   $('[data-rv-lead]').textContent = invite ? t.lead(first(), invite.project) : '';
   $('[data-rv-lead]').hidden = !invite;
   row.querySelectorAll('input').forEach((input, i) => { input.setAttribute('aria-label', `${i + 1} · ${t.stars[i]}`); });
-  word.textContent = row.dataset.value ? t.stars[row.dataset.value - 1] : '';
-  counter.textContent = t.count(textarea.value.trim().length);
+  word.textContent = row.dataset.value ? t.stars[row.dataset.value - 1] : t.tapStar;
+  word.classList.toggle('is-empty', !row.dataset.value);
+  count();
   $('[data-rv-submit]').textContent = invite?.state === 'submitted' ? t.update : t.send;
   $('[data-rv-thanks]').textContent = t.thanks(first());
   if (lastError) status.textContent = t[lastError] ?? '';
@@ -155,8 +160,18 @@ function setLang(next) {
 function stars(value) {
   row.dataset.value = value || '';
   row.querySelectorAll('.rv-star').forEach((star, i) => star.classList.toggle('is-on', i < value));
-  word.textContent = value ? T[lang].stars[value - 1] : '';
+  word.textContent = value ? T[lang].stars[value - 1] : T[lang].tapStar;
+  word.classList.toggle('is-empty', !value);
 }
+
+// the count at the foot of the review box: grey until the review is long enough, then green
+function count() {
+  const n = textarea.value.trim().length;
+  counter.textContent = T[lang].count(n);
+  counter.classList.toggle('is-ok', n >= MIN);
+}
+// a click on the box's foot is a click in the box
+$('[data-rv-box-foot]').addEventListener('click', () => textarea.focus());
 
 function fill(r) {
   form.elements.name.value = r?.name ?? invite.for ?? '';
@@ -255,7 +270,7 @@ form.addEventListener('input', (e) => {
   const check = CHECKS.find(([key]) => e.target.name === key);
   if (check && check[1]()) mark(check[2], check[3](), false);
   if (!lastError && !form.querySelector('[aria-invalid="true"]')) status.textContent = '';
-  if (e.target === textarea) counter.textContent = T[lang].count(textarea.value.trim().length);
+  if (e.target === textarea) count();
 });
 row.addEventListener('change', (e) => stars(Number(e.target.value)));
 row.addEventListener('mouseover', (e) => {
