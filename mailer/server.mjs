@@ -1,23 +1,28 @@
 // Quote form → email for the portfolio at pastatrade101.com.
 //
 // The contact page posts its four fields (name, email, business, need) to POST /send-quote.
-// This sends one email through Resend to MAIL_TO, with Reply-To set to the visitor, so a reply
-// in Gmail goes straight to them. The Resend key lives only in the server's env file, never in
+// This sends one email through Resend to MAIL_TO and to the business inbox (info@pastatrade101.com),
+// with Reply-To set to the visitor, so a reply from either inbox goes straight to them. The Resend key lives only in the server's env file, never in
 // the static site. No dependencies: Node 22's fetch and FormData do the work.
 //
-// Env: RESEND_API_KEY, MAIL_TO (required); MAIL_FROM, ALLOWED_ORIGINS, PORT, DRY_RUN=1 (optional).
+// Env: RESEND_API_KEY, MAIL_TO (required; several addresses may be comma-separated); MAIL_ALSO (default
+// info@pastatrade101.com, added to every email; set it empty to stop), MAIL_FROM, ALLOWED_ORIGINS, PORT,
+// DRY_RUN=1 (optional).
 
 import http from 'node:http';
 
 const KEY = process.env.RESEND_API_KEY || '';
-const TO = process.env.MAIL_TO || '';
+const list = (s) => (s || '').split(',').map((x) => x.trim()).filter(Boolean);
+const MAIN_TO = list(process.env.MAIL_TO);
+// every quote also reaches the business inbox, whatever the server's env file says (one copy each, no repeats)
+const TO = [...new Set([...MAIN_TO, ...list(process.env.MAIL_ALSO ?? 'info@pastatrade101.com')].map((x) => x.toLowerCase()))];
 const FROM = process.env.MAIL_FROM || 'Pastory Joseph website <quotes@pastatrade101.com>';
 const PORT = Number(process.env.PORT || 8080);
 const DRY_RUN = process.env.DRY_RUN === '1';
 const ORIGINS = (process.env.ALLOWED_ORIGINS || 'https://pastatrade101.com,https://www.pastatrade101.com')
   .split(',').map((s) => s.trim().replace(/\/+$/, '')).filter(Boolean);
 
-if (!TO || (!KEY && !DRY_RUN)) {
+if (!MAIN_TO.length || (!KEY && !DRY_RUN)) {
   console.error('[quote-mail] RESEND_API_KEY and MAIL_TO are required');
   process.exit(1);
 }
@@ -130,7 +135,7 @@ const server = http.createServer(async (req, res) => {
     `<p style="font-family:system-ui,sans-serif;color:#666">Sent from the contact form on pastatrade101.com. Reply to this email to answer them.</p>`;
 
   if (DRY_RUN) {
-    console.log(`[quote-mail] dry run: would send "${subject}" to ${TO}`);
+    console.log(`[quote-mail] dry run: would send "${subject}" to ${TO.join(', ')}`);
     return send(res, wantsJson, 200, 'Your quote request is in. I reply by email.');
   }
 
@@ -138,7 +143,7 @@ const server = http.createServer(async (req, res) => {
     const r = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { authorization: `Bearer ${KEY}`, 'content-type': 'application/json' },
-      body: JSON.stringify({ from: FROM, to: [TO], reply_to: v.email, subject, text, html }),
+      body: JSON.stringify({ from: FROM, to: TO, reply_to: v.email, subject, text, html }),
       signal: AbortSignal.timeout(15000)
     });
     const data = await r.json().catch(() => ({}));

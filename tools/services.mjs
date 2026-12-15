@@ -11,26 +11,35 @@ export const PRICE = {
   app: 'From TZS 8,000,000',
 };
 
-// the prices section on the home page (#prices): three price cards, the tourism one featured
+// the prices section on the home page (#prices): three price cards, the tourism one featured.
+// Reworded 15 Dec 2026 at the user's ask for owners who are not technical: the same offer in plain words, what the
+// starting price includes kept apart from the extras quoted on top, and nothing added. The site has always said
+// hosting and support are quoted separately; it says nothing about domain or third-party costs, so the note only
+// promises they are set out in the quote.
 export const prices = {
   h2: 'Website prices in Tanzanian shillings',
-  line: 'Each quote follows the features, content and integrations your project needs. Hosting and support are quoted separately.',
+  line: 'These are starting prices. Your final quote depends on the features and scope of your project.',
+  costs: 'Hosting and ongoing support are quoted separately. Domain registration and any third-party costs are set out in your quote.',
+  // each card in one sentence: a phone shows this in place of the lists, and llms.txt reads it
   plans: [
-    ['Business website', 'Up to six pages designed for phones first, an enquiry form, basic SEO setup, launch on your domain and a way to update agreed content.', PRICE.business, ['industries/', 'Websites by industry']],
-    ['Tourism or hospitality website', 'Tour, destination or room pages, an enquiry or quote form, a database and an admin. A trip planner or more languages cost more.', PRICE.tourism, ['safari-website-design/', 'Safari and tour operator websites']],
-    ['Custom web application', 'User accounts, dashboards over a database, backend logic and integrations. Larger platforms are quoted after a planning stage.', PRICE.app, ['web-app-development/', 'Custom web apps and dashboards']],
+    ['Business website', 'Up to six pages designed for phones first, an enquiry form, basic search engine (SEO) setup, launch on your own domain and a way for you to update agreed content.', PRICE.business, ['industries/', 'Websites by industry']],
+    ['Tourism or hospitality website', 'Pages for your tours, destinations or rooms, an enquiry or quote request form and an admin dashboard to manage them. Optional extras, quoted separately: a trip planner and additional languages.', PRICE.tourism, ['safari-website-design/', 'Safari and tour operator websites']],
+    ['Custom web application', 'User accounts, dashboards to manage and view your business data, custom features built around how your business works and connections to other tools you already use. Larger platforms are quoted after a planning stage.', PRICE.app, ['web-app-development/', 'Custom web apps and dashboards']],
   ],
   phones: [['k2a-plan-m', 'Key2Africa trip planner on a phone'], ['sc-report-m', 'SEO Check report on a phone']],
-  // the three price cards: who each is for and what it includes, in the words of the rows above (nothing added)
+  // the three price cards: who each is for, what the starting price includes (checkmarks), and any extras quoted on top.
+  // Each list line stays on one line at 1440, so the three cards and the costs note fit the section's one screen
   cards: [
     { name: 'Business website', who: 'A clear site that brings enquiries', price: PRICE.business,
-      includes: ['Up to six pages', 'Designed for phones first', 'An enquiry form', 'Basic SEO setup', 'Launch on your domain', 'A way to update agreed content'],
+      includes: ['Up to six pages', 'Designed for phones first', 'An enquiry form', 'Basic search engine (SEO) setup', 'Launch on your own domain', 'A way for you to update agreed content'],
       link: ['industries/', 'Websites by industry'] },
-    { name: 'Tourism or hospitality website', who: 'Tour operators, lodges, hotels and villas', price: PRICE.tourism, badge: 'Most of my work',
-      includes: ['Tour, destination or room pages', 'An enquiry or quote form', 'A database and an admin', 'A trip planner, priced on top', 'More languages, priced on top'],
+    { name: 'Tourism or hospitality website', who: 'Tour operators, lodges, hotels and villas', price: PRICE.tourism, badge: 'My speciality',
+      includes: ['Pages for your tours, destinations or rooms', 'An admin dashboard to manage them', 'An enquiry or quote request form'],
+      extras: ['A trip planner', 'Additional languages'],
       link: ['safari-website-design/', 'Safari and tour operator websites'] },
     { name: 'Custom web application', who: 'Accounts, data and dashboards', price: PRICE.app,
-      includes: ['User accounts', 'Dashboards over a database', 'Backend logic', 'Integrations', 'Larger platforms quoted after a planning stage'],
+      includes: ['User accounts', 'Dashboards for your business data', 'Features built around how you work', 'Connections to tools you already use'],
+      note: 'Larger platforms are quoted after a planning stage.',
       link: ['web-app-development/', 'Custom web apps and dashboards'] },
   ],
 };
@@ -38,7 +47,7 @@ export const prices = {
 // the home page's questions (#questions); the answers are HTML, FAQPage data takes their text
 export const faq = [
   ['What is included in a business website?',
-    'Up to six pages designed for phones first, an enquiry form, basic SEO setup, launch on your domain and a way to update agreed content.'],
+    'Up to six pages designed for phones first, an enquiry form, basic search engine (SEO) setup, launch on your own domain and a way for you to update agreed content.'],
   ['Can a safari website include a trip planner or quote form?',
     'Yes. Key2Africa Safaris has a seven-step trip planner and Emnel Adventures a four-step quote planner; both send the traveller’s answers as one request. <a class="link" href="{p}safari-website-design/#planners">Trip planners and quote forms</a>'],
   ['Can I update my website myself?',
@@ -62,7 +71,7 @@ export const services = [
     serviceType: 'Safari and tour operator website design and development',
     price: 3000000,
     h1: 'Safari and tour operator website design',
-    lead: 'Websites for safari companies: tour pages, a trip planner or quote form, park guides and an admin your team runs. Five are live.',
+    lead: 'Websites for safari companies in Arusha and across Tanzania: tour pages, a trip planner or quote form, park guides and an admin your team runs. Five are live.',
     second: ['work/goldfinch/', 'See the Goldfinch case study'],
     facts: [['Safari sites', '5 live'], ['Price', PRICE.tourism], ['Languages', 'Up to 16 on one site']],
     hero: { src: 'gf-home', host: 'goldfinch-adventures.com', alt: 'Goldfinch Adventures home page with a safari vehicle and the trip search bar' },
@@ -103,7 +112,7 @@ export const services = [
   {
     slug: 'hotel-website-design',
     label: 'Hotel, lodge and villa websites',
-    title: 'Hotel, lodge and villa website design · Pastory Joseph',
+    title: 'Hotel, lodge and villa website design in Tanzania · Pastory Joseph',
     description: 'Hotel, lodge and villa websites with room pages and rates, a gallery and booking enquiries sent to your inbox, as built for Kilimanjaro Pazuri in Moshi.',
     serviceType: 'Hotel, lodge and villa website design and development',
     price: 3000000,
@@ -142,12 +151,12 @@ export const services = [
   {
     slug: 'web-app-development',
     label: 'Custom web apps and dashboards',
-    title: 'Custom web app and dashboard development · Pastory Joseph',
-    description: 'Custom web apps and dashboards: admins, data dashboards, sign-in and reports, as built for SEO Check, my own website audit tool, and my clients’ sites.',
+    title: 'Web app and dashboard development in Tanzania · Pastory Joseph',
+    description: 'Custom web apps and dashboards in Tanzania: admins, data dashboards, sign-in and reports, as built for SEO Check, my own website audit tool, and my clients’ sites.',
     serviceType: 'Custom web application and dashboard development',
     price: 8000000,
     h1: 'Custom web application development',
-    lead: 'Web apps built to order: dashboards over your data, staff sign-in, reports and an admin your team runs. SEO Check, my own website audit tool, is live.',
+    lead: 'Web apps built to order for Tanzanian businesses: dashboards over your data, staff sign-in, reports and an admin your team runs. SEO Check, my own website audit tool, is live.',
     second: ['work/seo-check/', 'See the SEO Check case study'],
     facts: [['Live app', 'SEO Check'], ['Price', PRICE.app], ['Built with', 'Rust, Laravel, React']],
     hero: { src: 'sc-report', host: 'seo.pastatrade101.com', alt: 'SEO Check report for pastatrade101.com: Technical SEO Health 99 out of 100, Strong foundation' },
@@ -182,9 +191,64 @@ export const services = [
     close: ['Request a quote for your web app', 'Send what the app must do, who uses it and the data behind it. I reply by email with a plan and a price.'],
   },
   {
+    // added 15 Dec 2026 at the user's ask. Every "already runs" example is live work (Makutano Sites, SEO Check,
+    // Key2Africa, Zamunda); the rest are written as possibilities ("can"). No price: automations are quoted per job.
+    slug: 'business-automation',
+    label: 'Business automation',
+    title: 'Business automation in Tanzania · Pastory Joseph',
+    description: 'Business automation in Tanzania: enquiries answered faster, leads followed up, reminders sent, reports made and your website, forms and email connected.',
+    serviceType: 'Business process automation',
+    h1: 'Business automation for growing businesses',
+    lead: 'Let your business do more on autopilot. I build practical automations that handle repeated tasks, connect your tools and help you answer customers faster, so your team can focus on growth.',
+    cta: 'Discuss your workflow',
+    second: ['work/makutano-sites/', 'See Makutano Sites at work'],
+    facts: [['Running in', 'Makutano Sites'], ['Connects', 'Website, forms, email'], ['Languages', 'English and Kiswahili']],
+    hero: { shots: [['mk-leads', 'Makutano Sites leads: each enquiry from the website with its tour, date and status'], ['mk-quotes', 'Makutano Sites quotes, each from draft to accepted']] },
+    before: {
+      type: 'split', id: 'meaning',
+      h2: 'What business automation means',
+      line: 'When something happens in your business, the next step happens by itself.',
+      rows: [
+        ['Something happens', 'A customer sends an enquiry, books a time or fills in a form.'],
+        ['The routine follows', 'The steps your team would do by hand run on their own: a reply goes out, the details are saved and the right person is told.'],
+        ['You decide the rest', 'Prices, final answers and anything unusual still wait for a person. The automation does the repeated part.'],
+        ['One that already runs', 'The Key2Africa trip planner asks the questions the team would ask, then sends the answers as one request. <a class="link" href="{p}work/key2africa/">See the Key2Africa trip planner</a>'],
+      ],
+      frame: { src: 'k2a-plan', host: 'key2africasafaris.com', alt: 'Key2Africa trip planner: destination countries, travel date and safari type, sent to the team as one request' },
+    },
+    parts: {
+      id: 'includes', appShots: true,
+      h2: 'Repeated work I can automate',
+      line: 'Examples of what an automation can take on. Some already run in work I have built; others we would shape around your business.',
+      rows: [
+        ['Replies to every enquiry', 'Each enquiry can get a quick first answer, and your team sees it at once. In the Makutano Sites app, a first reply is written in the customer’s language, ready to edit and send.'],
+        ['Leads in one list, with follow-ups', 'Enquiries from your website, forms and email land in one list with their details, and a reminder tells you when to follow up.'],
+        ['Confirmations and reminders', 'A new booking or appointment can send the customer a confirmation, then a reminder before the day, so they know what comes next.'],
+        ['Your tools, connected', 'Your website, forms, spreadsheets and email can pass details to each other, so nobody copies them from one to the next.'],
+        ['Reports that make themselves', 'Figures you gather every week can come together in one report on a schedule. SEO Check writes a PDF report after every site check.'],
+        ['Details typed once', 'What is entered once goes where it is needed. When Zamunda moved from Wix, import scripts carried its pages and posts across, so nothing was typed twice.'],
+      ],
+      develop: { src: 'mk-reply', plain: true, alt: 'Makutano Sites reply sheet: a first answer written in German, ready to send by WhatsApp or email' },
+      phones: [['mk-overview', 'Makutano Sites overview: new leads, visitors and who is waiting for a reply'], ['mk-lead', 'Makutano Sites enquiry: the trip details from the website and a reminder to follow up']],
+    },
+    more: {
+      type: 'split', id: 'process',
+      h2: 'How an automation project works',
+      line: 'Four steps. You see each one working before we move to the next.',
+      rows: [
+        ['1. Understand your business', 'We talk through how work moves today: where enquiries come from, who answers them and what gets typed twice.'],
+        ['2. Find the repeated tasks', 'We pick the tasks that take the most time or slip most often, and agree what should happen by itself.'],
+        ['3. Build and test', 'I build the automation and test it on real examples with your team before any customer sees it.'],
+        ['4. Guidance after setup', 'Your team gets a short guide, and I stay on hand to adjust the rules as your business changes.'],
+      ],
+      frame: { src: 'sc-progress', host: 'seo.pastatrade101.com', alt: 'SEO Check working through a site on its own: each step ticked off while the check runs' },
+    },
+    close: ['Let’s automate your business', 'Tell me which tasks take your team the most time. I reply by email with questions, a plan and a price.'],
+  },
+  {
     slug: 'website-redesign',
     label: 'Website redesign and migration',
-    title: 'Website redesign, migration and maintenance · Pastory Joseph',
+    title: 'Website redesign and migration in Tanzania · Pastory Joseph',
     description: 'Website redesign and migration: pages and blog posts carried over, a preview address before the switch, old links redirected and upkeep after launch.',
     serviceType: 'Website redesign, migration and maintenance',
     price: 1500000,
@@ -216,12 +280,12 @@ export const services = [
 export const industryPage = {
   slug: 'industries',
   label: 'Websites by industry',
-  title: 'Websites and web apps by industry · Pastory Joseph',
+  title: 'Websites for Tanzanian businesses, by industry · Pastory Joseph',
   description: 'What a website or web app does for safari companies, hotels, schools, clinics, firms, shops and finance businesses, from a developer in Tanzania.',
   h1: 'Websites and web apps by industry',
   lead: 'What a site can do for a safari company, a hotel, a school, a clinic, a firm or a shop. My live work is in tourism, hospitality, education and youth programmes.',
   second: ['#work', 'See the work'],
-  facts: [['Live work', 'Tourism, hospitality, education'], ['Works in', 'English and Kiswahili'], ['Based in', 'Tanzania']],
+  facts: [['Live work', 'Tourism, hospitality, education'], ['Works in', 'English and Kiswahili'], ['Based in', 'Dodoma and Arusha']],
   hero: { src: 'k2a-home', host: 'key2africasafaris.com', alt: 'Key2Africa Safaris home page with a balloon over the savannah and a safari finder' },
   live: {
     type: 'peek', id: 'live', ratio: 'tall',
@@ -251,14 +315,14 @@ export const industryPage = {
 
 // each case study's links to the service pages that describe its kind of work
 export const related = {
-  'seo-check': [['web-app-development/', 'Read about custom web app development']],
+  'seo-check': [['web-app-development/', 'Read about custom web app development'], ['business-automation/', 'Read about business automation']],
   goldfinch: [['safari-website-design/', 'Read about safari website design'], ['safari-website-design/#planners', 'See how trip planners work']],
   zuvoyra: [['safari-website-design/', 'Read about tour operator websites']],
   key2africa: [['safari-website-design/#planners', 'See trip planners and quote forms'], ['safari-website-design/', 'Read about safari website design']],
   emnel: [['safari-website-design/#planners', 'See trip planners and quote forms'], ['safari-website-design/', 'Read about tour operator websites']],
   zamunda: [['website-redesign/', 'Read about website redesign and migration'], ['safari-website-design/', 'Read about safari website design']],
   pazuri: [['hotel-website-design/', 'Read about hotel and villa websites']],
-  'makutano-sites': [['web-app-development/', 'Read about custom web app development'], ['safari-website-design/', 'Read about safari website design']],
+  'makutano-sites': [['web-app-development/', 'Read about custom web app development'], ['business-automation/', 'Read about business automation']],
   kstar: [['industries/', 'Read about websites by industry']],
   smartclass: [['web-app-development/', 'Read about custom web app development'], ['industries/', 'Read about websites by industry']],
 };

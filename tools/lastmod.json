@@ -1,35 +1,35 @@
 {
  "/": {
-  "sig": "e257dda9009db9f531411fc7db176f2803481066",
-  "date": "2026-12-14"
+  "sig": "2e28b625fa4df898c370fcab3bbd50d93e3cd14e",
+  "date": "2026-12-15"
  },
  "/safari-website-design/": {
-  "sig": "6d5b922e70c8717234a4acf7940ef0c54bc5793e",
-  "date": "2026-12-13"
+  "sig": "f917b101fbfe777d3b8cb3422927125d2048d2ca",
+  "date": "2026-12-15"
  },
  "/hotel-website-design/": {
-  "sig": "574f79f72124e7d4ef199bcd919e4a42e3ab1c05",
-  "date": "2026-12-13"
+  "sig": "6fb1ae2bf04c7cd5c4eb3220dff70f664ddf3b47",
+  "date": "2026-12-15"
  },
  "/web-app-development/": {
-  "sig": "3c669fc836461d125f3cc3eddfee0691e9b35853",
-  "date": "2026-12-14"
+  "sig": "230f377a11d7441eb36a42612c41ed62c6e6c4b2",
+  "date": "2026-12-15"
  },
  "/website-redesign/": {
-  "sig": "d3d2c96ff707ba6f14ac35b7d277c3896ec34130",
-  "date": "2026-12-14"
+  "sig": "0f31e91f3fb0d70efb2db9d4b4db2ad743f458cd",
+  "date": "2026-12-15"
  },
  "/industries/": {
-  "sig": "360aa8cc812eb83a52aa5b7c9f606ca9087bb95e",
-  "date": "2026-12-14"
+  "sig": "6c701f5975a4c3444fdba164b72a724a74a024e3",
+  "date": "2026-12-15"
  },
  "/work/pastatrade101/": {
   "sig": "b2d40e3728cdecfeeb690ca6d1806085a0b24ce4",
   "date": "2026-12-13"
  },
  "/work/seo-check/": {
-  "sig": "d912440f5ce922ccb0c261680e26fedb0f4ae761",
-  "date": "2026-12-14"
+  "sig": "f9831f22b8cdc056221e951f49c8563b618692e3",
+  "date": "2026-12-15"
  },
  "/work/goldfinch/": {
   "sig": "a3418d75285cf63131179d2216f5e7cc9954bb4b",
@@ -56,16 +56,16 @@
   "date": "2026-12-14"
  },
  "/work/makutano-sites/": {
-  "sig": "abea9bcdf9fd6e02c04ad6a06ae41498cb39336b",
-  "date": "2026-12-14"
+  "sig": "f8937f985e52ef421350da6540c8f7f5b75884fe",
+  "date": "2026-12-15"
  },
  "/about/": {
-  "sig": "e6c71ef32935f5014613801f0d2ddd629609607d",
-  "date": "2026-12-14"
+  "sig": "ae6abccb9365b8e757bbb92866ad40e824ec2c3d",
+  "date": "2026-12-15"
  },
  "/contact/": {
-  "sig": "7032e3c7ff4e14d29e5a487a8610852029b23785",
-  "date": "2026-12-14"
+  "sig": "c827e93c524dccef447dc75d02007a1b1b47d212",
+  "date": "2026-12-15"
  },
  "/work/kstar/": {
   "sig": "5f53dcf8a9d2f7e0f6c04c98f1103495eace6ecf",
@@ -74,5 +74,9 @@
  "/work/smartclass/": {
   "sig": "1942b3d77f22e3eab2aa1764e7bd3b25bc9791f6",
   "date": "2026-12-14"
+ },
+ "/business-automation/": {
+  "sig": "44aba5a27b9598865d5bbaab028ced0c93902bd7",
+  "date": "2026-12-15"
  }
 }

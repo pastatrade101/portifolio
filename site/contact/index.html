@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Request a quote from Pastory Joseph</title>
+<title>Request a quote for web design in Tanzania · Pastory Joseph</title>
 <meta name="description" content="I reply by email with questions, a plan and a price for your website. I’m based in Dodoma and Arusha, and we can meet online or at your office.">
 <meta property="og:site_name" content="Pastory Joseph">
 <meta property="og:locale" content="en_GB">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Request a quote from Pastory Joseph">
+<meta property="og:title" content="Request a quote for web design in Tanzania · Pastory Joseph">
 <meta property="og:description" content="I reply by email with questions, a plan and a price for your website. I’m based in Dodoma and Arusha, and we can meet online or at your office.">
 <meta property="og:url" content="https://pastatrade101.com/contact/">
 <meta property="og:image" content="https://pastatrade101.com/assets/brand/social/og-image-light.png">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Pastory Joseph: websites and web apps, built in Tanzania">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Request a quote from Pastory Joseph">
+<meta name="twitter:title" content="Request a quote for web design in Tanzania · Pastory Joseph">
 <meta name="twitter:description" content="I reply by email with questions, a plan and a price for your website. I’m based in Dodoma and Arusha, and we can meet online or at your office.">
 <meta name="twitter:image" content="https://pastatrade101.com/assets/brand/social/og-image-light.png">
 <meta name="twitter:image:alt" content="Pastory Joseph: websites and web apps, built in Tanzania">
@@ -214,16 +214,31 @@ html main [data-moment="photo-chapters"].is-live .mo-ph__panel { background: var
 #prices .plan__price > span { font: 500 var(--t-small)/1.4 var(--font-text); letter-spacing: 0; color: var(--muted); }
 #prices .card--plan .btn { width: 100%; justify-content: space-between; }
 #prices .card--plan .btn--secondary { justify-content: center; }
-#prices .checks { gap: var(--s-2); padding-top: var(--s-4); border-top: 1px solid var(--line); }
+/* what the starting price includes (checkmarks), then any extras quoted on top (a plus in a ring), under small labels */
+#prices .plan__lists { display: grid; gap: var(--s-3); padding-top: var(--s-4); border-top: 1px solid var(--line); }
+#prices .plan__label { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin: 0; font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+#prices .plan__label--extra { margin-top: 6px; }
+#prices .plan__label > span { font-size: 13px; font-weight: 400; letter-spacing: 0; text-transform: none; }
+#prices .checks { gap: var(--s-2); }
 #prices .checks li::before { background-color: var(--brand-orange); }
+#prices .extras { display: grid; gap: var(--s-2); margin: 0; padding: 0; list-style: none; }
+#prices .extras li { display: grid; grid-template-columns: 20px 1fr; gap: var(--s-3); align-items: start; }
+/* the plus is drawn, two bars on the ring's exact centre (a "+" glyph sat low in its font's line) */
+#prices .extras li::before { content: ""; width: 20px; height: 20px; margin-top: 2px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--line-strong);
+  background: linear-gradient(var(--muted), var(--muted)) center / 8px 1.5px no-repeat, linear-gradient(var(--muted), var(--muted)) center / 1.5px 8px no-repeat; }
+#prices .plan__note { margin: var(--s-2) 0 0; font-size: 15px; line-height: 1.5; color: var(--muted); }
+/* what the prices leave out, as fine print at the head's right line (under the line on a tablet or phone) */
+#prices .section-head .plans__costs { max-width: 44ch; font-size: var(--t-small); line-height: 1.5; color: var(--muted); }
 #prices .plan__link { margin-top: auto; align-self: flex-start; }
+/* in the narrow cards of a small laptop or tablet a long link breaks in two: balanced lines, the arrow kept after its last word */
+@media (max-width: 1279px) { #prices .plan__link { display: inline-block; text-wrap: balance; } #prices .plan__link::after { display: inline-block; margin-left: 8px; } }
 #prices .plan__text { display: none; color: color-mix(in oklab, var(--ink) 80%, var(--bg)); font-size: 15px; }
 /* a phone: each card says what it includes in its one sentence, so the three stay within two screens */
 @media (max-width: 639px) {
   #prices .plans { gap: var(--s-3); }
   #prices .card--plan { gap: var(--s-3); padding: 20px; border-radius: 20px; }
   #prices .card--plan.is-featured { margin-top: 10px; }
-  #prices .checks { display: none; }
+  #prices .plan__lists { display: none; }
   #prices .plan__text { display: block; }
   #prices .plan__who { display: none; }
   #prices .plan__price { margin-top: 0; font-size: 32px; }
@@ -361,6 +376,18 @@ figure.develop--portrait > img { object-fit: cover; object-position: 50% 8%; }
 /* a name in the body text that opens its page (autolink, below) */
 .text-link { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; transition: text-decoration-color var(--dur) var(--ease); }
 .text-link:hover { text-decoration-color: currentColor; }
+/* no underlines anywhere (the user's rule, 15 Dec 2026): an arrow link reads by its arrow and weight, a name in a
+   sentence by the accent colour, the bar's words by their pill. This switches off every line the kit draws:
+   text-decoration, motion.css's drawn background line, and the nav's hover and current-page bars */
+html :is(a, button, summary, .link, .text-link, .btn), html :is(a, button, summary, .link, .text-link, .btn):is(:hover, :focus-visible) { text-decoration: none !important; }
+html :is(.link, .m-link, .text-link, .ly-link, p a:not(.btn), .footer ul a, .footer .link, .crumbs a),
+html :is(.link, .m-link, .text-link, .ly-link, p a:not(.btn), .footer ul a, .footer .link, .crumbs a):is(:hover, :focus-visible) { background-image: none !important; }
+html .credits > summary::after { text-decoration: none !important; }
+main p a:is(.text-link, :not([class])), main .text-link { color: color-mix(in oklab, var(--accent) 82%, var(--ink)); font-weight: 500; transition: color var(--dur) var(--ease); }
+main p a:is(.text-link, :not([class])):hover, main .text-link:hover { color: var(--accent); }
+html .nav__link::before, html .nav__link[aria-current="page"]::after { display: none !important; }
+@media (min-width: 1024px) { .nav--centre .nav__link:hover:not([aria-current="page"]) { background: color-mix(in oklab, var(--ink) 4%, var(--bg)); } }
+.nav.is-open .nav__link[aria-current="page"] { color: var(--accent); }
 html.m-rv [data-rv]:not(.is-rv) { opacity: 0; }
 @media print { html.m-rv [data-rv] { opacity: 1 !important; } }
 /* a phone or a tablet: every section as tall as its words and pictures, no empty screen under a short
@@ -446,7 +473,7 @@ html.m-rv [data-rv]:not(.is-rv) { opacity: 0; }
 @media (min-width: 640px) { .form__fields { grid-template-columns: repeat(2, minmax(0, 1fr)); } .form__legend { font-size: 26px; } }
 
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://pastatrade101.com/#website","url":"https://pastatrade101.com/","name":"Pastory Joseph","inLanguage":"en","publisher":{"@id":"https://pastatrade101.com/#person"}},{"@type":"Person","@id":"https://pastatrade101.com/#person","name":"Pastory Joseph","url":"https://pastatrade101.com/","image":"https://pastatrade101.com/media/portrait.jpg","jobTitle":"Website designer and developer","telephone":"+255752093014","knowsLanguage":["en","sw"],"address":[{"@type":"PostalAddress","addressLocality":"Dodoma","addressCountry":"TZ"},{"@type":"PostalAddress","addressLocality":"Arusha","addressCountry":"TZ"}],"workLocation":[{"@type":"City","name":"Dodoma","address":{"@type":"PostalAddress","addressLocality":"Dodoma","addressCountry":"TZ"}},{"@type":"City","name":"Arusha","address":{"@type":"PostalAddress","addressLocality":"Arusha","addressCountry":"TZ"}}],"areaServed":[{"@type":"City","name":"Dodoma"},{"@type":"City","name":"Arusha"},{"@type":"Country","name":"Tanzania"}],"knowsAbout":["Website design","Web development","Safari and tour operator websites","Hotel and villa websites","Web apps and dashboards","Technical SEO"]},{"@type":"ContactPage","@id":"https://pastatrade101.com/contact/#webpage","url":"https://pastatrade101.com/contact/","name":"Request a quote from Pastory Joseph","description":"I reply by email with questions, a plan and a price for your website. I’m based in Dodoma and Arusha, and we can meet online or at your office.","inLanguage":"en","isPartOf":{"@id":"https://pastatrade101.com/#website"},"author":{"@id":"https://pastatrade101.com/#person"},"breadcrumb":{"@id":"https://pastatrade101.com/contact/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://pastatrade101.com/contact/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://pastatrade101.com/"},{"@type":"ListItem","position":2,"name":"Request a quote","item":"https://pastatrade101.com/contact/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://pastatrade101.com/#website","url":"https://pastatrade101.com/","name":"Pastory Joseph","inLanguage":"en","publisher":{"@id":"https://pastatrade101.com/#person"}},{"@type":"Person","@id":"https://pastatrade101.com/#person","name":"Pastory Joseph","url":"https://pastatrade101.com/","image":"https://pastatrade101.com/media/portrait.jpg","description":"Pastory Joseph, web designer and developer in Tanzania, based in Dodoma and Arusha: websites, web apps and automation for tour operators, hotels and businesses.","jobTitle":"Website designer and developer","telephone":"+255752093014","knowsLanguage":["en","sw"],"address":[{"@type":"PostalAddress","addressLocality":"Dodoma","addressCountry":"TZ"},{"@type":"PostalAddress","addressLocality":"Arusha","addressCountry":"TZ"}],"workLocation":[{"@type":"City","name":"Dodoma","address":{"@type":"PostalAddress","addressLocality":"Dodoma","addressCountry":"TZ"}},{"@type":"City","name":"Arusha","address":{"@type":"PostalAddress","addressLocality":"Arusha","addressCountry":"TZ"}}],"areaServed":[{"@type":"City","name":"Dodoma"},{"@type":"City","name":"Arusha"},{"@type":"Country","name":"Tanzania"}],"knowsAbout":["Website design","Web development","Safari and tour operator websites","Hotel and villa websites","Web apps and dashboards","Business automation","Technical SEO"]},{"@type":"ContactPage","@id":"https://pastatrade101.com/contact/#webpage","url":"https://pastatrade101.com/contact/","name":"Request a quote for web design in Tanzania · Pastory Joseph","description":"I reply by email with questions, a plan and a price for your website. I’m based in Dodoma and Arusha, and we can meet online or at your office.","inLanguage":"en","isPartOf":{"@id":"https://pastatrade101.com/#website"},"author":{"@id":"https://pastatrade101.com/#person"},"breadcrumb":{"@id":"https://pastatrade101.com/contact/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://pastatrade101.com/contact/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://pastatrade101.com/"},{"@type":"ListItem","position":2,"name":"Request a quote","item":"https://pastatrade101.com/contact/"}]}]}</script>
 
 </head>
 <body>
@@ -535,7 +562,7 @@ html.m-rv [data-rv]:not(.is-rv) { opacity: 0; }
                   <div class="field field--full"><label for="f-business">Business name and current website</label>
                     <input id="f-business" name="business" type="text" autocomplete="organization" required aria-describedby="f-business-err">
                     <p class="field__error" id="f-business-err" hidden>Write your business name, and its website if it has one.</p></div>
-                  <div class="field field--full"><label for="f-need">What the site must do</label>
+                  <div class="field field--full"><label for="f-need">What the site or automation must do</label>
                     <textarea id="f-need" name="need" rows="5" required aria-describedby="f-need-err"></textarea>
                     <p class="field__error" id="f-need-err" hidden>Write a line or two about what you need.</p></div>
                 </div>
@@ -573,9 +600,9 @@ html.m-rv [data-rv]:not(.is-rv) { opacity: 0; }
       <div class="grid">
         <div class="span-3 stack-4">
           <a class="nav__logo" href="../"><img class="logo" src="../assets/brand/web/logo.svg" alt="Pastory Joseph" width="238" height="52" loading="lazy"></a>
-          <p class="footer__lede">Websites and web apps, built in Tanzania.</p>
+          <p class="footer__lede">Web designer and developer in Dodoma and Arusha, Tanzania.</p>
         </div>
-        <div class="span-3 footer__col"><h3>Services</h3><ul><li><a href="../safari-website-design/">Safari and tour operator websites</a></li><li><a href="../hotel-website-design/">Hotel, lodge and villa websites</a></li><li><a href="../web-app-development/">Custom web apps and dashboards</a></li><li><a href="../website-redesign/">Website redesign and migration</a></li><li><a href="../industries/">Websites by industry</a></li></ul></div>
+        <div class="span-3 footer__col"><h3>Services</h3><ul><li><a href="../safari-website-design/">Safari and tour operator websites</a></li><li><a href="../hotel-website-design/">Hotel, lodge and villa websites</a></li><li><a href="../web-app-development/">Custom web apps and dashboards</a></li><li><a href="../business-automation/">Business automation</a></li><li><a href="../website-redesign/">Website redesign and migration</a></li><li><a href="../industries/">Websites by industry</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Work</h3><ul><li><a href="../work/seo-check/">SEO Check</a></li><li><a href="../work/goldfinch/">Goldfinch Adventures</a></li><li><a href="../work/zuvoyra/">Zuvoyra</a></li><li><a href="../work/key2africa/">Key2Africa Safaris</a></li></ul></div>
         <div class="span-2 footer__col"><h3>More work</h3><ul><li><a href="../work/emnel/">Emnel Adventures</a></li><li><a href="../work/zamunda/">Zamunda Tours &amp; Safaris</a></li><li><a href="../work/pazuri/">Kilimanjaro Pazuri</a></li><li><a href="../work/kstar/">Kstar International</a></li><li><a href="../work/smartclass/">SmartClass</a></li><li><a href="../work/makutano-sites/">Makutano Sites</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Pages</h3><ul><li><a href="../#prices">Website prices</a></li><li><a href="../#questions">Questions</a></li><li><a href="../about/">About</a></li></ul></div>

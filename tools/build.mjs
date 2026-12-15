@@ -110,21 +110,22 @@ function clampDescription(s, max = 160) {
   if (end > max * 0.6) return cut.slice(0, end + 1);
   return `${cut.slice(0, cut.lastIndexOf(' ')).replace(/[\s,;:\-–—]+$/, '')}…`;
 }
-const HOME_DESCRIPTION = `${person.name} builds websites and web apps in Tanzania: safari and tour operator sites, hotel and villa sites, trip planners, quote forms and dashboards.`;
+const HOME_DESCRIPTION = `${person.name}, web designer and developer in Tanzania, based in Dodoma and Arusha: websites, web apps and automation for tour operators, hotels and businesses.`;
 // The site and the person behind it, on every page: every page and piece of work points to these ids.
 // Deliberately not a LocalBusiness: there is no office to visit. No ratings or reviews anywhere.
 const CITIES = ['Dodoma', 'Arusha'];
+const AREA_SERVED = [{ '@type': 'Country', name: 'Tanzania' }, ...CITIES.map((c) => ({ '@type': 'City', name: c }))];
 const WEBSITE = { '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: person.name, inLanguage: 'en', publisher: { '@id': PERSON_ID } };
-const PERSON = { '@type': 'Person', '@id': PERSON_ID, name: person.name, url: `${SITE}/`, image: `${SITE}/media/portrait.jpg`,
+const PERSON = { '@type': 'Person', '@id': PERSON_ID, name: person.name, url: `${SITE}/`, image: `${SITE}/media/portrait.jpg`, description: HOME_DESCRIPTION,
   jobTitle: 'Website designer and developer', telephone: person.tel, knowsLanguage: ['en', 'sw'],
   // where I work: two cities, no street address and no office (clients meet online or at their own office)
   address: CITIES.map((c) => ({ '@type': 'PostalAddress', addressLocality: c, addressCountry: 'TZ' })),
   workLocation: CITIES.map((c) => ({ '@type': 'City', name: c, address: { '@type': 'PostalAddress', addressLocality: c, addressCountry: 'TZ' } })),
   areaServed: [...CITIES.map((c) => ({ '@type': 'City', name: c })), { '@type': 'Country', name: 'Tanzania' }],
-  knowsAbout: ['Website design', 'Web development', 'Safari and tour operator websites', 'Hotel and villa websites', 'Web apps and dashboards', 'Technical SEO'] };
+  knowsAbout: ['Website design', 'Web development', 'Safari and tour operator websites', 'Hotel and villa websites', 'Web apps and dashboards', 'Business automation', 'Technical SEO'] };
 
 // Breadcrumbs: Home, then the page's hub, then the page. A project sits under the service it shows (its first related link).
-const CRUMB = { 'safari-website-design': 'Safari websites', 'hotel-website-design': 'Hotel websites', 'web-app-development': 'Web apps', 'website-redesign': 'Website redesign', industries: 'Industries' };
+const CRUMB = { 'safari-website-design': 'Safari websites', 'hotel-website-design': 'Hotel websites', 'web-app-development': 'Web apps', 'business-automation': 'Business automation', 'website-redesign': 'Website redesign', industries: 'Industries' };
 const serviceOf = (slug) => ((related[slug] || [])[0] || ['web-app-development/'])[0].split('#')[0];
 const projectCrumbs = (x) => { const s = serviceOf(x.slug); return [[CRUMB[s.replace(/\/$/, '')], s], [x.name, `work/${x.slug}/`]]; };
 const crumbsNav = (p, crumbs) => (crumbs.length ? `<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="${p || './'}">Home</a></li>${crumbs.map(([name, href], i) => (i === crumbs.length - 1
@@ -157,7 +158,19 @@ const CRUMBS_CSS = `
 .crumbs [aria-current] { color: var(--ink); }
 /* a name in the body text that opens its page (autolink, below) */
 .text-link { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; transition: text-decoration-color var(--dur) var(--ease); }
-.text-link:hover { text-decoration-color: currentColor; }`;
+.text-link:hover { text-decoration-color: currentColor; }
+/* no underlines anywhere (the user's rule, 15 Dec 2026): an arrow link reads by its arrow and weight, a name in a
+   sentence by the accent colour, the bar's words by their pill. This switches off every line the kit draws:
+   text-decoration, motion.css's drawn background line, and the nav's hover and current-page bars */
+html :is(a, button, summary, .link, .text-link, .btn), html :is(a, button, summary, .link, .text-link, .btn):is(:hover, :focus-visible) { text-decoration: none !important; }
+html :is(.link, .m-link, .text-link, .ly-link, p a:not(.btn), .footer ul a, .footer .link, .crumbs a),
+html :is(.link, .m-link, .text-link, .ly-link, p a:not(.btn), .footer ul a, .footer .link, .crumbs a):is(:hover, :focus-visible) { background-image: none !important; }
+html .credits > summary::after { text-decoration: none !important; }
+main p a:is(.text-link, :not([class])), main .text-link { color: color-mix(in oklab, var(--accent) 82%, var(--ink)); font-weight: 500; transition: color var(--dur) var(--ease); }
+main p a:is(.text-link, :not([class])):hover, main .text-link:hover { color: var(--accent); }
+html .nav__link::before, html .nav__link[aria-current="page"]::after { display: none !important; }
+@media (min-width: 1024px) { .nav--centre .nav__link:hover:not([aria-current="page"]) { background: color-mix(in oklab, var(--ink) 4%, var(--bg)); } }
+.nav.is-open .nav__link[aria-current="page"] { color: var(--accent); }`;
 
 // Names in the body text that open their page. Only the first mention of each target on a page is linked; a page never
 // links to itself; names match whole words, longest first (never inside a domain such as app.pastatrade101.com).
@@ -177,12 +190,13 @@ const LINK_TARGETS = [
   ['hotel-website-design/', ['hotel, lodge and villa websites', 'hotel websites', 'hotel website', 'villa websites', 'villa website', 'lodge websites', 'lodge website'], true],
   ['web-app-development/', ['custom web apps', 'custom web app', 'web apps', 'web app'], true],
   ['website-redesign/', ['website redesign', 'moved over from Wix', 'moved from Wix', 'redesign'], true],
+  ['business-automation/', ['business automation'], true],
 ];
 const ALIASES = LINK_TARGETS.flatMap(([href, names, anyCase = false]) => names.map((name) => ({ href, name, anyCase }))).sort((a, b) => b.name.length - a.name.length);
 const ALIAS_RE = new RegExp(`(?<![\\p{L}\\p{N}./@-])(${ALIASES.map((a) => a.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})(?![\\p{L}\\p{N}]|\\.\\p{L})`, 'giu');
 const VOID = new Set(['area', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr']);
 const NO_LINK = new Set(['a', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'button', 'figure', 'dl', 'nav', 'header', 'footer', 'script', 'style', 'svg', 'label', 'select', 'textarea', 'template', 'summary', 'form']);
-const NO_LINK_CLASS = /\b(rows__name|hero-facts|next-link|btn-row|pt-dock|tile|closing)\b/;
+const NO_LINK_CLASS = /\b(rows__name|hero-facts|next-link|btn-row|pt-dock|tile|closing|checks|plan__lists|plan__text)\b/;
 function autolink(html, p, self) {
   const parts = html.split(/(<!--[\s\S]*?-->|<[^>]+>)/);
   const local = (href) => (p && href.startsWith(p) ? href.slice(p.length) : href.replace(/^\.\//, ''));
@@ -473,16 +487,31 @@ html main [data-moment="photo-chapters"].is-live .mo-ph__panel { background: var
 #prices .plan__price > span { font: 500 var(--t-small)/1.4 var(--font-text); letter-spacing: 0; color: var(--muted); }
 #prices .card--plan .btn { width: 100%; justify-content: space-between; }
 #prices .card--plan .btn--secondary { justify-content: center; }
-#prices .checks { gap: var(--s-2); padding-top: var(--s-4); border-top: 1px solid var(--line); }
+/* what the starting price includes (checkmarks), then any extras quoted on top (a plus in a ring), under small labels */
+#prices .plan__lists { display: grid; gap: var(--s-3); padding-top: var(--s-4); border-top: 1px solid var(--line); }
+#prices .plan__label { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin: 0; font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+#prices .plan__label--extra { margin-top: 6px; }
+#prices .plan__label > span { font-size: 13px; font-weight: 400; letter-spacing: 0; text-transform: none; }
+#prices .checks { gap: var(--s-2); }
 #prices .checks li::before { background-color: var(--brand-orange); }
+#prices .extras { display: grid; gap: var(--s-2); margin: 0; padding: 0; list-style: none; }
+#prices .extras li { display: grid; grid-template-columns: 20px 1fr; gap: var(--s-3); align-items: start; }
+/* the plus is drawn, two bars on the ring's exact centre (a "+" glyph sat low in its font's line) */
+#prices .extras li::before { content: ""; width: 20px; height: 20px; margin-top: 2px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--line-strong);
+  background: linear-gradient(var(--muted), var(--muted)) center / 8px 1.5px no-repeat, linear-gradient(var(--muted), var(--muted)) center / 1.5px 8px no-repeat; }
+#prices .plan__note { margin: var(--s-2) 0 0; font-size: 15px; line-height: 1.5; color: var(--muted); }
+/* what the prices leave out, as fine print at the head's right line (under the line on a tablet or phone) */
+#prices .section-head .plans__costs { max-width: 44ch; font-size: var(--t-small); line-height: 1.5; color: var(--muted); }
 #prices .plan__link { margin-top: auto; align-self: flex-start; }
+/* in the narrow cards of a small laptop or tablet a long link breaks in two: balanced lines, the arrow kept after its last word */
+@media (max-width: 1279px) { #prices .plan__link { display: inline-block; text-wrap: balance; } #prices .plan__link::after { display: inline-block; margin-left: 8px; } }
 #prices .plan__text { display: none; color: color-mix(in oklab, var(--ink) 80%, var(--bg)); font-size: 15px; }
 /* a phone: each card says what it includes in its one sentence, so the three stay within two screens */
 @media (max-width: 639px) {
   #prices .plans { gap: var(--s-3); }
   #prices .card--plan { gap: var(--s-3); padding: 20px; border-radius: 20px; }
   #prices .card--plan.is-featured { margin-top: 10px; }
-  #prices .checks { display: none; }
+  #prices .plan__lists { display: none; }
   #prices .plan__text { display: block; }
   #prices .plan__who { display: none; }
   #prices .plan__price { margin-top: 0; font-size: 32px; }
@@ -659,7 +688,7 @@ function footer(p, { closeH = 'Request a quote for your website', closeLine = 'S
       <div class="grid">
         <div class="span-3 stack-4">
           <a class="nav__logo" href="${p || './'}"><img class="logo" src="${p}assets/brand/web/logo.svg" alt="${esc(person.name)}" width="238" height="52" loading="lazy"></a>
-          <p class="footer__lede">Websites and web apps, built in Tanzania.</p>
+          <p class="footer__lede">Web designer and developer in Dodoma and Arusha, Tanzania.</p>
         </div>
         <div class="span-3 footer__col"><h3>Services</h3><ul>${serve.join('')}</ul></div>
         <div class="span-2 footer__col"><h3>Work</h3><ul>${work.slice(0, 4).join('')}</ul></div>
@@ -864,6 +893,8 @@ ${APP_CSS}
 #services .rows { counter-reset: svc; }
 #services .rows > li { counter-increment: svc; grid-template-columns: 2.2em minmax(0, 1fr) auto; }
 @media (min-width: 640px) { #services .rows > li { padding-block: 13px; } #services .rows > li:first-child { padding-top: 0; } }
+/* six rows (business automation joined 15 Dec): a little closer on a desktop, so the list ends inside its one screen */
+@media (min-width: 1280px) { #services .rows > li { padding-block: 8px; } #services .rows > li:first-child { padding-top: 0; } }
 #services .rows > li::before { content: counter(svc, decimal-leading-zero); grid-column: 1; grid-row: 1 / span 2;
   font: italic 400 22px/1.15 var(--font-accent); color: var(--accent); }
 #services .rows__name { grid-column: 2; grid-row: 1; }
@@ -921,6 +952,7 @@ function home() {
     { key: 'villa', src: 'pz-rooms', host: 'kilimanjaropazurivilla.com', alt: 'Kilimanjaro Pazuri rooms and rates page', href: 'hotel-website-design/', name: label['hotel-website-design'], line: 'Room pages with nightly rates, a gallery and an enquiry inbox.', who: 'Kilimanjaro Pazuri', logos: ['pazuri'] },
     { key: 'blog', src: 'zm-blog', host: 'tanzaniasafari.tours', alt: 'Zamunda safari travel guide blog', href: 'website-redesign/', name: label['website-redesign'], line: 'Old pages and blog posts carried over from Wix, then edited in your own admin.', who: 'Zamunda', logos: ['zamunda'] },
     { key: 'apps', src: 'sc-report', host: 'seo.pastatrade101.com', alt: 'SEO Check report for pastatrade101.com: Technical SEO Health 99 out of 100, Strong foundation', href: 'web-app-development/', name: label['web-app-development'], line: 'Dashboards over your own data, staff sign-in, reports and an admin your team runs.', who: 'SEO Check, Makutano Sites', logos: ['pastory-joseph'] },
+    { key: 'auto', src: 'mk-reply', host: 'Makutano Sites app', alt: 'Makutano Sites reply sheet: a first answer written in the traveller’s language, ready to send by WhatsApp or email', href: 'business-automation/', name: label['business-automation'], line: 'Enquiries answered faster, leads followed up and your tools connected.', who: 'Makutano Sites', logos: ['makutano-sites'] },
   ];
   const jsonld = ld({ '@graph': [
     { '@type': 'FAQPage', '@id': `${SITE}/#questions`, mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: plain(a) } })) },
@@ -939,11 +971,11 @@ ${nav(p, '')}
   <section class="hero hero--portrait" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text hero__in">
       <div class="hero__media hero__fill ground-inverse pt-card">
-        <picture><source media="(max-width: 1023px)" srcset="media/portrait-hero-sm.jpg 900w, media/portrait-hero.jpg 1500w" sizes="100vw"><img class="pt-card__pic" src="media/portrait-wide.jpg" alt="${esc(person.name)} in a navy suit and tie" width="2200" height="1600" fetchpriority="high"></picture>
+        <picture><source media="(max-width: 1023px)" srcset="media/portrait-hero-sm.jpg 900w, media/portrait-hero.jpg 1500w" sizes="100vw"><img class="pt-card__pic" src="media/portrait-wide.jpg" alt="${esc(person.name)}, web designer and developer in Tanzania, in a navy suit and tie" width="2200" height="1600" fetchpriority="high"></picture>
         <div class="pt-card__copy">
           <div class="pt-card__words">
             <h1 id="hero-h">Web designer and developer in <em>Tanzania</em></h1>
-            <p class="hero__lead">I’m ${esc(person.name)}. I build websites and web apps with trip planners, quote forms and their own admin.</p>
+            <p class="hero__lead">I’m ${esc(person.name)}, a web developer in Dodoma and Arusha. I build websites, web apps and automations for businesses across Tanzania.</p>
             <div class="btn-row"><a class="btn btn--primary" href="contact/#quote">${MAIN}${arrow}</a><a class="btn btn--secondary btn--seo" href="${seo.url}" target="_blank" rel="noopener" aria-label="Free: check your site’s SEO with ${esc(seo.name)} (opens ${esc(seo.host)})"><span class="btn__free" aria-hidden="true">Free</span><span class="seo-long">Check your site’s SEO</span><span class="seo-short" aria-hidden="true">SEO check</span>${OUT}</a></div>
             ${dock(p)}
           </div>
@@ -968,7 +1000,7 @@ ${nav(p, '')}
   <section class="section" id="work" style="--hm: 2" aria-labelledby="work-h">
     <div class="wrap">
       <div class="section-head section-head--row">
-        <div><h2 id="work-h">Websites for safari companies</h2></div>
+        <div><h2 id="work-h">Safari company websites in Tanzania</h2></div>
         <p>Five tour operators and one villa. All six sites are live; I built them and I keep them running.</p>
       </div>
       <div class="work-rows">
@@ -1024,7 +1056,7 @@ ${nav(p, '')}
 
   <section class="section" id="services" style="--hm: 2" aria-labelledby="services-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="services-h">Websites and web apps I build</h2><p>Five kinds of build, each one live for a client or on my own platform. <a class="link" href="industries/">${esc(label.industries)}</a></p></div>
+      <div class="section-head"><h2 id="services-h">Websites, web apps and automation</h2><p>Six kinds of work for businesses in Tanzania, each one live for a client or on my own platform. <a class="link" href="industries/">${esc(label.industries)}</a></p></div>
       <div class="grid grid--top" data-peek>
         <ul class="rows span-6">${kinds.map((k) => `
           <li data-peek-to="${k.key}"><span class="rows__name"><a class="link" href="${k.href}">${esc(k.name)}</a></span><p>${esc(k.line)}</p><span class="rows__value who"><span class="who__logos">${k.logos.map((l) => `<a class="who__link" href="${p}work/${logoProject(l).slug}/" aria-label="${esc(logoProject(l).name)} project"><img class="who__logo${LOGO_PAD.includes(l) ? ' who__logo--pad' : ''}" src="${p}${logoFile(l)}" alt="" width="36" height="36" loading="lazy"></a>`).join('')}</span><span class="who__names">${esc(k.who)}</span></span></li>`).join('')}
@@ -1038,14 +1070,20 @@ ${nav(p, '')}
 
   <section class="section" id="prices" style="--hm: 2" aria-labelledby="prices-h">
     <div class="wrap">
-      <div class="section-head section-head--row"><div><h2 id="prices-h">${esc(prices.h2)}</h2></div><p>${esc(prices.line)}</p></div>
-      <div class="grid grid--top plans">${prices.cards.map((c) => `
-        <article class="card card--plan span-4${c.badge ? ' is-featured ground-inverse' : ''}">
-          <div class="plan__top"><h3>${esc(c.name)}</h3>${c.badge ? `<span class="badge">${esc(c.badge)}</span>` : ''}</div>
+      <div class="section-head section-head--row"><div><h2 id="prices-h">${esc(prices.h2)}</h2><p>${esc(prices.line)}</p></div><p class="plans__costs">${esc(prices.costs)}</p></div>
+      <div class="grid grid--top plans">${prices.cards.map((c, i) => `
+        <article class="card card--plan span-4${c.badge ? ' is-featured ground-inverse' : ''}" aria-labelledby="plan-${i}-h">
+          <div class="plan__top"><h3 id="plan-${i}-h">${esc(c.name)}</h3>${c.badge ? `<span class="badge">${esc(c.badge)}</span>` : ''}</div>
           <p class="plan__who">${esc(c.who)}</p>
           <p class="plan__price"><span>From TZS</span>${esc(c.price.replace('From TZS ', ''))}</p>
-          <a class="btn ${c.badge ? 'btn--primary' : 'btn--secondary'}" href="contact/#quote">${MAIN}${c.badge ? arrow : ''}</a>
-          <ul class="checks">${c.includes.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+          <a class="btn ${c.badge ? 'btn--primary' : 'btn--secondary'}" href="contact/#quote" aria-label="${MAIN} for a ${esc(c.name.toLowerCase())}">${MAIN}${c.badge ? arrow : ''}</a>
+          <div class="plan__lists">
+            <p class="plan__label" id="plan-${i}-in">Included</p>
+            <ul class="checks" aria-labelledby="plan-${i}-in">${c.includes.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>${c.extras ? `
+            <p class="plan__label plan__label--extra" id="plan-${i}-ex">Optional extras <span>Quoted separately</span></p>
+            <ul class="extras" aria-labelledby="plan-${i}-ex">${c.extras.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${c.note ? `
+            <p class="plan__note">${esc(c.note)}</p>` : ''}
+          </div>
           <p class="plan__text">${esc(prices.plans.find(([n]) => n === c.name)[1])}</p>
           <a class="link plan__link" href="${c.link[0]}">${esc(c.link[1])}</a>
         </article>`).join('')}
@@ -1067,7 +1105,7 @@ ${nav(p, '')}
 
   <section class="section" id="about" data-moment="word-highlight" aria-labelledby="about-h">
     <div class="wrap">
-      <h2 id="about-h">${esc(person.name)}, designer and developer</h2>
+      <h2 id="about-h">${esc(person.name)}, web developer in Dodoma and Arusha</h2>
       <p class="mo-wh__text">For seven years I have taken sites from the first layout to the server they run on: SvelteKit pages, an API, a Postgres database and <strong>an admin your team uses every day.</strong></p>
       <dl class="about-stats">
         <div><dt>Itineraries on Zuvoyra</dt><dd data-m-count>102</dd></div>
@@ -1292,7 +1330,7 @@ ${nav(p, 'about')}
       ${crumbsNav(p, crumbs)}
       <div class="hero-text grid hero-split">
         <div class="hero-copy span-6">
-          <h1 id="hero-h">${esc(person.name)}, web designer and developer</h1>
+          <h1 id="hero-h">${esc(person.name)}, web designer and developer in Tanzania</h1>
           <p class="t-lead">For seven years I have designed and built websites and web apps, from the first layout to the server they run on. I studied ICT, and I run Pastatrade101, my own crypto platform.</p>
           <p class="hero-where">I work from Dodoma and Arusha, with clients across Tanzania and abroad. Most projects run online, by video call and WhatsApp, and I’m happy to meet at your office in either city.</p>
           <div class="btn-row">
@@ -1309,7 +1347,7 @@ ${nav(p, 'about')}
             <div class="hero-stack"><p class="hero-stack__label">Main tools</p><div class="ic-chip-row">${['svelte-kit', 'typescript', 'nodejs', 'laravel', 'rust', 'postgres', 'docker', 'flutter', 'python', 'photoshop'].map((id) => chip(p, id, false)).join('')}</div></div>
           </div>
         </div>
-        <figure class="hero-visual develop develop--portrait span-6 start-7" data-moment="picture-develops"><img src="${p}media/portrait.jpg" alt="${esc(person.name)} in a navy suit and tie" width="1200" height="1600" fetchpriority="high"></figure>
+        <figure class="hero-visual develop develop--portrait span-6 start-7" data-moment="picture-develops"><img src="${p}media/portrait.jpg" alt="${esc(person.name)}, web designer and developer in Dodoma and Arusha" width="1200" height="1600" fetchpriority="high"></figure>
       </div>
     </div>
   </section>
@@ -1424,7 +1462,7 @@ function contact() {
   const p = '../';
   const action = person.formEndpoint ? person.formEndpoint : `mailto:${person.formMailto}`;
   const crumbs = [['Request a quote', 'contact/']];
-  const html = `${head({ p, title: `Request a quote from ${person.name}`, description: 'I reply by email with questions, a plan and a price for your website. I’m based in Dodoma and Arusha, and we can meet online or at your office.', page: 'contact/', crumbs, pageType: 'ContactPage', moments: ['picture-develops'], css: quoteFormCss })}
+  const html = `${head({ p, title: `Request a quote for web design in Tanzania · ${person.name}`, description: 'I reply by email with questions, a plan and a price for your website. I’m based in Dodoma and Arusha, and we can meet online or at your office.', page: 'contact/', crumbs, pageType: 'ContactPage', moments: ['picture-develops'], css: quoteFormCss })}
 <body>
 <!-- type: service; contact page. hero split with picture-develops; booking-form recipe -->
 ${nav(p, '')}
@@ -1486,7 +1524,7 @@ ${industries.map((x) => `                  <label class="choice"><input type="ra
                   <div class="field field--full"><label for="f-business">Business name and current website</label>
                     <input id="f-business" name="business" type="text" autocomplete="organization" required aria-describedby="f-business-err">
                     <p class="field__error" id="f-business-err" hidden>Write your business name, and its website if it has one.</p></div>
-                  <div class="field field--full"><label for="f-need">What the site must do</label>
+                  <div class="field field--full"><label for="f-need">What the site or automation must do</label>
                     <textarea id="f-need" name="need" rows="5" required aria-describedby="f-need-err"></textarea>
                     <p class="field__error" id="f-need-err" hidden>Write a line or two about what you need.</p></div>
                 </div>
@@ -1527,16 +1565,17 @@ function serviceHero(p, s) {
           <h1 id="hero-h">${esc(s.h1)}</h1>
           <p class="t-lead">${esc(s.lead)}</p>
           <div class="btn-row">
-            <a class="btn btn--primary" href="${p}contact/#quote">${MAIN}${arrow}</a>
+            <a class="btn btn--primary" href="${p}contact/#quote">${esc(s.cta || MAIN)}${arrow}</a>
             <a class="btn btn--secondary" href="${p}${s.second[0]}">${esc(s.second[1])}</a>
           </div>
           <dl class="hero-facts">${s.facts.map(([k, v]) => `
             <div><dt>${esc(k)}</dt>${factDd(k, v)}</div>`).join('')}
           </dl>
-        </div>
+        </div>${s.hero.shots ? `
+        <div class="hero-visual app-stage span-6 start-7">${appShots(p, s.hero.shots, true)}</div>` : `
         <div class="hero-visual frame frame--photo browser span-6 start-7" data-host="${esc(s.hero.host)}">
           <img class="frame__img" src="${shot(p, s.hero.src, 'hero')}" alt="${esc(s.hero.alt)}" width="1280" height="2560" fetchpriority="high">
-        </div>
+        </div>`}
       </div>
     </div>
   </section>`;
@@ -1551,7 +1590,7 @@ function partsSection(p, x) {
         <div class="grid grid--top fill">
           <ul class="rows span-6">${rowsOf(x.rows.slice(0, 3), p)}
           </ul>
-          <figure class="develop browser span-6 start-7" data-host="${esc(x.develop.host)}" data-moment="picture-develops"><img src="${shot(p, x.develop.src, true)}" alt="${esc(x.develop.alt)}" width="1600" height="2000" loading="lazy"></figure>
+          <figure class="develop${x.develop.plain ? '' : ' browser'} span-6 start-7"${x.develop.plain ? '' : ` data-host="${esc(x.develop.host)}"`} data-moment="picture-develops"><img src="${shot(p, x.develop.src, true)}" alt="${esc(x.develop.alt)}" width="1600" height="2000" loading="lazy"></figure>
         </div>
       </div>
       <div class="grid grid--top">
@@ -1559,7 +1598,7 @@ function partsSection(p, x) {
           <ul class="rows">${rowsOf(x.rows.slice(3), p)}
           </ul>
         </div>
-        <div class="span-6 start-7">${phones(p, x.phones)}</div>
+        ${x.appShots ? `<div class="span-6 start-7 app-stage app-pair">${appShots(p, x.phones)}</div>` : `<div class="span-6 start-7">${phones(p, x.phones)}</div>`}
       </div>
     </div>
   </section>`;
@@ -1619,16 +1658,26 @@ function tilesSection(p, x) {
   </section>`;
 }
 
+// a service page that shows a phone app (business automation): its screens on the app's warm ground
+const SERVICE_APP_CSS = `${APP_CSS}
+.hero-split > .app-stage { height: 100%; }
+.app-pair { justify-content: center; }
+.app-pair > .app-shot { max-width: 260px; }
+@media (max-width: 1023px) { .hero-split > .app-stage { flex: 1 1 0; min-height: 240px; height: auto; } }
+@media (max-width: 639px) { .hero-split > .app-stage { aspect-ratio: 1 / 1; } }`;
+
 const peekItems = (x) => x && x.type === 'peek' ? x.rows.map(([key, , , img]) => ({ key, host: img.host })) : [];
 
 function servicePage(s) {
   const p = '../';
   const jsonld = ld({ '@type': 'Service', '@id': `${SITE}/${s.slug}/#service`, name: s.label, serviceType: s.serviceType, description: s.description, url: `${SITE}/${s.slug}/`,
-    provider: { '@id': PERSON_ID }, areaServed: { '@type': 'Country', name: 'Tanzania' },
-    offers: { '@type': 'Offer', priceCurrency: 'TZS', priceSpecification: { '@type': 'PriceSpecification', minPrice: s.price, priceCurrency: 'TZS' } } });
+    provider: { '@id': PERSON_ID }, areaServed: AREA_SERVED,
+    ...(s.price ? { offers: { '@type': 'Offer', priceCurrency: 'TZS', priceSpecification: { '@type': 'PriceSpecification', minPrice: s.price, priceCurrency: 'TZS' } } } : {}) });
   const css = [peekHosts(s.more?.id, peekItems(s.more)),
     // one row of three sites: the windows take the screen the second row would have had
-    s.tiles ? '@media (min-width: 1280px) { #work .tile__media { height: min(62.5cqw, calc(100svh - 452px)); } }' : ''].join('\n');
+    s.tiles ? '@media (min-width: 1280px) { #work .tile__media { height: min(62.5cqw, calc(100svh - 452px)); } }' : '',
+    // a phone app's screens in the hero or beside the parts
+    s.hero.shots || s.parts.appShots ? SERVICE_APP_CSS : ''].join('\n');
   const html = `${head({ p, title: s.title, description: s.description, page: `${s.slug}/`, moments: ['picture-develops'], css, jsonld, crumbs: [[CRUMB[s.slug], `${s.slug}/`]], mainId: `${SITE}/${s.slug}/#service` })}
 <body>
 <!-- type: service; service page. deal as the home page; hero split (6/6); moment picture-develops (#${s.parts.id}) -->
@@ -1636,7 +1685,9 @@ ${nav(p, '')}
 
 <main id="top">
   ${serviceHero(p, s)}
-
+${s.before ? `
+  ${moreSection(p, s.before)}
+` : ''}
   ${partsSection(p, s.parts)}
 ${s.more ? `
   ${moreSection(p, s.more)}
@@ -1736,7 +1787,7 @@ ${projects.map((x) => `- [${x.name}](${u(`work/${x.slug}/`)}): ${x.kind}. ${text
 
 ${prices.plans.map(([name, line, price]) => `- ${name}: ${price}. ${text(line)}`).join('\n')}
 
-${text(prices.line)} The full table: ${u('#prices')}
+${text(prices.line)} ${text(prices.costs)} The full table: ${u('#prices')}
 
 ## Questions
 

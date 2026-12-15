@@ -1,6 +1,6 @@
 # Pastory Joseph
 
-> Pastory Joseph builds websites and web apps in Tanzania: safari and tour operator sites, hotel and villa sites, trip planners, quote forms and dashboards.
+> Pastory Joseph, web designer and developer in Tanzania, based in Dodoma and Arusha: websites, web apps and automation for tour operators, hotels and businesses.
 
 Pastory Joseph designs and builds websites and web apps, from the first layout to the server they run on, in English and Kiswahili. I work from Dodoma and Arusha, with clients across Tanzania and abroad; most projects run online, and there is no office to visit. Quotes are sent by email after the quote form.
 
@@ -8,7 +8,8 @@ Pastory Joseph designs and builds websites and web apps, from the first layout t
 
 - [Safari and tour operator websites](https://pastatrade101.com/safari-website-design/): Safari and tour operator websites with tour pages, trip planners, quote forms and an admin your team runs, as built for Goldfinch, Key2Africa and Emnel.
 - [Hotel, lodge and villa websites](https://pastatrade101.com/hotel-website-design/): Hotel, lodge and villa websites with room pages and rates, a gallery and booking enquiries sent to your inbox, as built for Kilimanjaro Pazuri in Moshi.
-- [Custom web apps and dashboards](https://pastatrade101.com/web-app-development/): Custom web apps and dashboards: admins, data dashboards, sign-in and reports, as built for SEO Check, my own website audit tool, and my clients’ sites.
+- [Custom web apps and dashboards](https://pastatrade101.com/web-app-development/): Custom web apps and dashboards in Tanzania: admins, data dashboards, sign-in and reports, as built for SEO Check, my own website audit tool, and my clients’ sites.
+- [Business automation](https://pastatrade101.com/business-automation/): Business automation in Tanzania: enquiries answered faster, leads followed up, reminders sent, reports made and your website, forms and email connected.
 - [Website redesign and migration](https://pastatrade101.com/website-redesign/): Website redesign and migration: pages and blog posts carried over, a preview address before the switch, old links redirected and upkeep after launch.
 - [Websites by industry](https://pastatrade101.com/industries/): What a website or web app does for safari companies, hotels, schools, clinics, firms, shops and finance businesses, from a developer in Tanzania.
 
@@ -27,11 +28,11 @@ Pastory Joseph designs and builds websites and web apps, from the first layout t
 
 ## Prices
 
-- Business website: From TZS 1,500,000. Up to six pages designed for phones first, an enquiry form, basic SEO setup, launch on your domain and a way to update agreed content.
-- Tourism or hospitality website: From TZS 3,000,000. Tour, destination or room pages, an enquiry or quote form, a database and an admin. A trip planner or more languages cost more.
-- Custom web application: From TZS 8,000,000. User accounts, dashboards over a database, backend logic and integrations. Larger platforms are quoted after a planning stage.
+- Business website: From TZS 1,500,000. Up to six pages designed for phones first, an enquiry form, basic search engine (SEO) setup, launch on your own domain and a way for you to update agreed content.
+- Tourism or hospitality website: From TZS 3,000,000. Pages for your tours, destinations or rooms, an enquiry or quote request form and an admin dashboard to manage them. Optional extras, quoted separately: a trip planner and additional languages.
+- Custom web application: From TZS 8,000,000. User accounts, dashboards to manage and view your business data, custom features built around how your business works and connections to other tools you already use. Larger platforms are quoted after a planning stage.
 
-Each quote follows the features, content and integrations your project needs. Hosting and support are quoted separately. The full table: https://pastatrade101.com/#prices
+These are starting prices. Your final quote depends on the features and scope of your project. Hosting and ongoing support are quoted separately. Domain registration and any third-party costs are set out in your quote. The full table: https://pastatrade101.com/#prices
 
 ## Questions
 
