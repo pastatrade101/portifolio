@@ -115,7 +115,8 @@ function init() {
   };
   settle();
 
-  fetch(section.dataset.src, { headers: { Accept: 'application/json' } })
+  // no-cache: always ask for the current list, so a review shows as soon as it is published
+  fetch(section.dataset.src, { headers: { Accept: 'application/json' }, cache: 'no-cache' })
     .then((res) => (res.ok ? res.json() : Promise.reject(new Error(res.status))))
     .then(({ data }) => {
       const ids = (data.items || []).map((r) => r.id).join(',');

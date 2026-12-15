@@ -852,6 +852,25 @@ const REVIEWS_CSS = `${STARS_CSS}
 .reviews__btn svg { width: 20px; height: 20px; }
 `;
 
+// #reviews: the client reviews, on the home page and the About page. Starts hidden when none are published;
+// assets/reviews.js (withReviews) fills and shows it in the browser from /review-api/.
+function reviewsSection() {
+  return `  <section class="section" id="reviews" aria-labelledby="reviews-h" data-reviews data-src="/review-api/" data-ids="${esc(reviews.items.map((r) => r.id).join(','))}" data-count="${reviews.count}"${reviews.count ? '' : ' hidden'}>
+    <div class="wrap">
+      <div class="section-head section-head--row">
+        <div><h2 id="reviews-h">What clients say</h2><p>Business owners I built websites and apps for, in their own words. Each review comes through the client’s own link.</p></div>
+        <p class="reviews__sum" data-reviews-sum>${summaryHtml(reviews.count, reviews.average)}</p>
+      </div>
+      <ul class="reviews" id="reviews-list" aria-label="Client reviews" data-reviews-list>${reviews.items.map(cardHtml).join('')}
+      </ul>
+      <div class="reviews__nav" data-reviews-nav hidden>
+        <button class="reviews__btn" type="button" aria-controls="reviews-list" aria-label="Previous reviews" data-reviews-prev><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="reviews__btn" type="button" aria-controls="reviews-list" aria-label="Next reviews" data-reviews-next><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+  </section>`;
+}
+const withReviews = (p, html) => html.replace('</body>', `<script type="module" src="${p}${busted('assets/reviews.js')}"></script>\n</body>`);
 const homeCss = `
 .hero--portrait .pt-card { border-radius: 0; background: var(--bg); color: var(--ink); }
 /* full width (the user's ask, 13 Dec): the card runs edge to edge straight under the header, no rounded box;
@@ -1123,20 +1142,7 @@ ${nav(p, '')}
     </div>
   </section>
 
-  <section class="section" id="reviews" aria-labelledby="reviews-h" data-reviews data-src="/review-api/" data-ids="${esc(reviews.items.map((r) => r.id).join(','))}" data-count="${reviews.count}"${reviews.count ? '' : ' hidden'}>
-    <div class="wrap">
-      <div class="section-head section-head--row">
-        <div><h2 id="reviews-h">What clients say</h2><p>Business owners I built websites and apps for, in their own words. Each review comes through the client’s own link.</p></div>
-        <p class="reviews__sum" data-reviews-sum>${summaryHtml(reviews.count, reviews.average)}</p>
-      </div>
-      <ul class="reviews" id="reviews-list" aria-label="Client reviews" data-reviews-list>${reviews.items.map(cardHtml).join('')}
-      </ul>
-      <div class="reviews__nav" data-reviews-nav hidden>
-        <button class="reviews__btn" type="button" aria-controls="reviews-list" aria-label="Previous reviews" data-reviews-prev><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <button class="reviews__btn" type="button" aria-controls="reviews-list" aria-label="Next reviews" data-reviews-next><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      </div>
-    </div>
-  </section>
+${reviewsSection()}
 
   <section class="section" id="app" aria-labelledby="app-h">
     <div class="wrap">
@@ -1244,7 +1250,7 @@ ${footer(p)}
     d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
   } }
 </script>
-${scripts(p).replace('</body>', `<script type="module" src="${busted('assets/reviews.js')}"></script>\n</body>`)}`;
+${withReviews(p, scripts(p))}`;
   write('index.html', html);
 }
 
@@ -1432,7 +1438,7 @@ function about() {
     ['Design and video', ['photoshop', 'indesign', 'after-effects', 'premiere']],
   ];
   const crumbs = [['About', 'about/']];
-  const html = `${head({ p, title: `About ${person.name}: web designer and developer in Tanzania`, description: `${person.name} has designed and built websites, admins and booking tools for Tanzanian businesses for seven years, and runs the Pastatrade101 crypto platform.`, page: 'about/', moments: ['picture-develops'], css: '.hero-visual.develop { height: 100%; }', crumbs, pageType: 'ProfilePage', mainId: PERSON_ID })}
+  const html = `${head({ p, title: `About ${person.name}: web designer and developer in Tanzania`, description: `${person.name} has designed and built websites, admins and booking tools for Tanzanian businesses for seven years, and runs the Pastatrade101 crypto platform.`, page: 'about/', moments: ['picture-develops'], css: `.hero-visual.develop { height: 100%; }\n${REVIEWS_CSS}`, crumbs, pageType: 'ProfilePage', mainId: PERSON_ID })}
 <body>
 <!-- type: service; about page. hero split (6/6) with picture-develops on the portrait -->
 ${nav(p, 'about')}
@@ -1489,10 +1495,12 @@ ${nav(p, 'about')}
       </div>
     </div>
   </section>
+
+${reviewsSection()}
 </main>
 
 ${footer(p)}
-${scripts(p)}`;
+${withReviews(p, scripts(p))}`;
   write('about/index.html', html);
 }
 
