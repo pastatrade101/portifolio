@@ -658,6 +658,7 @@ function nav(p, current) {
       ${item(`${p}#services`, 'Services', 'services')}
       ${item(`${p}business-automation/`, 'Automation', 'business-automation')}
       ${item(`${p}about/`, 'About', 'about')}
+      ${item(`${p}contact/`, 'Contact', 'contact')}
     </nav>
     <div class="nav__actions">
       <a class="btn btn--primary" href="${p}contact/#quote">${MAIN}</a>
@@ -1466,7 +1467,7 @@ function contact() {
   const html = `${head({ p, title: `Request a quote for web design in Tanzania · ${person.name}`, description: 'I reply by email with questions, a plan and a price for your website. I’m based in Dodoma and Arusha, and we can meet online or at your office.', page: 'contact/', crumbs, pageType: 'ContactPage', moments: ['picture-develops'], css: quoteFormCss })}
 <body>
 <!-- type: service; contact page. hero split with picture-develops; booking-form recipe -->
-${nav(p, '')}
+${nav(p, 'contact')}
 
 <main id="top">
   <section class="hero hero--split" data-enter aria-labelledby="hero-h">
