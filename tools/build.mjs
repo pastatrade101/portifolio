@@ -656,6 +656,7 @@ function nav(p, current) {
     <nav class="nav__links" aria-label="Main">
       ${item(`${p}#work`, 'Work', 'work')}
       ${item(`${p}#services`, 'Services', 'services')}
+      ${item(`${p}business-automation/`, 'Automation', 'business-automation')}
       ${item(`${p}about/`, 'About', 'about')}
     </nav>
     <div class="nav__actions">
@@ -1681,7 +1682,7 @@ function servicePage(s) {
   const html = `${head({ p, title: s.title, description: s.description, page: `${s.slug}/`, moments: ['picture-develops'], css, jsonld, crumbs: [[CRUMB[s.slug], `${s.slug}/`]], mainId: `${SITE}/${s.slug}/#service` })}
 <body>
 <!-- type: service; service page. deal as the home page; hero split (6/6); moment picture-develops (#${s.parts.id}) -->
-${nav(p, '')}
+${nav(p, s.slug)}
 
 <main id="top">
   ${serviceHero(p, s)}
