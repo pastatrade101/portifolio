@@ -14,6 +14,29 @@ import { fileURLToPath } from 'node:url';
 import { person, projects, toolNames } from './content.mjs';
 import { PRICE, prices, faq, services, industryPage, related } from './services.mjs';
 
+// client reviews (#reviews on the home page): written through each client's own link (/review/<code>) and
+// published from the SEO Check admin (seo.pastatrade101.com/admin/reviews). Baked in here so the page carries
+// them without JavaScript; assets/reviews.js refreshes them in the browser. REVIEWS_URL= (empty) skips the fetch.
+const REVIEWS_URL = process.env.REVIEWS_URL ?? 'https://seo.pastatrade101.com/api/reviews';
+async function loadReviews() {
+  const none = { items: [], count: 0, average: null };
+  if (!REVIEWS_URL) return none;
+  try {
+    const res = await fetch(REVIEWS_URL, { signal: AbortSignal.timeout(10000), headers: { Accept: 'application/json' } });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const { data } = await res.json();
+    console.log(`reviews: ${data.count} published`);
+    return data;
+  } catch (e) {
+    console.warn(`reviews: not loaded (${e.message}); the section starts hidden and the browser fills it`);
+    return none;
+  }
+}
+const reviews = await loadReviews();
+// the browser's own module draws the cards here too, so the baked list and the live one match; read as a module
+// from its source (a plain .js file outside a "type": "module" package makes Node warn)
+const { cardHtml, summaryHtml } = await import(`data:text/javascript;base64,${fs.readFileSync(new URL('../site/assets/reviews.js', import.meta.url)).toString('base64')}`);
+
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../site');
 const YEAR = 2026;
 const MAIN = 'Request a quote';
@@ -756,6 +779,79 @@ const dock = (p) => `<ul class="pt-dock" aria-label="Clients">${DOCK.map(([slug,
             </ul>`;
 // the portrait hero: one dark card, the words left and the suit portrait right, its left edge fading into
 // the card's ground (a phone: the portrait on top, fading down into the words); the reel's card at its foot
+// #reviews (assets/reviews.js): soft cards of one height in a row that slides past three, the stars in a deep orange, initials on a soft tint
+// the stars a review shows (assets/reviews.js starsHtml), here and on the review page
+const STARS_CSS = `
+.stars { display: inline-flex; gap: 2px; color: #c96d00; }
+.stars svg { width: 18px; height: 18px; fill: currentColor; }
+.stars svg.is-off { color: color-mix(in oklab, var(--ink) 16%, var(--surface)); }
+`;
+const REVIEWS_CSS = `${STARS_CSS}
+#reviews[hidden] { display: none; }
+/* the row: three cards in view (two on a tablet, one and a peek on a phone); more than fit, and it slides */
+.reviews { display: flex; gap: var(--s-4); margin: -8px 0 -28px; padding: 8px 0 28px; list-style: none;
+  overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+.reviews::-webkit-scrollbar { display: none; }
+.reviews:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--r-lg); }
+.review { display: flex; flex: 0 0 86%; min-width: 0; scroll-snap-align: start; }
+@media (min-width: 768px) { .review { flex-basis: calc((100% - var(--s-4)) / 2); } }
+@media (min-width: 1100px) { .review { flex-basis: calc((100% - 2 * var(--s-4)) / 3); } }
+/* a card: the logo's arc rippling out of a soft orange glow in the corner, as in the hero, and the quote on an
+   orange disc like the buttons'; a soft fill, no edge */
+.review__fig { position: relative; isolation: isolate; overflow: hidden; flex: 1; display: flex; flex-direction: column; gap: var(--s-5);
+  box-sizing: border-box; margin: 0; padding: clamp(24px, 2.2vw, 32px); border-radius: var(--r-lg); background: var(--surface);
+  transition: transform var(--dur, .3s) var(--ease, ease), box-shadow var(--dur, .3s) var(--ease, ease); }
+.review__fig::before, .review__fig::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.review__fig::before { background: radial-gradient(70% 62% at 100% 0%, rgb(247 147 26 / .26), transparent 72%); }
+.review__fig::after { background: repeating-radial-gradient(circle at 100% 0%, rgb(168 83 10 / .24) 0 1px, transparent 1.5px 16px);
+  -webkit-mask-image: radial-gradient(70% 64% at 100% 0%, #000 14%, transparent 78%); mask-image: radial-gradient(70% 64% at 100% 0%, #000 14%, transparent 78%); }
+.review:hover .review__fig { transform: translateY(-4px); box-shadow: 0 16px 30px -22px rgb(18 21 27 / .45); }
+@media (prefers-reduced-motion: reduce) { .review:hover .review__fig { transform: none; } }
+.review__head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); }
+.review__quote { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--brand-orange, #f7931a); color: #12151b; }
+.review__quote svg { width: 22px; height: 22px; fill: currentColor; }
+/* four lines at most (a review is 60 to 280 characters); a short one a size larger, so the cards fill alike */
+.review__text { margin: 0; font-size: 17px; line-height: 1.6; color: var(--ink); }
+@media (min-width: 768px) { .review__text[data-size="l"] { font-size: clamp(18px, .4vw + 15px, 20px); line-height: 1.5; } }
+.review__text p { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
+.reviews .review__text p { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.review__who { display: flex; align-items: center; gap: var(--s-3); margin-top: auto; padding-top: var(--s-2); font-size: var(--t-small); line-height: 1.35; }
+.review__more { flex: none; margin-left: auto; min-height: 44px; padding: 0 0 0 var(--s-2); border: 0; background: none; cursor: pointer;
+  font: 500 var(--t-small)/1.2 var(--font-text); color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+/* the whole review, over the page */
+.review-dialog { width: min(560px, calc(100vw - 32px)); max-height: calc(100dvh - 48px); padding: 0; border: 0; border-radius: var(--r-lg);
+  background: var(--surface); color: var(--ink); box-shadow: 0 30px 60px -20px rgb(18 21 27 / .45); }
+.review-dialog::backdrop { background: rgb(18 21 27 / .55); }
+.review-dialog .review__fig { padding: clamp(24px, 4vw, 36px); }
+.review-dialog .review__head { padding-right: 52px; }
+.review-dialog__close { position: absolute; top: 14px; right: 14px; z-index: 2; display: grid; place-items: center; width: 44px; height: 44px;
+  border: 0; border-radius: 50%; background: var(--bg); color: var(--ink); cursor: pointer; }
+.review-dialog__close svg { width: 18px; height: 18px; }
+.review-dialog__close:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.review__avatar { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; font: 600 15px/1 var(--font-text); letter-spacing: .02em; }
+.review__avatar[data-tone="0"] { background: #fbe6d2; color: #7a3a05; }
+.review__avatar[data-tone="1"] { background: #dcefe6; color: #1d5a42; }
+.review__avatar[data-tone="2"] { background: #e2e8f5; color: #2b4a75; }
+.review__avatar[data-tone="3"] { background: #f2e3ec; color: #74294f; }
+.review__name { display: grid; gap: 2px; min-width: 0; }
+.review__name strong { font-weight: 600; font-size: var(--t-body); color: var(--ink); }
+.review__name span { color: var(--muted); }
+.reviews__sum { display: flex; align-items: center; gap: var(--s-4); margin: 0; }
+.reviews__sum:empty { display: none; }
+.reviews__avg { font: var(--display-weight) clamp(44px, 2.4vw + 26px, 64px)/1 var(--font-display); letter-spacing: var(--display-tracking-xl); color: var(--ink); }
+.reviews__of { display: grid; gap: var(--s-1); font-size: var(--t-small); color: var(--muted); }
+/* the arrows under the row, only while it slides; each goes quiet at its end */
+.reviews__nav { display: flex; justify-content: flex-end; gap: var(--s-2); margin-top: var(--s-5); }
+.reviews__nav[hidden] { display: none; }
+.reviews__btn { display: grid; place-items: center; width: 52px; height: 52px; border: 0; border-radius: 50%; cursor: pointer;
+  background: var(--action); color: var(--action-ink); transition: background-color .15s, color .15s, transform .15s; }
+.reviews__btn:hover:not(:disabled) { background: color-mix(in oklab, var(--action) 86%, var(--ink)); }
+.reviews__btn:active:not(:disabled) { transform: scale(.94); }
+.reviews__btn:disabled { background: var(--surface); color: color-mix(in oklab, var(--ink) 32%, transparent); cursor: default; }
+.reviews__btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.reviews__btn svg { width: 20px; height: 20px; }
+`;
+
 const homeCss = `
 .hero--portrait .pt-card { border-radius: 0; background: var(--bg); color: var(--ink); }
 /* full width (the user's ask, 13 Dec): the card runs edge to edge straight under the header, no rounded box;
@@ -936,7 +1032,7 @@ ${APP_CSS}
 .about-foot { display: grid; justify-items: start; gap: var(--s-5); margin-top: var(--s-8); }
 .about-foot > .ic-chip-row { max-width: 860px; }
 @media (max-width: 767px) { .about-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } #about .mo-wh__text { margin-top: var(--s-5); } .about-stats, .about-foot { margin-top: var(--s-7); } }
-`;
+${REVIEWS_CSS}`;
 function home() {
   const p = '';
   // the clients' sites; my own products (own: true) and the app have their own sections
@@ -1023,6 +1119,21 @@ ${nav(p, '')}
       <div class="work-rows">
         <div class="grid">${moreTiles.join('')}
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="reviews" aria-labelledby="reviews-h" data-reviews data-src="/review-api/" data-ids="${esc(reviews.items.map((r) => r.id).join(','))}" data-count="${reviews.count}"${reviews.count ? '' : ' hidden'}>
+    <div class="wrap">
+      <div class="section-head section-head--row">
+        <div><h2 id="reviews-h">What clients say</h2><p>Business owners I built websites and apps for, in their own words. Each review comes through the client’s own link.</p></div>
+        <p class="reviews__sum" data-reviews-sum>${summaryHtml(reviews.count, reviews.average)}</p>
+      </div>
+      <ul class="reviews" id="reviews-list" aria-label="Client reviews" data-reviews-list>${reviews.items.map(cardHtml).join('')}
+      </ul>
+      <div class="reviews__nav" data-reviews-nav hidden>
+        <button class="reviews__btn" type="button" aria-controls="reviews-list" aria-label="Previous reviews" data-reviews-prev><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="reviews__btn" type="button" aria-controls="reviews-list" aria-label="Next reviews" data-reviews-next><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
     </div>
   </section>
@@ -1133,7 +1244,7 @@ ${footer(p)}
     d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
   } }
 </script>
-${scripts(p)}`;
+${scripts(p).replace('</body>', `<script type="module" src="${busted('assets/reviews.js')}"></script>\n</body>`)}`;
   write('index.html', html);
 }
 
@@ -1555,6 +1666,173 @@ ${scripts(p).replace('</body>', `<script type="module" src="${p}assets/form-step
   write('contact/index.html', html);
 }
 
+/* ------------------------------------------------------------------ the client review page */
+// /review/<code>: each client's own link from the SEO Check admin (seo.pastatrade101.com/admin/reviews). Caddy serves
+// this one file for every code, so every path here is absolute. Not for search: noindex, no canonical, not in the
+// sitemap. assets/review.js fills it, switches English and Kiswahili, and sends the review to /review-api/.
+const reviewCss = `${STARS_CSS}
+.rv-sent .stars svg.is-off { color: color-mix(in oklab, var(--ink) 16%, var(--bg)); }
+.rv-nav .nav__bar { grid-template-columns: minmax(0, 1fr) auto; }
+/* the language switch is the bar's only control: it stays on every width (system.css folds the actions on a phone) */
+.nav.rv-nav .nav__actions, .nav.rv-nav:not(.is-open) .nav__actions > .rv-lang { display: flex; margin-left: auto; }
+.rv-lang { display: inline-flex; padding: 4px; border-radius: 999px; background: var(--surface); }
+.rv-lang button { min-height: 40px; padding: 0 16px; border: 0; border-radius: 999px; background: none; cursor: pointer;
+  font: 500 var(--t-small)/1 var(--font-text); color: var(--muted); }
+.rv-lang button[aria-pressed="true"] { background: var(--bg); color: var(--ink); box-shadow: 0 1px 3px rgb(18 21 27 / .12); }
+.rv { padding: calc(var(--nav) + var(--s-8)) 0 var(--s-9); }
+.rv__col { max-width: 680px; margin-inline: auto; display: grid; gap: var(--s-7); }
+.rv__intro { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s-5); align-items: start; }
+.rv__face { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; }
+.rv__kicker { margin: 0 0 var(--s-2); font: 500 var(--t-small)/1.4 var(--font-text); letter-spacing: .02em; color: var(--accent); }
+.rv h1 { margin: 0; font-size: clamp(34px, 2.6vw + 20px, 52px); line-height: 1.02; }
+.rv__lead { margin: var(--s-4) 0 0; }
+.rv__lead[hidden] { display: none; }
+.rv-card { padding: clamp(22px, 4vw, 40px); border-radius: var(--r-lg); background: var(--surface); }
+.rv-card[hidden] { display: none; }
+.rv-form { display: grid; gap: var(--s-6); --field-line: color-mix(in oklab, var(--ink) 30%, transparent); --error: color-mix(in oklab, #d92d20 72%, var(--ink)); }
+.rv-form .field :is(input, textarea) { border-color: var(--field-line); background: #fff; }
+.rv-form .field :is(input, textarea):focus { border-color: var(--accent); outline: 2px solid color-mix(in oklab, var(--accent) 28%, transparent); outline-offset: 0; }
+.rv-form .field textarea { min-height: 128px; }
+.rv-form .field__hint { margin: 0; font-weight: 400; color: var(--muted); }
+.rv-fields { display: grid; gap: var(--s-5); }
+.rv-under { display: flex; justify-content: space-between; align-items: start; gap: var(--s-4); }
+.rv-count { margin-left: auto; font-weight: 400; color: var(--muted); white-space: nowrap; }
+.rv-stars { display: grid; gap: var(--s-2); margin: 0; padding: 0; border: 0; min-width: 0; }
+.rv-stars legend { float: left; width: 100%; padding: 0; margin-bottom: var(--s-2); font: 500 var(--t-small)/1.4 var(--font-text); }
+.rv-stars__line { clear: both; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-4); }
+.rv-stars__row { display: inline-flex; gap: 2px; margin-left: -6px; border-radius: 14px; }
+.rv-star { position: relative; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 12px; cursor: pointer;
+  color: color-mix(in oklab, var(--ink) 20%, var(--surface)); transition: color .12s, transform .12s; -webkit-tap-highlight-color: transparent; }
+.rv-star input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.rv-star svg { width: 40px; height: 40px; fill: currentColor; pointer-events: none; }
+.rv-star.is-on, .rv-star.is-hover { color: #d07800; }
+.rv-stars__row.is-hovering .rv-star.is-on:not(.is-hover) { color: color-mix(in oklab, var(--ink) 20%, var(--surface)); }
+.rv-star:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 1px; }
+.rv-star:active { transform: scale(.9); }
+.rv-stars__row[aria-invalid="true"] { box-shadow: 0 0 0 2px var(--error); }
+.rv-stars__word { margin: 0; font: 500 var(--t-body)/1.3 var(--font-text); color: var(--ink); }
+.rv-consent { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s-3); align-items: start; cursor: pointer; font: 400 var(--t-body)/1.45 var(--font-text); color: var(--ink); }
+.rv-consent input { width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--accent); cursor: pointer; }
+.rv-consent input[aria-invalid="true"] { outline: 2px solid var(--error); outline-offset: 2px; }
+.rv-note { margin: calc(var(--s-3) * -1) 0 0; font-size: var(--t-small); color: var(--muted); }
+.rv-status { margin: 0; font-size: var(--t-small); color: var(--ink); }
+.rv-status:empty { display: none; }
+.rv-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.rv-msg { display: grid; gap: var(--s-4); justify-items: start; }
+.rv-msg h2 { margin: 0; font-size: clamp(26px, 1.4vw + 20px, 34px); }
+.rv-msg h2:focus { outline: none; }
+.rv-msg p { margin: 0; }
+.rv-msg .btn-row { margin-top: var(--s-2); }
+.rv-sent { width: 100%; box-sizing: border-box; display: grid; gap: var(--s-3); padding: var(--s-5); border-radius: var(--r-md); background: var(--bg); }
+.rv-sent[hidden] { display: none; }
+.rv-sent__text { white-space: pre-line; }
+.rv-sent__who { font-size: var(--t-small); color: var(--muted); }
+.rv-loading { color: var(--muted); }
+.rv-foot { padding: var(--s-6) 0 var(--s-7); font-size: var(--t-small); color: var(--muted); text-align: center; }
+@media (min-width: 640px) { .rv-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rv-fields > .field--full { grid-column: 1 / -1; } }
+@media (max-width: 479px) { .rv__intro { grid-template-columns: minmax(0, 1fr); } .rv__face { width: 60px; height: 60px; } .rv-star { width: 48px; height: 48px; } .rv-star svg { width: 36px; height: 36px; } }
+`;
+
+function reviewPage() {
+  const p = '/';
+  const star = (cls = '') => `<svg viewBox="0 0 24 24" aria-hidden="true"${cls ? ` class="${cls}"` : ''}><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>`;
+  const t = (key, text) => `<span data-t="${key}">${esc(text)}</span>`;
+  const html = `${head({ p, title: `Client review · ${person.name}`, description: `Leave a short review of your website or app built by ${person.name}.`, page: 'review/', css: reviewCss })
+    .replace(/<link rel="canonical"[^>]*>\n/, '<meta name="robots" content="noindex, nofollow">\n<meta name="referrer" content="no-referrer">\n')}
+<body>
+<!-- type: service; the client review page (one per client link). nav with the logo and the language switch only -->
+<header class="nav nav--centre rv-nav">
+  <div class="wrap nav__bar">
+    <a class="nav__logo" href="/"><picture><source media="(max-width: 399px)" srcset="/assets/brand/web/mark-simple.svg" width="30" height="30"><img class="logo" src="/assets/brand/web/logo-no-tagline.svg" alt="${esc(person.name)}" width="188" height="26"></picture></a>
+    <div class="nav__actions"><div class="rv-lang" role="group" aria-label="Language · Lugha"><button type="button" data-rv-lang="en" aria-pressed="true" lang="en">English</button><button type="button" data-rv-lang="sw" aria-pressed="false" lang="sw">Kiswahili</button></div></div>
+  </div>
+</header>
+
+<main id="top" class="rv" data-rv>
+  <div class="wrap">
+    <div class="rv__col">
+      <div class="rv__intro">
+        <img class="rv__face" src="/media/portrait-sq.jpg" alt="${esc(person.name)}" width="240" height="240">
+        <div>
+          <p class="rv__kicker" data-t="kicker">Client review</p>
+          <h1 data-t="title">How was working with me?</h1>
+          <p class="t-lead rv__lead" data-rv-lead hidden></p>
+        </div>
+      </div>
+
+      <div class="rv-card" data-rv-view="loading"><p class="rv-loading" data-t="loading" role="status">Loading your review page…</p></div>
+      <noscript><div class="rv-card"><p>This page needs JavaScript to send your review. · Ukurasa huu unahitaji JavaScript ili kutuma maoni yako.</p></div></noscript>
+
+      <form class="rv-card rv-form" data-rv-view="form" data-rv-form novalidate hidden>
+        <fieldset class="rv-stars">
+          <legend data-t="rating">Your rating</legend>
+          <div class="rv-stars__line">
+            <div class="rv-stars__row" data-rv-stars aria-describedby="rv-rating-err">${[1, 2, 3, 4, 5].map((n) => `<label class="rv-star"><input type="radio" name="rating" value="${n}">${star()}</label>`).join('')}</div>
+            <p class="rv-stars__word" data-rv-word aria-hidden="true"></p>
+          </div>
+          <p class="field__error" id="rv-rating-err" data-t="errRating" hidden>Choose 1 to 5 stars.</p>
+        </fieldset>
+        <div class="rv-fields">
+          <div class="field field--full"><label for="rv-text">${t('text', 'Your review')}</label>
+            <p class="field__hint" id="rv-text-hint" data-t="textHint">Two or three sentences: what we built, and what changed for your business.</p>
+            <textarea id="rv-text" name="text" rows="4" minlength="60" maxlength="280" aria-describedby="rv-text-hint rv-text-err rv-text-count"></textarea>
+            <div class="rv-under"><p class="field__error" id="rv-text-err" data-t="errText" hidden>Write at least 60 characters: about one full sentence.</p><span class="rv-count" id="rv-text-count" data-rv-count></span></div></div>
+          <div class="field"><label for="rv-name">${t('name', 'Your name, as it will show')}</label>
+            <input id="rv-name" name="name" type="text" autocomplete="name" maxlength="80" aria-describedby="rv-name-hint rv-name-err">
+            <p class="field__hint" id="rv-name-hint" data-t="nameHint">For example Neema J.</p>
+            <p class="field__error" id="rv-name-err" data-t="errName" hidden>Write your name.</p></div>
+          <div class="field"><label for="rv-company">${t('company', 'Company')} <span class="field__hint" data-t="optional">Optional</span></label>
+            <input id="rv-company" name="company" type="text" autocomplete="organization" maxlength="120"></div>
+        </div>
+        <label class="rv-consent"><input type="checkbox" name="consent" aria-describedby="rv-consent-err"><span data-t="consent">Pastory Joseph may show this review, with my name and company, on pastatrade101.com.</span></label>
+        <p class="field__error" id="rv-consent-err" data-t="errConsent" hidden>Tick the box so I may show your review.</p>
+        <p class="rv-note" data-t="shown">Only your name, company, stars and words are shown.</p>
+        <div class="rv-hp" aria-hidden="true"><label for="rv-website">Website</label><input id="rv-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+        <div class="btn-row"><button class="btn btn--primary" type="submit" data-rv-submit>Send my review</button></div>
+        <p class="rv-status" role="status" data-rv-status></p>
+      </form>
+
+      <div class="rv-card rv-msg" data-rv-view="done" hidden>
+        <h2 tabindex="-1" data-rv-thanks>Thank you!</h2>
+        <p data-t="thanksLine">Your review is in. I read every review before it goes on my website.</p>
+        <div class="rv-sent" data-rv-sent hidden>
+          <span class="stars" role="img" data-rv-sent-stars>${star()}${star()}${star()}${star()}${star()}</span>
+          <p class="rv-sent__text" data-rv-sent-text></p>
+          <p class="rv-sent__who" data-rv-sent-who></p>
+        </div>
+        <p class="rv-note" data-t="changeLine">You can change it until it is on the website.</p>
+        <div class="btn-row"><button class="btn btn--secondary" type="button" data-rv-change data-t="change">Change my review</button></div>
+      </div>
+
+      <div class="rv-card rv-msg" data-rv-view="closed" hidden>
+        <h2 data-t="closedTitle">Thank you!</h2>
+        <p data-t="closedLine">Your review has already been received.</p>
+        <div class="btn-row"><a class="btn btn--secondary" href="/#reviews" data-t="see">See what clients say</a></div>
+      </div>
+
+      <div class="rv-card rv-msg" data-rv-view="bad" hidden>
+        <h2 data-t="badTitle">This review link does not open</h2>
+        <p data-t="badLine">Check that you opened the whole link from your message, or ask me for a new one.</p>
+        <div class="btn-row"><a class="btn btn--secondary btn--wa" href="${person.whatsapp}" target="_blank" rel="noopener"><img src="/assets/icons/whatsapp.svg" alt="" width="32" height="32"><span data-t="ask">Ask on WhatsApp</span></a></div>
+      </div>
+
+      <div class="rv-card rv-msg" data-rv-view="offline" hidden>
+        <p data-t="offline">The page could not load. Check your connection and try again.</p>
+        <div class="btn-row"><button class="btn btn--secondary" type="button" data-rv-retry data-t="retry">Try again</button></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="rv-foot"><a class="link" href="/">pastatrade101.com</a> · &copy; ${YEAR} ${esc(person.name)}</footer>
+<script type="module" src="/assets/system.js"></script>
+<script type="module" src="/${busted('assets/review.js')}"></script>
+</body>
+</html>
+`;
+  write('review/index.html', html);
+}
+
 /* ------------------------------------------------------------------ service and industry pages */
 // the split hero of a service page: what it is, the price or the live work, a page built that way
 function serviceHero(p, s) {
@@ -1811,4 +2089,5 @@ about();
 contact();
 services.forEach(servicePage);
 industriesPage();
+reviewPage();
 sitemap();
