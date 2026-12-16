@@ -721,7 +721,7 @@ function footer(p, { closeH = 'Request a quote for your website', closeLine = 'S
         <div class="span-2 footer__col"><h3>Pages</h3><ul><li><a href="${p}#prices">Website prices</a></li><li><a href="${p}#questions">Questions</a></li><li><a href="${p}about/">About</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; ${YEAR} ${esc(person.name)}</span>
+        <span>&copy; ${YEAR} ${esc(person.name)}. Pastatrade101 is a brand of Makutano Digital.</span>
         <span>Product names and logos are trademarks of their owners.</span>
         <div class="socials"></div>
       </div>
@@ -1876,7 +1876,7 @@ function reviewPage() {
   </div>
 </main>
 
-<footer class="rv-foot"><a class="link" href="/">pastatrade101.com</a> · &copy; ${YEAR} ${esc(person.name)}</footer>
+<footer class="rv-foot"><a class="link" href="/">pastatrade101.com</a> · &copy; ${YEAR} ${esc(person.name)} · Pastatrade101 is a brand of Makutano Digital.</footer>
 <script type="module" src="/assets/system.js"></script>
 <script type="module" src="/${busted('assets/review.js')}"></script>
 </body>
