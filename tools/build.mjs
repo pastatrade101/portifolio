@@ -46,6 +46,8 @@ const SITE = 'https://pastatrade101.com';
 const busted = (rel) => `${rel}?v=${crypto.createHash('sha1').update(fs.readFileSync(path.join(root, rel))).digest('hex').slice(0, 8)}`;
 // the section entrances (tools/reveal.js, the owner's ask on 13 Dec 2026) ship as assets/reveal.js
 fs.copyFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), 'reveal.js'), path.join(root, 'assets/reveal.js'));
+// the floating WhatsApp button's script (tools/wa-float.js, the owner's ask on 16 Dec 2026) ships as assets/wa-float.js
+fs.copyFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), 'wa-float.js'), path.join(root, 'assets/wa-float.js'));
 // a fact whose value is a count (never a price, a year or a date) ticks up with the kit's [data-m-count]
 const countable = (k, v) => /^(Up to )?\d/.test(v) && !/price|year|since|store/i.test(k) && !/^(19|20)\d\d\b/.test(v);
 const factDd = (k, v) => `<dd${countable(k, v) ? ' data-m-count' : ''}>${esc(v)}</dd>`;
@@ -377,6 +379,23 @@ html[data-buttons="pill"] .btn--primary.btn--xl { padding-right: 10px; }
 html[data-buttons="pill"] .btn--wa { padding-inline: 6px 22px; gap: 12px; }
 .btn--wa > img { width: 32px; height: 32px; flex: none; }
 @media (max-width: 639px) { .btn-row > .btn--secondary.btn--wa { background: color-mix(in oklab, var(--ink) 8%, var(--bg)); text-decoration: none; } }
+/* the floating WhatsApp button (the owner, 16 Dec 2026): the same pill, fixed at the bottom right of every page but the
+   review form; a round WhatsApp button on a phone, where a pill would cover the end of every line. assets/wa-float.js
+   hides it while another WhatsApp button is on the screen or a form field has focus; without script it stays. */
+/* :root .btn.wa-float outranks the motion kit's html:not([data-motion="off"]) .btn { position: relative } */
+:root .btn.wa-float {
+  position: fixed; right: calc(var(--s-4) + env(safe-area-inset-right)); bottom: calc(var(--s-4) + env(safe-area-inset-bottom)); z-index: 45;
+  box-shadow: 0 8px 28px rgb(18 21 27 / 0.16), 0 1px 3px rgb(18 21 27 / 0.10);
+  transition: opacity 200ms var(--ease), transform 200ms var(--ease), visibility 0s, background-color var(--dur) var(--ease);
+}
+:root .btn.wa-float[data-hidden] { opacity: 0; transform: translateY(12px); visibility: hidden; pointer-events: none;
+  transition: opacity 200ms var(--ease), transform 200ms var(--ease), visibility 0s 200ms; }
+@media (max-width: 639px) {
+  html[data-buttons] .btn.wa-float { width: 56px; height: 56px; padding: 0; gap: 0; border-radius: 50%; }
+  .wa-float > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+@media (prefers-reduced-motion: reduce) { :root .btn.wa-float, :root .btn.wa-float[data-hidden] { transform: none; transition: none; } }
+@media print { .wa-float { display: none; } }
 /* the close: WhatsApp and the phone under the big button */
 .closing__direct { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-5); margin: 0; }
 .closing__direct > span { color: var(--muted); }
@@ -695,6 +714,8 @@ function nav(p, current) {
 
 // WhatsApp: the tinted pill with WhatsApp's own icon at its start (assets/icons/whatsapp.svg, logos:whatsapp-icon, CC0)
 const waBtn = (p) => `<a class="btn btn--secondary btn--wa" href="${esc(person.chat)}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp, ${esc(person.chatPhone)} (opens WhatsApp)"><img src="${p}assets/icons/whatsapp.svg" alt="" width="32" height="32">Chat on WhatsApp</a>`;
+// the same button, floating at the bottom right (on every page that ends with scripts(), so not the review form)
+const waFloat = (p) => `<a class="btn btn--secondary btn--wa wa-float" href="${esc(person.chat)}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp, ${esc(person.chatPhone)} (opens WhatsApp)"><img src="${p}assets/icons/whatsapp.svg" alt="" width="32" height="32"><span>Chat on WhatsApp</span></a>`;
 
 function footer(p, { closeH = 'Request a quote for your website', closeLine = 'Send what you sell, who books it and when you want to launch. I reply by email with a plan and a price.' } = {}) {
   const work = projects.map((x) => `<li><a href="${p}work/${x.slug}/">${esc(x.name)}</a></li>`);
@@ -731,7 +752,9 @@ function footer(p, { closeH = 'Request a quote for your website', closeLine = 'S
 }
 
 function scripts(p) {
-  return `<script type="module" src="${p}assets/system.js"></script>
+  return `${waFloat(p)}
+<script type="module" src="${p}assets/system.js"></script>
+<script type="module" src="${p}${busted('assets/wa-float.js')}"></script>
 <script type="module" src="${p}${busted('assets/motion/motion.js')}"></script>
 <script type="module" src="${p}assets/layout/layout.js"></script>
 <script type="module" src="${p}${busted('assets/reveal.js')}"></script>

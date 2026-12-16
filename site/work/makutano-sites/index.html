@@ -81,6 +81,23 @@ html[data-buttons="pill"] .btn--primary.btn--xl { padding-right: 10px; }
 html[data-buttons="pill"] .btn--wa { padding-inline: 6px 22px; gap: 12px; }
 .btn--wa > img { width: 32px; height: 32px; flex: none; }
 @media (max-width: 639px) { .btn-row > .btn--secondary.btn--wa { background: color-mix(in oklab, var(--ink) 8%, var(--bg)); text-decoration: none; } }
+/* the floating WhatsApp button (the owner, 16 Dec 2026): the same pill, fixed at the bottom right of every page but the
+   review form; a round WhatsApp button on a phone, where a pill would cover the end of every line. assets/wa-float.js
+   hides it while another WhatsApp button is on the screen or a form field has focus; without script it stays. */
+/* :root .btn.wa-float outranks the motion kit's html:not([data-motion="off"]) .btn { position: relative } */
+:root .btn.wa-float {
+  position: fixed; right: calc(var(--s-4) + env(safe-area-inset-right)); bottom: calc(var(--s-4) + env(safe-area-inset-bottom)); z-index: 45;
+  box-shadow: 0 8px 28px rgb(18 21 27 / 0.16), 0 1px 3px rgb(18 21 27 / 0.10);
+  transition: opacity 200ms var(--ease), transform 200ms var(--ease), visibility 0s, background-color var(--dur) var(--ease);
+}
+:root .btn.wa-float[data-hidden] { opacity: 0; transform: translateY(12px); visibility: hidden; pointer-events: none;
+  transition: opacity 200ms var(--ease), transform 200ms var(--ease), visibility 0s 200ms; }
+@media (max-width: 639px) {
+  html[data-buttons] .btn.wa-float { width: 56px; height: 56px; padding: 0; gap: 0; border-radius: 50%; }
+  .wa-float > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+@media (prefers-reduced-motion: reduce) { :root .btn.wa-float, :root .btn.wa-float[data-hidden] { transform: none; transition: none; } }
+@media print { .wa-float { display: none; } }
 /* the close: WhatsApp and the phone under the big button */
 .closing__direct { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-5); margin: 0; }
 .closing__direct > span { color: var(--muted); }
@@ -548,7 +565,9 @@ html.m-rv [data-rv]:not(.is-rv) { opacity: 0; }
     </div>
   </div>
 </footer>
+<a class="btn btn--secondary btn--wa wa-float" href="https://wa.me/255737642017?text=Hello%20Pastatrade101%2C%20I%20need%20a%20quote." target="_blank" rel="noopener" aria-label="Chat on WhatsApp, 0737 642 017 (opens WhatsApp)"><img src="../../assets/icons/whatsapp.svg" alt="" width="32" height="32"><span>Chat on WhatsApp</span></a>
 <script type="module" src="../../assets/system.js"></script>
+<script type="module" src="../../assets/wa-float.js?v=cf4b29fc"></script>
 <script type="module" src="../../assets/motion/motion.js?v=9805b935"></script>
 <script type="module" src="../../assets/layout/layout.js"></script>
 <script type="module" src="../../assets/reveal.js?v=f8b10255"></script>
