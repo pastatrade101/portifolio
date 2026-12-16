@@ -11,6 +11,11 @@ export const person = {
   phone: '0752 093 014',
   tel: '+255752093014',
   whatsapp: 'https://wa.me/255752093014',
+  // the business WhatsApp number (Makutano Connect, workspace Pastatrade101). The SEO portal's assistant
+  // answers it and guides the customer to a request (16 Dec 2026). The "Chat on WhatsApp" buttons open it
+  // with this first message ready to send; calls and the review page keep the personal number above.
+  chatPhone: '0737 642 017',
+  chat: 'https://wa.me/255737642017?text=' + encodeURIComponent('Hello Pastatrade101, I need a quote.'),
 };
 
 export const projects = [

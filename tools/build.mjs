@@ -694,7 +694,7 @@ function nav(p, current) {
 }
 
 // WhatsApp: the tinted pill with WhatsApp's own icon at its start (assets/icons/whatsapp.svg, logos:whatsapp-icon, CC0)
-const waBtn = (p) => `<a class="btn btn--secondary btn--wa" href="${person.whatsapp}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp, ${esc(person.phone)} (opens WhatsApp)"><img src="${p}assets/icons/whatsapp.svg" alt="" width="32" height="32">Chat on WhatsApp</a>`;
+const waBtn = (p) => `<a class="btn btn--secondary btn--wa" href="${esc(person.chat)}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp, ${esc(person.chatPhone)} (opens WhatsApp)"><img src="${p}assets/icons/whatsapp.svg" alt="" width="32" height="32">Chat on WhatsApp</a>`;
 
 function footer(p, { closeH = 'Request a quote for your website', closeLine = 'Send what you sell, who books it and when you want to launch. I reply by email with a plan and a price.' } = {}) {
   const work = projects.map((x) => `<li><a href="${p}work/${x.slug}/">${esc(x.name)}</a></li>`);
