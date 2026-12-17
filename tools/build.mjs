@@ -1006,10 +1006,11 @@ const GRAPHICS_CSS = `
 @keyframes gx-pop { from { opacity: 0; scale: .96; translate: 0 14px; } }
 @keyframes gx-fade { from { opacity: 0; } }
 .gx-view__fig { display: grid; margin: 0; }
-.gx-view__media { display: grid; place-items: center; height: min(76dvh, 820px); overflow: hidden; background: #0c0e12; }
+.gx-view__media { display: grid; grid-template: minmax(0, 100%) / minmax(0, 100%); place-items: center; container-type: size; height: min(76dvh, 820px); overflow: hidden; background: #0c0e12; }
 .gx-view__media > :is(img, video) { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
-.gx-view__yt { width: 100%; aspect-ratio: 16 / 9; max-height: 100%; }
-.gx-view__yt[data-short="1"] { width: auto; height: 100%; aspect-ratio: 9 / 16; max-width: 100%; }
+/* the largest 16:9 (a Short: 9:16) box that fits the viewer */
+.gx-view__yt { width: min(100cqw, 100cqh * 16 / 9); aspect-ratio: 16 / 9; }
+.gx-view__yt[data-short="1"] { width: min(100cqw, 100cqh * 9 / 16); aspect-ratio: 9 / 16; }
 .gx-view__yt > iframe { display: block; width: 100%; height: 100%; border: 0; }
 .gx-view__link { color: #fff; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
 .gx-view__link:hover { color: var(--accent); }

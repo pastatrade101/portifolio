@@ -701,10 +701,11 @@ main > .hero.hero--portrait { overflow-x: clip; padding: var(--nav) 0 var(--bar)
 @keyframes gx-pop { from { opacity: 0; scale: .96; translate: 0 14px; } }
 @keyframes gx-fade { from { opacity: 0; } }
 .gx-view__fig { display: grid; margin: 0; }
-.gx-view__media { display: grid; place-items: center; height: min(76dvh, 820px); overflow: hidden; background: #0c0e12; }
+.gx-view__media { display: grid; grid-template: minmax(0, 100%) / minmax(0, 100%); place-items: center; container-type: size; height: min(76dvh, 820px); overflow: hidden; background: #0c0e12; }
 .gx-view__media > :is(img, video) { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
-.gx-view__yt { width: 100%; aspect-ratio: 16 / 9; max-height: 100%; }
-.gx-view__yt[data-short="1"] { width: auto; height: 100%; aspect-ratio: 9 / 16; max-width: 100%; }
+/* the largest 16:9 (a Short: 9:16) box that fits the viewer */
+.gx-view__yt { width: min(100cqw, 100cqh * 16 / 9); aspect-ratio: 16 / 9; }
+.gx-view__yt[data-short="1"] { width: min(100cqw, 100cqh * 9 / 16); aspect-ratio: 9 / 16; }
 .gx-view__yt > iframe { display: block; width: 100%; height: 100%; border: 0; }
 .gx-view__link { color: #fff; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
 .gx-view__link:hover { color: var(--accent); }
@@ -950,7 +951,7 @@ main > .hero.hero--portrait { overflow-x: clip; padding: var(--nav) 0 var(--bar)
     </div>
   </section>
 
-  <section class="section" id="graphics" aria-labelledby="graphics-h" data-graphics data-src="https://seo.pastatrade101.com/api/work" data-yt="https://seo.pastatrade101.com/api/youtube" data-sig="1j4sfyk">
+  <section class="section" id="graphics" aria-labelledby="graphics-h" data-graphics data-src="https://seo.pastatrade101.com/api/work" data-yt="https://seo.pastatrade101.com/api/youtube" data-sig="1lq4vz9">
     <div class="wrap">
       <div class="section-head section-head--row">
         <div><h2 id="graphics-h">Design and motion that sell</h2></div>
@@ -965,8 +966,8 @@ main > .hero.hero--portrait { overflow-x: clip; padding: var(--nav) 0 var(--bar)
       </div>
       <div class="gx-panel" id="gx-panel" role="tabpanel" aria-labelledby="gx-tab-all" data-graphics-panel>
         <ul class="gx-grid" id="gx-list" aria-label="Design work" data-graphics-list>
-          <li class="gx" data-group="flyers" data-kind="image" data-url="https://seo.pastatrade101.com/media/work/1-c57cd39b5a350456-lg.webp">
-            <button class="gx__open" type="button" aria-haspopup="dialog" aria-label="View: Webinar flyer for Makey &amp; Finance: two speakers, the date, the fee and how to join, all readable at a glance"><span class="gx__media" data-fit="cover"><img src="https://seo.pastatrade101.com/media/work/1-c57cd39b5a350456-sm.webp" alt="Webinar flyer for Makey &amp; Finance: two speakers, the date, the fee and how to join, all readable at a glance" loading="lazy" decoding="async"></span></button>
+          <li class="gx" data-group="flyers" data-kind="image" data-url="https://seo.pastatrade101.com/media/work/8-24225e2efaa53429-lg.webp">
+            <button class="gx__open" type="button" aria-haspopup="dialog" aria-label="View: Webinar flyer for Makey &amp; Finance: two speakers, the date, the fee and how to join, all readable at a glance"><span class="gx__media" data-fit="cover"><img src="https://seo.pastatrade101.com/media/work/8-24225e2efaa53429-sm.webp" alt="Webinar flyer for Makey &amp; Finance: two speakers, the date, the fee and how to join, all readable at a glance" loading="lazy" decoding="async"></span></button>
             <p class="gx__cap"><span class="gx__kind">Flyer &amp; poster</span><span class="gx__text">Webinar flyer for Makey &amp; Finance: two speakers, the date, the fee and how to join, all readable at a glance</span></p>
           </li>
           <li class="gx" data-group="flyers" data-kind="image" data-url="https://seo.pastatrade101.com/media/work/2-145acb9c33116fc9-lg.webp">
