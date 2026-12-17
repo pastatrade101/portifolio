@@ -37,6 +37,28 @@ const reviews = await loadReviews();
 // from its source (a plain .js file outside a "type": "module" package makes Node warn)
 const { cardHtml, summaryHtml } = await import(`data:text/javascript;base64,${fs.readFileSync(new URL('../site/assets/reviews.js', import.meta.url)).toString('base64')}`);
 
+// graphics & motion design (#graphics on the home page): the work uploaded in the SEO Check admin
+// (seo.pastatrade101.com/admin/whatsapp/work), the same files the WhatsApp assistant sends. Baked in like the reviews;
+// assets/graphics.js refreshes it in the browser from the same public list. WORK_URL= (empty) skips the fetch.
+const WORK_LIVE = 'https://seo.pastatrade101.com/api/work';
+const WORK_URL = process.env.WORK_URL ?? WORK_LIVE;
+async function loadWork() {
+  const none = { groups: [], items: [], count: 0 };
+  if (!WORK_URL) return none;
+  try {
+    const res = await fetch(WORK_URL, { signal: AbortSignal.timeout(10000), headers: { Accept: 'application/json' } });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const { data } = await res.json();
+    console.log(`graphics: ${data.count} shown`);
+    return data;
+  } catch (e) {
+    console.warn(`graphics: not loaded (${e.message}); the section starts hidden and the browser fills it`);
+    return none;
+  }
+}
+const work = await loadWork();
+const { tabsHtml, listHtml, sigOf } = await import(`data:text/javascript;base64,${fs.readFileSync(new URL('../site/assets/graphics.js', import.meta.url)).toString('base64')}`);
+
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../site');
 const YEAR = 2026;
 const MAIN = 'Request a quote';
@@ -875,6 +897,113 @@ const REVIEWS_CSS = `${STARS_CSS}
 .reviews__btn svg { width: 20px; height: 20px; }
 `;
 
+// #graphics (assets/graphics.js): tabs in a soft pill whose dark marker slides to the chosen one; tiles of one shape
+// in a row that slides like the reviews', a logo whole on its soft fill, the rest filling their frame; a video tile
+// with a play mark; the work whole over the page in a dark dialog
+const GRAPHICS_CSS = `
+#graphics[hidden] { display: none; }
+/* the kit's sections are columns that hold one screen: the tabs and the row never give up height to fit */
+.gx-tabs, .gx-panel, .gx-nav { flex: none; }
+/* the tabs, and on a laptop the row's arrows at their right; on a phone or a tablet the arrows go under the row */
+.gx-bar { display: contents; }
+.gx-bar > .gx-nav { order: 1; }
+@media (min-width: 1024px) {
+  .gx-bar { display: flex; flex: none; align-items: center; justify-content: space-between; gap: var(--s-4); margin: 0 0 var(--s-6); }
+  .gx-bar > .gx-tabs { margin: 0; }
+  .gx-bar > .gx-nav { order: 0; margin: 0; }
+}
+.gx-tabs { position: relative; display: flex; gap: 4px; width: max-content; max-width: 100%; margin: 0 0 var(--s-6); padding: 5px;
+  border-radius: 999px; background: var(--surface); overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+.gx-tabs::-webkit-scrollbar { display: none; }
+.gx-tabs.is-more { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 44px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 44px), transparent); }
+.gx-tabs__pill { position: absolute; top: 5px; bottom: 5px; left: 0; width: 0; border-radius: 999px; background: var(--action);
+  box-shadow: 0 8px 18px -12px rgb(18 21 27 / .6); pointer-events: none; }
+.gx-tabs.is-ready .gx-tabs__pill { transition: transform .5s cubic-bezier(.22, 1, .36, 1), width .5s cubic-bezier(.22, 1, .36, 1); }
+.gx-tab { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 0;
+  border-radius: 999px; background: none; color: var(--muted); font: 500 15px/1 var(--font-text); white-space: nowrap; cursor: pointer; transition: color .3s; }
+.gx-tab:hover { color: var(--ink); }
+.gx-tab[aria-selected="true"] { color: var(--action-ink); }
+.gx-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.gx-tab__n { font-size: 12px; opacity: .72; font-variant-numeric: tabular-nums; }
+/* one row that slides, as the reviews: a tile and a half on a phone, two and a half on a tablet, four on a laptop;
+   on a wide screen the tiles take their height from the screen, so the section keeps to it */
+.gx-grid { display: flex; gap: var(--s-4); margin: -8px 0 -28px; padding: 8px 0 28px; list-style: none;
+  overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+.gx-grid::-webkit-scrollbar { display: none; }
+.gx-grid:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--r-lg); }
+.gx { display: grid; flex: 0 0 62%; align-content: start; gap: var(--s-2); min-width: 0; scroll-snap-align: start; }
+@media (min-width: 640px) { .gx { flex-basis: calc((100% - 2 * var(--s-4)) / 2.5); } }
+@media (min-width: 1024px) { .gx { flex-basis: calc((100% - 3 * var(--s-4)) / 4); } }
+@media (min-width: 1280px) { .gx { --th: clamp(200px, calc(100svh - 480px), 460px); flex-basis: calc(var(--th) * .8); } .gx .gx__media { aspect-ratio: auto; height: var(--th); } }
+.gx[hidden] { display: none; }
+.gx-nav { margin-top: var(--s-5); }
+.gx__open { display: block; width: 100%; padding: 0; border: 0; border-radius: var(--r-lg); background: none; cursor: zoom-in; }
+.gx__open:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.gx__media { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--r-lg); background: var(--surface);
+  transition: transform .4s cubic-bezier(.22, 1, .36, 1), box-shadow .4s cubic-bezier(.22, 1, .36, 1); }
+.gx__media > :is(img, video) { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale .7s cubic-bezier(.22, 1, .36, 1); }
+.gx__media[data-fit="contain"] > :is(img, video) { box-sizing: border-box; padding: 14%; object-fit: contain; }
+.gx__open:hover .gx__media { transform: translateY(-4px); box-shadow: 0 18px 32px -22px rgb(18 21 27 / .5); }
+.gx__open:hover .gx__media > :is(img, video) { scale: 1.045; }
+@media (prefers-reduced-motion: reduce) { .gx__open:hover .gx__media { transform: none; } .gx__open:hover .gx__media > :is(img, video) { scale: 1; } }
+.gx__play { position: absolute; left: 12px; bottom: 12px; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+  background: rgb(18 21 27 / .62); color: #fff; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.gx__play svg { width: 16px; height: 16px; margin-left: 2px; fill: currentColor; }
+.gx__cap { display: grid; gap: 2px; margin: 0; font-size: var(--t-small); line-height: 1.4; }
+.gx__kind { color: var(--muted); }
+.gx__text { display: -webkit-box; overflow: hidden; color: var(--ink); -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
+.gx-view { width: min(1100px, calc(100vw - 24px)); max-width: none; max-height: calc(100dvh - 24px); padding: 0; border: 0; overflow: hidden;
+  border-radius: var(--r-lg); background: #12151b; color: #fff; box-shadow: 0 30px 70px -20px rgb(0 0 0 / .6); }
+.gx-view::backdrop { background: rgb(18 21 27 / .72); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+@media (prefers-reduced-motion: no-preference) {
+  .gx-view[open] { animation: gx-pop .42s cubic-bezier(.22, 1, .36, 1); }
+  .gx-view[open]::backdrop { animation: gx-fade .3s ease; }
+}
+@keyframes gx-pop { from { opacity: 0; scale: .96; translate: 0 14px; } }
+@keyframes gx-fade { from { opacity: 0; } }
+.gx-view__fig { display: grid; margin: 0; }
+.gx-view__media { display: grid; place-items: center; height: min(76dvh, 820px); overflow: hidden; background: #0c0e12; }
+.gx-view__media > :is(img, video) { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
+.gx-view__cap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 14px 72px 18px 20px; font-size: 15px; line-height: 1.5; color: rgb(255 255 255 / .9); }
+.gx-view__cap .gx__kind { color: rgb(255 255 255 / .6); }
+.gx-view__cap .gx__text { display: block; color: inherit; }
+.gx-view__close, .gx-view__nav { position: absolute; z-index: 2; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%;
+  background: rgb(255 255 255 / .14); color: #fff; cursor: pointer; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: background-color .2s; }
+.gx-view__close:hover, .gx-view__nav:hover { background: rgb(255 255 255 / .26); }
+.gx-view__close:focus-visible, .gx-view__nav:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.gx-view__close { top: 12px; right: 12px; }
+.gx-view__nav { top: calc(min(76dvh, 820px) / 2 - 22px); }
+.gx-view__nav[hidden] { display: none; }
+.gx-view__nav--prev { left: 12px; }
+.gx-view__nav--next { right: 12px; }
+.gx-view svg { width: 20px; height: 20px; }
+`;
+
+// #graphics: the design work, on the home page. Starts hidden while none is shown; assets/graphics.js (withGraphics)
+// fills and shows it in the browser from the portal's public list.
+function graphicsSection() {
+  return `  <section class="section" id="graphics" aria-labelledby="graphics-h" data-graphics data-src="${WORK_LIVE}" data-sig="${sigOf(work.items)}"${work.count ? '' : ' hidden'}>
+    <div class="wrap">
+      <div class="section-head section-head--row">
+        <div><h2 id="graphics-h">Graphics &amp; motion design</h2></div>
+        <p>Logos, flyers, social media designs and video adverts I made for businesses.</p>
+      </div>
+      <div class="gx-bar">
+        <div class="gx-tabs" role="tablist" aria-label="Kinds of design work" data-graphics-tabs>${tabsHtml(work.groups, work.count)}</div>
+        <div class="reviews__nav gx-nav" data-graphics-nav hidden>
+          <button class="reviews__btn" type="button" aria-controls="gx-list" aria-label="Previous work" data-graphics-prev><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="reviews__btn" type="button" aria-controls="gx-list" aria-label="Next work" data-graphics-next><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+      <div class="gx-panel" id="gx-panel" role="tabpanel" aria-labelledby="gx-tab-all" data-graphics-panel>
+        <ul class="gx-grid" id="gx-list" aria-label="Design work" data-graphics-list>${listHtml(work.items)}
+        </ul>
+      </div>
+    </div>
+  </section>`;
+}
+const withGraphics = (p, html) => html.replace('</body>', `<script type="module" src="${p}${busted('assets/graphics.js')}"></script>\n</body>`);
+
 // #reviews: the client reviews, on the home page and the About page. Starts hidden when none are published;
 // assets/reviews.js (withReviews) fills and shows it in the browser from /review-api/.
 function reviewsSection() {
@@ -1074,6 +1203,7 @@ ${APP_CSS}
 .about-foot { display: grid; justify-items: start; gap: var(--s-5); margin-top: var(--s-8); }
 .about-foot > .ic-chip-row { max-width: 860px; }
 @media (max-width: 767px) { .about-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } #about .mo-wh__text { margin-top: var(--s-5); } .about-stats, .about-foot { margin-top: var(--s-7); } }
+${GRAPHICS_CSS}
 ${REVIEWS_CSS}`;
 function home() {
   const p = '';
@@ -1164,6 +1294,8 @@ ${nav(p, '')}
       </div>
     </div>
   </section>
+
+${graphicsSection()}
 
 ${reviewsSection()}
 
@@ -1273,7 +1405,7 @@ ${footer(p)}
     d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
   } }
 </script>
-${withReviews(p, scripts(p))}`;
+${withGraphics(p, withReviews(p, scripts(p)))}`;
   write('index.html', html);
 }
 

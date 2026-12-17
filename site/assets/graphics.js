@@ -1,0 +1,259 @@
+/* Graphics & motion design on the home page (#graphics).
+   The work is uploaded in the SEO Check admin (seo.pastatrade101.com/admin/whatsapp/work): the same files the
+   WhatsApp assistant sends. As with the reviews, tools/build.mjs imports the parts here and bakes the shown work
+   into the page, so it reads without JavaScript; in the browser the list is refreshed from the portal's public
+   list (GET /api/work), so an upload shows a few minutes after it is made and a hidden one goes. The section stays
+   hidden while there is none.
+   Tabs by kind: All first, then each kind that has work. The tiles sit in one row, like the reviews, so the
+   section keeps to its screen however much work there is: swipe, or the arrows under it, which page by the tiles
+   in view. A switch slides the pill to the tab, fades the tiles in view down and lets the new ones rise one after
+   another. A tile opens the work whole in a dialog (a video with sound and controls), with the previous and next
+   of the tab. Videos in the row play muted while on screen. Under reduced motion nothing moves and videos wait
+   for a tap. */
+
+const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+// the tabs, in the site's words (the portal's titles are the WhatsApp menu's)
+const LABELS = { logo: 'Logos', flyers: 'Flyers & posters', social: 'Social media', motion: 'Motion & video', kit: 'Brand kits' };
+// what one tile is
+const KIND = { logo: 'Logo', flyers: 'Flyer & poster', social: 'Social media design', motion: 'Video ad', kit: 'Brand kit' };
+const PLAY = 'M8 5.5v13l11-6.5z';
+const ARROW = (d) => `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const EASE = 'cubic-bezier(.22,1,.36,1)';
+
+// a tile's words: English, else the Kiswahili, else only its kind
+const captionOf = (it) => {
+  if (it.caption?.en) return { text: it.caption.en, lang: 'en' };
+  if (it.caption?.sw) return { text: it.caption.sw, lang: 'sw' };
+  return null;
+};
+
+// what the page last drew, so a refresh that changes nothing leaves it alone
+export function sigOf(items = []) {
+  const s = JSON.stringify(items.map((it) => [it.id, it.url, it.caption?.en || '', it.caption?.sw || '']));
+  let h = 5381;
+  for (let i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0;
+  return h.toString(36);
+}
+
+export function tileHtml(it) {
+  const cap = captionOf(it);
+  const kind = KIND[it.group] || 'Design';
+  const alt = cap ? cap.text : `${kind} by Pastatrade101`;
+  const video = it.kind === 'video';
+  // #t=0.1: the browser shows the video's first frame before it plays
+  const media = video
+    ? `<video muted loop playsinline preload="metadata" src="${esc(it.url)}#t=0.1" aria-hidden="true"></video><span class="gx__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${PLAY}"/></svg></span>`
+    : `<img src="${esc(it.url)}" alt="${esc(alt)}" loading="lazy" decoding="async">`;
+  return `
+          <li class="gx" data-group="${esc(it.group)}" data-kind="${video ? 'video' : 'image'}" data-url="${esc(it.url)}">
+            <button class="gx__open" type="button" aria-haspopup="dialog" aria-label="${esc(`${video ? 'Play' : 'View'}: ${alt}`)}"><span class="gx__media" data-fit="${it.group === 'logo' ? 'contain' : 'cover'}">${media}</span></button>
+            <p class="gx__cap"><span class="gx__kind">${esc(kind)}</span>${cap ? `<span class="gx__text"${cap.lang === 'sw' ? ' lang="sw"' : ''}>${esc(cap.text)}</span>` : ''}</p>
+          </li>`;
+}
+
+export function tabsHtml(groups = [], count = 0) {
+  const tab = (key, label, n, on) => `<button class="gx-tab" type="button" role="tab" id="gx-tab-${esc(key)}" aria-selected="${on}" aria-controls="gx-panel" tabindex="${on ? 0 : -1}" data-tab="${esc(key)}">${esc(label)}<span class="gx-tab__n">${n}</span></button>`;
+  return `<span class="gx-tabs__pill" aria-hidden="true"></span>${tab('all', 'All', count, true)}${groups.map((g) => tab(g.key, LABELS[g.key] || g.title, g.count, false)).join('')}`;
+}
+
+export const listHtml = (items = []) => items.map(tileHtml).join('');
+
+function init() {
+  const section = document.querySelector('[data-graphics]');
+  if (!section) return;
+  const tabs = section.querySelector('[data-graphics-tabs]');
+  const panel = section.querySelector('[data-graphics-panel]');
+  const list = section.querySelector('[data-graphics-list]');
+  const nav = section.querySelector('[data-graphics-nav]');
+  const prev = section.querySelector('[data-graphics-prev]');
+  const next = section.querySelector('[data-graphics-next]');
+  // the kit's system.js gives every tablist its own clicks and keys, and shows one panel per tab; this one
+  // filters a single panel itself: fresh buttons drop the kit's handlers, and the panel stays shown
+  tabs.innerHTML = tabs.innerHTML;
+  panel.hidden = false;
+  const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const tiles = () => [...list.querySelectorAll('.gx')];
+  const shown = () => tiles().filter((li) => !li.hidden);
+  let current = 'all';
+  let seq = 0;
+
+  // the pill under the chosen tab: placed at once the first time, then it slides
+  const pill = () => {
+    const on = tabs.querySelector('[aria-selected="true"]');
+    const p = tabs.querySelector('.gx-tabs__pill');
+    if (!on || !p) return;
+    p.style.width = `${on.offsetWidth}px`;
+    p.style.transform = `translateX(${on.offsetLeft}px)`;
+    if (!tabs.classList.contains('is-ready')) requestAnimationFrame(() => tabs.classList.add('is-ready'));
+  };
+
+  // the row: arrows only when the tiles do not all fit, each one off at its end (as the reviews' row)
+  const gap = () => parseFloat(getComputedStyle(list).columnGap) || 0;
+  const update = () => {
+    const slides = list.scrollWidth > list.clientWidth + 2;
+    nav.hidden = !slides;
+    if (slides) list.tabIndex = 0; else list.removeAttribute('tabindex');
+    prev.disabled = list.scrollLeft <= 2;
+    next.disabled = list.scrollLeft + list.clientWidth >= list.scrollWidth - 2;
+    // a tab row wider than the screen fades at the side that has more
+    tabs.classList.toggle('is-more', tabs.scrollLeft + tabs.clientWidth < tabs.scrollWidth - 2);
+  };
+  const page = (dir) => {
+    const tile = shown()[0];
+    if (!tile) return;
+    const s = tile.getBoundingClientRect().width + gap();
+    const inView = Math.max(1, Math.floor((list.clientWidth + gap() + 2) / s));
+    const target = Math.round(list.scrollLeft / s + dir * inView) * s;
+    list.scrollTo({ left: Math.max(0, Math.min(target, list.scrollWidth - list.clientWidth)), behavior: still() ? 'auto' : 'smooth' });
+  };
+  prev.addEventListener('click', () => page(-1));
+  next.addEventListener('click', () => page(1));
+  list.addEventListener('scroll', update, { passive: true });
+  tabs.addEventListener('scroll', update, { passive: true });
+  new ResizeObserver(update).observe(list);
+
+  // videos play muted while they are on screen (not under reduced motion or Data Saver); a hidden tab's stop
+  const quiet = () => still() || navigator.connection?.saveData;
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => entries.forEach(({ target: v, isIntersecting }) => {
+    if (isIntersecting && !quiet()) v.play().catch(() => {}); else v.pause();
+  }), { threshold: 0.4 }) : null;
+  const watch = () => list.querySelectorAll('video').forEach((v) => io?.observe(v));
+
+  const select = (key) => {
+    if (key === current) return;
+    current = key;
+    const mine = ++seq;
+    tabs.querySelectorAll('[role="tab"]').forEach((t) => {
+      const on = t.dataset.tab === key;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+    });
+    panel.setAttribute('aria-labelledby', `gx-tab-${key}`);
+    pill();
+    tabs.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: still() ? 'auto' : 'smooth' });
+    const leaving = shown();
+    const before = panel.offsetHeight;
+    const swap = () => {
+      if (mine !== seq) return;
+      tiles().forEach((li) => {
+        li.getAnimations().forEach((a) => a.cancel());
+        li.hidden = !(key === 'all' || li.dataset.group === key);
+      });
+      list.scrollLeft = 0;
+      update();
+      if (still()) return;
+      const after = panel.offsetHeight;
+      if (Math.abs(after - before) > 2) {
+        panel.style.overflow = 'clip';
+        panel.animate([{ height: `${before}px` }, { height: `${after}px` }], { duration: 460, easing: EASE }).finished
+          .catch(() => {}).then(() => { panel.style.overflow = ''; });
+      }
+      shown().forEach((li, i) => li.animate(
+        [{ opacity: 0, translate: '0 22px', scale: '.96' }, { opacity: 1, translate: '0 0', scale: '1' }],
+        { duration: 560, delay: Math.min(i, 10) * 55, easing: EASE, fill: 'backwards' },
+      ));
+    };
+    if (still() || !leaving.length) { swap(); return; }
+    Promise.all(leaving.map((li) => li.animate([{ opacity: 1 }, { opacity: 0, translate: '0 10px', scale: '.98' }], { duration: 170, easing: 'ease-in', fill: 'forwards' }).finished))
+      .catch(() => {}).then(swap);
+  };
+
+  tabs.addEventListener('click', (e) => {
+    const t = e.target.closest('[role="tab"]');
+    if (t) select(t.dataset.tab);
+  });
+  // the arrow keys move along the tabs (and choose), Home and End jump to the ends
+  tabs.addEventListener('keydown', (e) => {
+    const all = [...tabs.querySelectorAll('[role="tab"]')];
+    const i = all.indexOf(document.activeElement);
+    if (i < 0) return;
+    const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: all.length - 1 }[e.key];
+    if (to === undefined) return;
+    e.preventDefault();
+    const t = all[(to + all.length) % all.length];
+    t.focus();
+    select(t.dataset.tab);
+  });
+  new ResizeObserver(pill).observe(tabs);
+
+  // a tile opens the work whole, with the previous and next of the tab
+  let dialog = null;
+  let at = null;
+  const show = (li, dir = 0) => {
+    at = li;
+    const box = dialog.querySelector('.gx-view__media');
+    const url = li.dataset.url;
+    const label = li.querySelector('.gx__open').getAttribute('aria-label').replace(/^(Play|View): /, '');
+    box.innerHTML = li.dataset.kind === 'video'
+      ? `<video controls playsinline autoplay src="${esc(url)}"></video>`
+      : `<img src="${esc(url)}" alt="${esc(label)}">`;
+    dialog.querySelector('.gx-view__cap').innerHTML = li.querySelector('.gx__cap').innerHTML;
+    const many = shown().length > 1;
+    dialog.querySelectorAll('.gx-view__nav').forEach((b) => { b.hidden = !many; });
+    if (dir && !still()) box.firstElementChild.animate([{ opacity: 0, translate: `${dir * 28}px 0` }, { opacity: 1, translate: '0 0' }], { duration: 380, easing: EASE });
+  };
+  const step = (dir) => {
+    const list = shown();
+    if (list.length < 2 || !at) return;
+    show(list[(list.indexOf(at) + dir + list.length) % list.length], dir);
+  };
+  const open = (li) => {
+    if (!dialog) {
+      dialog = document.createElement('dialog');
+      dialog.className = 'gx-view';
+      dialog.setAttribute('aria-label', 'Design work');
+      dialog.innerHTML = `<button class="gx-view__close" type="button" aria-label="Close">${ARROW('m5 5 10 10M15 5 5 15')}</button>
+        <figure class="gx-view__fig"><div class="gx-view__media"></div><figcaption class="gx-view__cap"></figcaption></figure>
+        <button class="gx-view__nav gx-view__nav--prev" type="button" aria-label="Previous">${ARROW('M12.5 4.5 7 10l5.5 5.5')}</button>
+        <button class="gx-view__nav gx-view__nav--next" type="button" aria-label="Next">${ARROW('M7.5 4.5 13 10l-5.5 5.5')}</button>`;
+      dialog.querySelector('.gx-view__close').addEventListener('click', () => dialog.close());
+      dialog.querySelector('.gx-view__nav--prev').addEventListener('click', () => step(-1));
+      dialog.querySelector('.gx-view__nav--next').addEventListener('click', () => step(1));
+      dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+      dialog.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') step(1);
+        if (e.key === 'ArrowLeft') step(-1);
+      });
+      // closing stops a playing video and gives the focus back to its tile
+      dialog.addEventListener('close', () => {
+        dialog.querySelector('.gx-view__media').replaceChildren();
+        at?.querySelector('.gx__open')?.focus({ preventScroll: true });
+      });
+      document.body.append(dialog);
+    }
+    show(li);
+    dialog.showModal();
+  };
+  list.addEventListener('click', (e) => {
+    const b = e.target.closest('.gx__open');
+    if (b) open(b.closest('.gx'));
+  });
+
+  const ready = () => { pill(); watch(); update(); };
+  ready();
+  (document.fonts?.ready ?? Promise.resolve()).then(pill);
+
+  // no-cache: always ask for the current list, so new work shows as soon as it is uploaded
+  fetch(section.dataset.src, { headers: { Accept: 'application/json' }, cache: 'no-cache' })
+    .then((res) => (res.ok ? res.json() : Promise.reject(new Error(res.status))))
+    .then(({ data }) => {
+      const sig = sigOf(data.items);
+      if (sig === section.dataset.sig) return;
+      section.dataset.sig = sig;
+      if (!data.count) { section.hidden = true; return; }
+      tabs.classList.remove('is-ready');
+      tabs.innerHTML = tabsHtml(data.groups, data.count);
+      list.innerHTML = listHtml(data.items);
+      list.scrollLeft = 0;
+      current = 'all';
+      panel.setAttribute('aria-labelledby', 'gx-tab-all');
+      const wasHidden = section.hidden;
+      section.hidden = false;
+      ready();
+      // a link to #graphics that came before the work did: go there now
+      if (wasHidden && location.hash === '#graphics') section.scrollIntoView();
+    })
+    .catch(() => { /* the baked list stays */ });
+}
+
+if (typeof document !== 'undefined') init();

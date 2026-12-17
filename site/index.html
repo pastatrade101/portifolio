@@ -615,6 +615,84 @@ main > .hero.hero--portrait { overflow-x: clip; padding: var(--nav) 0 var(--bar)
 .about-foot > .ic-chip-row { max-width: 860px; }
 @media (max-width: 767px) { .about-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } #about .mo-wh__text { margin-top: var(--s-5); } .about-stats, .about-foot { margin-top: var(--s-7); } }
 
+#graphics[hidden] { display: none; }
+/* the kit's sections are columns that hold one screen: the tabs and the row never give up height to fit */
+.gx-tabs, .gx-panel, .gx-nav { flex: none; }
+/* the tabs, and on a laptop the row's arrows at their right; on a phone or a tablet the arrows go under the row */
+.gx-bar { display: contents; }
+.gx-bar > .gx-nav { order: 1; }
+@media (min-width: 1024px) {
+  .gx-bar { display: flex; flex: none; align-items: center; justify-content: space-between; gap: var(--s-4); margin: 0 0 var(--s-6); }
+  .gx-bar > .gx-tabs { margin: 0; }
+  .gx-bar > .gx-nav { order: 0; margin: 0; }
+}
+.gx-tabs { position: relative; display: flex; gap: 4px; width: max-content; max-width: 100%; margin: 0 0 var(--s-6); padding: 5px;
+  border-radius: 999px; background: var(--surface); overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+.gx-tabs::-webkit-scrollbar { display: none; }
+.gx-tabs.is-more { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 44px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 44px), transparent); }
+.gx-tabs__pill { position: absolute; top: 5px; bottom: 5px; left: 0; width: 0; border-radius: 999px; background: var(--action);
+  box-shadow: 0 8px 18px -12px rgb(18 21 27 / .6); pointer-events: none; }
+.gx-tabs.is-ready .gx-tabs__pill { transition: transform .5s cubic-bezier(.22, 1, .36, 1), width .5s cubic-bezier(.22, 1, .36, 1); }
+.gx-tab { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 0;
+  border-radius: 999px; background: none; color: var(--muted); font: 500 15px/1 var(--font-text); white-space: nowrap; cursor: pointer; transition: color .3s; }
+.gx-tab:hover { color: var(--ink); }
+.gx-tab[aria-selected="true"] { color: var(--action-ink); }
+.gx-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.gx-tab__n { font-size: 12px; opacity: .72; font-variant-numeric: tabular-nums; }
+/* one row that slides, as the reviews: a tile and a half on a phone, two and a half on a tablet, four on a laptop;
+   on a wide screen the tiles take their height from the screen, so the section keeps to it */
+.gx-grid { display: flex; gap: var(--s-4); margin: -8px 0 -28px; padding: 8px 0 28px; list-style: none;
+  overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+.gx-grid::-webkit-scrollbar { display: none; }
+.gx-grid:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--r-lg); }
+.gx { display: grid; flex: 0 0 62%; align-content: start; gap: var(--s-2); min-width: 0; scroll-snap-align: start; }
+@media (min-width: 640px) { .gx { flex-basis: calc((100% - 2 * var(--s-4)) / 2.5); } }
+@media (min-width: 1024px) { .gx { flex-basis: calc((100% - 3 * var(--s-4)) / 4); } }
+@media (min-width: 1280px) { .gx { --th: clamp(200px, calc(100svh - 480px), 460px); flex-basis: calc(var(--th) * .8); } .gx .gx__media { aspect-ratio: auto; height: var(--th); } }
+.gx[hidden] { display: none; }
+.gx-nav { margin-top: var(--s-5); }
+.gx__open { display: block; width: 100%; padding: 0; border: 0; border-radius: var(--r-lg); background: none; cursor: zoom-in; }
+.gx__open:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.gx__media { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--r-lg); background: var(--surface);
+  transition: transform .4s cubic-bezier(.22, 1, .36, 1), box-shadow .4s cubic-bezier(.22, 1, .36, 1); }
+.gx__media > :is(img, video) { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale .7s cubic-bezier(.22, 1, .36, 1); }
+.gx__media[data-fit="contain"] > :is(img, video) { box-sizing: border-box; padding: 14%; object-fit: contain; }
+.gx__open:hover .gx__media { transform: translateY(-4px); box-shadow: 0 18px 32px -22px rgb(18 21 27 / .5); }
+.gx__open:hover .gx__media > :is(img, video) { scale: 1.045; }
+@media (prefers-reduced-motion: reduce) { .gx__open:hover .gx__media { transform: none; } .gx__open:hover .gx__media > :is(img, video) { scale: 1; } }
+.gx__play { position: absolute; left: 12px; bottom: 12px; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+  background: rgb(18 21 27 / .62); color: #fff; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.gx__play svg { width: 16px; height: 16px; margin-left: 2px; fill: currentColor; }
+.gx__cap { display: grid; gap: 2px; margin: 0; font-size: var(--t-small); line-height: 1.4; }
+.gx__kind { color: var(--muted); }
+.gx__text { display: -webkit-box; overflow: hidden; color: var(--ink); -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
+.gx-view { width: min(1100px, calc(100vw - 24px)); max-width: none; max-height: calc(100dvh - 24px); padding: 0; border: 0; overflow: hidden;
+  border-radius: var(--r-lg); background: #12151b; color: #fff; box-shadow: 0 30px 70px -20px rgb(0 0 0 / .6); }
+.gx-view::backdrop { background: rgb(18 21 27 / .72); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+@media (prefers-reduced-motion: no-preference) {
+  .gx-view[open] { animation: gx-pop .42s cubic-bezier(.22, 1, .36, 1); }
+  .gx-view[open]::backdrop { animation: gx-fade .3s ease; }
+}
+@keyframes gx-pop { from { opacity: 0; scale: .96; translate: 0 14px; } }
+@keyframes gx-fade { from { opacity: 0; } }
+.gx-view__fig { display: grid; margin: 0; }
+.gx-view__media { display: grid; place-items: center; height: min(76dvh, 820px); overflow: hidden; background: #0c0e12; }
+.gx-view__media > :is(img, video) { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
+.gx-view__cap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 14px 72px 18px 20px; font-size: 15px; line-height: 1.5; color: rgb(255 255 255 / .9); }
+.gx-view__cap .gx__kind { color: rgb(255 255 255 / .6); }
+.gx-view__cap .gx__text { display: block; color: inherit; }
+.gx-view__close, .gx-view__nav { position: absolute; z-index: 2; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%;
+  background: rgb(255 255 255 / .14); color: #fff; cursor: pointer; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: background-color .2s; }
+.gx-view__close:hover, .gx-view__nav:hover { background: rgb(255 255 255 / .26); }
+.gx-view__close:focus-visible, .gx-view__nav:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.gx-view__close { top: 12px; right: 12px; }
+.gx-view__nav { top: calc(min(76dvh, 820px) / 2 - 22px); }
+.gx-view__nav[hidden] { display: none; }
+.gx-view__nav--prev { left: 12px; }
+.gx-view__nav--next { right: 12px; }
+.gx-view svg { width: 20px; height: 20px; }
+
+
 .stars { display: inline-flex; gap: 2px; color: #c96d00; }
 .stars svg { width: 18px; height: 18px; fill: currentColor; }
 .stars svg.is-off { color: color-mix(in oklab, var(--ink) 16%, var(--surface)); }
@@ -842,6 +920,26 @@ main > .hero.hero--portrait { overflow-x: clip; padding: var(--nav) 0 var(--bar)
     </div>
   </section>
 
+  <section class="section" id="graphics" aria-labelledby="graphics-h" data-graphics data-src="https://seo.pastatrade101.com/api/work" data-sig="3hntv" hidden>
+    <div class="wrap">
+      <div class="section-head section-head--row">
+        <div><h2 id="graphics-h">Graphics &amp; motion design</h2></div>
+        <p>Logos, flyers, social media designs and video adverts I made for businesses.</p>
+      </div>
+      <div class="gx-bar">
+        <div class="gx-tabs" role="tablist" aria-label="Kinds of design work" data-graphics-tabs><span class="gx-tabs__pill" aria-hidden="true"></span><button class="gx-tab" type="button" role="tab" id="gx-tab-all" aria-selected="true" aria-controls="gx-panel" tabindex="0" data-tab="all">All<span class="gx-tab__n">0</span></button></div>
+        <div class="reviews__nav gx-nav" data-graphics-nav hidden>
+          <button class="reviews__btn" type="button" aria-controls="gx-list" aria-label="Previous work" data-graphics-prev><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="reviews__btn" type="button" aria-controls="gx-list" aria-label="Next work" data-graphics-next><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+      <div class="gx-panel" id="gx-panel" role="tabpanel" aria-labelledby="gx-tab-all" data-graphics-panel>
+        <ul class="gx-grid" id="gx-list" aria-label="Design work" data-graphics-list>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="reviews" aria-labelledby="reviews-h" data-reviews data-src="/review-api/" data-ids="01m9yqkf81da7c9qmd1ncx55yy,01m9x96njn1qc60vsfr1gxdxvx,01m9x8tgkjda514rs2eh0a36zm" data-count="3">
     <div class="wrap">
       <div class="section-head section-head--row">
@@ -1064,5 +1162,6 @@ main > .hero.hero--portrait { overflow-x: clip; padding: var(--nav) 0 var(--bar)
 <script type="module" src="assets/layout/layout.js"></script>
 <script type="module" src="assets/reveal.js?v=f8b10255"></script>
 <script type="module" src="assets/reviews.js?v=18323d31"></script>
+<script type="module" src="assets/graphics.js?v=9c05e0be"></script>
 </body>
 </html>
