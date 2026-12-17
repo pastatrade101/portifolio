@@ -11,8 +11,8 @@
    of the tab. Videos in the row play muted while on screen. Under reduced motion nothing moves and videos wait
    for a tap.
    The Motion & video tab also has the latest Shorts and videos of the owner's YouTube channel (GET /api/youtube on
-   the portal, from YouTube's public feeds): a Short in a tall tile, a video in a wide one, each playing in the same
-   viewer from youtube-nocookie.com. */
+   the portal, from YouTube's public feeds): the videos first in wide tiles, then the Shorts in tall ones, each
+   playing in the same viewer from youtube-nocookie.com. */
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 // the tabs, in the site's words (the portal's titles are the WhatsApp menu's)
@@ -46,7 +46,8 @@ export function ytItems(yt) {
     id: `yt-${v.id}`, group: 'motion', kind: 'youtube', yt: v.id, short, url: v.url, thumb: v.thumb, fallback: v.fallback,
     caption: { en: v.title },
   });
-  return [...(yt?.shorts || []).map((v) => one(v, true)), ...(yt?.videos || []).map((v) => one(v, false))];
+  // the long videos first, the Shorts after them
+  return [...(yt?.videos || []).map((v) => one(v, false)), ...(yt?.shorts || []).map((v) => one(v, true))];
 }
 
 // the uploaded work and the channel's videos in one list: the videos join the Motion & video tab, after any video
