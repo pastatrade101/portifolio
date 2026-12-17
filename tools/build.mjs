@@ -56,9 +56,28 @@ async function loadWork() {
     return none;
   }
 }
-const work = await loadWork();
-const { tabsHtml, listHtml, sigOf } = await import(`data:text/javascript;base64,${fs.readFileSync(new URL('../site/assets/graphics.js', import.meta.url)).toString('base64')}`);
+// the latest Shorts and videos of the owner's YouTube channel, for the Motion & video tab (the portal reads the
+// channel's public feeds). YT_URL= (empty) skips the fetch.
+const YT_LIVE = 'https://seo.pastatrade101.com/api/youtube';
+const YT_URL = process.env.YT_URL ?? YT_LIVE;
+const YT_CHANNEL = 'https://www.youtube.com/@pastatrade101';
+async function loadYoutube() {
+  if (!YT_URL) return null;
+  try {
+    const res = await fetch(YT_URL, { signal: AbortSignal.timeout(10000), headers: { Accept: 'application/json' } });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const { data } = await res.json();
+    console.log(`graphics: ${data.shorts.length} Shorts and ${data.videos.length} videos from YouTube`);
+    return data;
+  } catch (e) {
+    console.warn(`graphics: YouTube not loaded (${e.message}); the browser fills it`);
+    return null;
+  }
+}
+const { tabsHtml, listHtml, sigOf, merge } = await import(`data:text/javascript;base64,${fs.readFileSync(new URL('../site/assets/graphics.js', import.meta.url)).toString('base64')}`);
 
+// the uploaded work and the channel's videos, as the page shows them
+const work = merge(await loadWork(), await loadYoutube());
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../site');
 const YEAR = 2026;
 const MAIN = 'Request a quote';
@@ -510,7 +529,7 @@ html main [data-moment="photo-chapters"].is-live .mo-ph__panel { background: var
 .btn--video { gap: 10px; padding-left: 8px; }
 .btn--video > .btn__play { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--brand-orange); color: #12151b; flex: none; }
 .btn--video > .btn__play > svg { width: 11px; height: 11px; margin-left: 2px; }
-@media (min-width: 1024px) { :is(#work, #more-work) .section-head--row > p { flex: 0 0 calc((100% - 11 * var(--gutter)) / 12 * 5 + 4 * var(--gutter)); max-width: none; } }
+@media (min-width: 1024px) { :is(#work, #more-work, #graphics) .section-head--row > p { flex: 0 0 calc((100% - 11 * var(--gutter)) / 12 * 5 + 4 * var(--gutter)); max-width: none; } }
 /* a desktop screen holds both rows: the windows stay 16:10 and give way only on a short screen */
 @media (min-width: 1280px) { :is(#work, #more-work) .tile__media { aspect-ratio: auto; height: min(62.5cqw, calc(50svh - 240px)); } }
 /* a tablet and a phone: each site as a phone shows it (its 390px capture, from the top), no bar;
@@ -934,7 +953,7 @@ const GRAPHICS_CSS = `
 .gx { display: grid; flex: 0 0 62%; align-content: start; gap: var(--s-2); min-width: 0; scroll-snap-align: start; }
 @media (min-width: 640px) { .gx { flex-basis: calc((100% - 2 * var(--s-4)) / 2.5); } }
 @media (min-width: 1024px) { .gx { flex-basis: calc((100% - 3 * var(--s-4)) / 4); } }
-@media (min-width: 1280px) { .gx { --th: clamp(200px, calc(100svh - 480px), 460px); flex-basis: calc(var(--th) * .8); } .gx .gx__media { aspect-ratio: auto; height: var(--th); } }
+@media (min-width: 1280px) { .gx { --th: clamp(200px, calc(100svh - 510px), 460px); flex-basis: calc(var(--th) * .8); } .gx .gx__media { aspect-ratio: auto; height: var(--th); } }
 .gx[hidden] { display: none; }
 .gx-nav { margin-top: var(--s-5); }
 .gx__open { display: block; width: 100%; padding: 0; border: 0; border-radius: var(--r-lg); background: none; cursor: zoom-in; }
@@ -943,6 +962,15 @@ const GRAPHICS_CSS = `
   transition: transform .4s cubic-bezier(.22, 1, .36, 1), box-shadow .4s cubic-bezier(.22, 1, .36, 1); }
 .gx__media > :is(img, video) { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale .7s cubic-bezier(.22, 1, .36, 1); }
 .gx__media[data-fit="contain"] > :is(img, video) { box-sizing: border-box; padding: 14%; object-fit: contain; }
+/* a wide design: a double tile as tall as the others, the design whole on a blur of itself */
+.gx-grid { container-type: inline-size; }
+.gx.is-wide { flex-basis: 88%; }
+.gx.is-wide .gx__media { aspect-ratio: auto; height: calc(62cqw * 1.25); }
+@media (min-width: 640px) { .gx.is-wide { flex-basis: calc((100% - 2 * var(--s-4)) / 2.5 * 2 + var(--s-4)); } .gx.is-wide .gx__media { height: calc((100cqw - 2 * var(--s-4)) / 2.5 * 1.25); } }
+@media (min-width: 1024px) { .gx.is-wide { flex-basis: calc((100% - 3 * var(--s-4)) / 4 * 2 + var(--s-4)); } .gx.is-wide .gx__media { height: calc((100cqw - 3 * var(--s-4)) / 4 * 1.25); } }
+@media (min-width: 1280px) { .gx.is-wide { flex-basis: calc(var(--th) * 1.6 + var(--s-4)); } .gx.is-wide .gx__media { height: var(--th); } }
+.gx__media[data-fit="wide"]::before { content: ""; position: absolute; inset: -15%; background: var(--gx-bg) center / cover; filter: blur(30px) saturate(1.15); opacity: .9; }
+.gx__media[data-fit="wide"] > img { position: relative; box-sizing: border-box; padding: 0 6%; object-fit: contain; filter: drop-shadow(0 14px 22px rgb(0 0 0 / .35)); }
 .gx__open:hover .gx__media { transform: translateY(-4px); box-shadow: 0 18px 32px -22px rgb(18 21 27 / .5); }
 .gx__open:hover .gx__media > :is(img, video) { scale: 1.045; }
 @media (prefers-reduced-motion: reduce) { .gx__open:hover .gx__media { transform: none; } .gx__open:hover .gx__media > :is(img, video) { scale: 1; } }
@@ -950,6 +978,13 @@ const GRAPHICS_CSS = `
   background: rgb(18 21 27 / .62); color: #fff; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .gx__play svg { width: 16px; height: 16px; margin-left: 2px; fill: currentColor; }
 .gx__cap { display: grid; gap: 2px; margin: 0; font-size: var(--t-small); line-height: 1.4; }
+.gx__text { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+/* a YouTube Short: a tile as tall as the others, 9:16 */
+.gx.is-tall { flex-basis: calc(62% * .703125); }
+.gx.is-tall .gx__media { aspect-ratio: 9 / 16; }
+@media (min-width: 640px) { .gx.is-tall { flex-basis: calc((100% - 2 * var(--s-4)) / 2.5 * .703125); } }
+@media (min-width: 1024px) { .gx.is-tall { flex-basis: calc((100% - 3 * var(--s-4)) / 4 * .703125); } }
+@media (min-width: 1280px) { .gx.is-tall { flex-basis: calc(var(--th) * .5625); } .gx.is-tall .gx__media { aspect-ratio: auto; } }
 .gx__kind { color: var(--muted); }
 .gx__text { display: -webkit-box; overflow: hidden; color: var(--ink); -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
 .gx-view { width: min(1100px, calc(100vw - 24px)); max-width: none; max-height: calc(100dvh - 24px); padding: 0; border: 0; overflow: hidden;
@@ -964,9 +999,14 @@ const GRAPHICS_CSS = `
 .gx-view__fig { display: grid; margin: 0; }
 .gx-view__media { display: grid; place-items: center; height: min(76dvh, 820px); overflow: hidden; background: #0c0e12; }
 .gx-view__media > :is(img, video) { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
+.gx-view__yt { width: 100%; aspect-ratio: 16 / 9; max-height: 100%; }
+.gx-view__yt[data-short="1"] { width: auto; height: 100%; aspect-ratio: 9 / 16; max-width: 100%; }
+.gx-view__yt > iframe { display: block; width: 100%; height: 100%; border: 0; }
+.gx-view__link { color: #fff; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+.gx-view__link:hover { color: var(--accent); }
 .gx-view__cap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 14px 72px 18px 20px; font-size: 15px; line-height: 1.5; color: rgb(255 255 255 / .9); }
 .gx-view__cap .gx__kind { color: rgb(255 255 255 / .6); }
-.gx-view__cap .gx__text { display: block; color: inherit; }
+.gx-view__cap .gx__text { display: block; overflow: visible; -webkit-line-clamp: none; color: inherit; }
 .gx-view__close, .gx-view__nav { position: absolute; z-index: 2; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%;
   background: rgb(255 255 255 / .14); color: #fff; cursor: pointer; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: background-color .2s; }
 .gx-view__close:hover, .gx-view__nav:hover { background: rgb(255 255 255 / .26); }
@@ -982,11 +1022,11 @@ const GRAPHICS_CSS = `
 // #graphics: the design work, on the home page. Starts hidden while none is shown; assets/graphics.js (withGraphics)
 // fills and shows it in the browser from the portal's public list.
 function graphicsSection() {
-  return `  <section class="section" id="graphics" aria-labelledby="graphics-h" data-graphics data-src="${WORK_LIVE}" data-sig="${sigOf(work.items)}"${work.count ? '' : ' hidden'}>
+  return `  <section class="section" id="graphics" aria-labelledby="graphics-h" data-graphics data-src="${WORK_LIVE}" data-yt="${YT_LIVE}" data-sig="${sigOf(work.items)}"${work.count ? '' : ' hidden'}>
     <div class="wrap">
       <div class="section-head section-head--row">
-        <div><h2 id="graphics-h">Graphics &amp; motion design</h2></div>
-        <p>Logos, flyers, social media designs and video adverts I made for businesses.</p>
+        <div><h2 id="graphics-h">Design and motion that sell</h2></div>
+        <p>Flyers, banners and covers for PMO-RALG, TAUSI and Makey &amp; Finance, plus 3D motion graphics for video. <a class="link" href="${YT_CHANNEL}" target="_blank" rel="noopener">See them on my YouTube channel</a></p>
       </div>
       <div class="gx-bar">
         <div class="gx-tabs" role="tablist" aria-label="Kinds of design work" data-graphics-tabs>${tabsHtml(work.groups, work.count)}</div>

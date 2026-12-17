@@ -9,7 +9,10 @@
    in view. A switch slides the pill to the tab, fades the tiles in view down and lets the new ones rise one after
    another. A tile opens the work whole in a dialog (a video with sound and controls), with the previous and next
    of the tab. Videos in the row play muted while on screen. Under reduced motion nothing moves and videos wait
-   for a tap. */
+   for a tap.
+   The Motion & video tab also has the latest Shorts and videos of the owner's YouTube channel (GET /api/youtube on
+   the portal, from YouTube's public feeds): a Short in a tall tile, a video in a wide one, each playing in the same
+   viewer from youtube-nocookie.com. */
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 // the tabs, in the site's words (the portal's titles are the WhatsApp menu's)
@@ -17,6 +20,8 @@ const LABELS = { logo: 'Logos', flyers: 'Flyers & posters', social: 'Social medi
 // what one tile is
 const KIND = { logo: 'Logo', flyers: 'Flyer & poster', social: 'Social media design', motion: 'Video ad', kit: 'Brand kit' };
 const PLAY = 'M8 5.5v13l11-6.5z';
+const PLAY_BADGE = `<span class="gx__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${PLAY}"/></svg></span>`;
+const YT_KIND = { short: 'YouTube Short · motion graphics', video: 'YouTube video · animated explainer' };
 const ARROW = (d) => `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const EASE = 'cubic-bezier(.22,1,.36,1)';
 
@@ -29,23 +34,62 @@ const captionOf = (it) => {
 
 // what the page last drew, so a refresh that changes nothing leaves it alone
 export function sigOf(items = []) {
-  const s = JSON.stringify(items.map((it) => [it.id, it.url, it.caption?.en || '', it.caption?.sw || '']));
+  const s = JSON.stringify(items.map((it) => [it.id, it.url, it.thumb || '', it.caption?.en || '', it.caption?.sw || '']));
   let h = 5381;
   for (let i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0;
   return h.toString(36);
 }
 
+// the channel's Shorts and videos as tiles of the Motion & video tab
+export function ytItems(yt) {
+  const one = (v, short) => ({
+    id: `yt-${v.id}`, group: 'motion', kind: 'youtube', yt: v.id, short, url: v.url, thumb: v.thumb, fallback: v.fallback,
+    caption: { en: v.title },
+  });
+  return [...(yt?.shorts || []).map((v) => one(v, true)), ...(yt?.videos || []).map((v) => one(v, false))];
+}
+
+// the uploaded work and the channel's videos in one list: the videos join the Motion & video tab, after any video
+// ads, before the brand kits
+export function merge(work, yt) {
+  const items = work?.items || [];
+  const groups = (work?.groups || []).map((g) => ({ ...g }));
+  const extra = ytItems(yt);
+  if (!extra.length) return { groups, items, count: items.length };
+  const motion = groups.find((g) => g.key === 'motion');
+  if (motion) motion.count += extra.length;
+  else {
+    const at = groups.findIndex((g) => g.key === 'kit');
+    groups.splice(at < 0 ? groups.length : at, 0, { key: 'motion', title: 'Motion & video', count: extra.length });
+  }
+  const cut = items.findIndex((it) => it.group === 'kit');
+  const all = cut < 0 ? [...items, ...extra] : [...items.slice(0, cut), ...extra, ...items.slice(cut)];
+  return { groups, items: all, count: all.length };
+}
+
+function ytTileHtml(it) {
+  const title = it.caption.en;
+  const kind = YT_KIND[it.short ? 'short' : 'video'];
+  return `
+          <li class="gx ${it.short ? 'is-tall' : 'is-wide'}" data-group="motion" data-kind="youtube" data-yt="${esc(it.yt)}" data-short="${it.short ? 1 : 0}" data-url="${esc(it.url)}">
+            <button class="gx__open" type="button" aria-haspopup="dialog" aria-label="${esc(`Play: ${title}`)}"><span class="gx__media" data-fit="yt"><img src="${esc(it.thumb)}" data-fallback="${esc(it.fallback)}" alt="${esc(title)}" loading="lazy" decoding="async">${PLAY_BADGE}</span></button>
+            <p class="gx__cap"><span class="gx__kind">${esc(kind)}</span><span class="gx__text">${esc(title)}</span></p>
+          </li>`;
+}
+
 export function tileHtml(it) {
+  if (it.kind === 'youtube') return ytTileHtml(it);
   const cap = captionOf(it);
   const kind = KIND[it.group] || 'Design';
   const alt = cap ? cap.text : `${kind} by Pastatrade101`;
   const video = it.kind === 'video';
-  // #t=0.1: the browser shows the video's first frame before it plays
+  // #t=0.1: the browser shows the video's first frame before it plays. A photo's tile takes its light copy (WebP,
+  // 640 px) and the full view its large one; the original (what WhatsApp gets) only when there is no copy.
   const media = video
-    ? `<video muted loop playsinline preload="metadata" src="${esc(it.url)}#t=0.1" aria-hidden="true"></video><span class="gx__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${PLAY}"/></svg></span>`
-    : `<img src="${esc(it.url)}" alt="${esc(alt)}" loading="lazy" decoding="async">`;
+    ? `<video muted loop playsinline preload="metadata" src="${esc(it.url)}#t=0.1" aria-hidden="true"></video>${PLAY_BADGE}`
+    : `<img src="${esc(it.thumb || it.url)}" alt="${esc(alt)}" loading="lazy" decoding="async">`;
   return `
-          <li class="gx" data-group="${esc(it.group)}" data-kind="${video ? 'video' : 'image'}" data-url="${esc(it.url)}">
+          <li class="gx" data-group="${esc(it.group)}" data-kind="${video ? 'video' : 'image'}" data-url="${esc((!video && it.large) || it.url)}">
             <button class="gx__open" type="button" aria-haspopup="dialog" aria-label="${esc(`${video ? 'Play' : 'View'}: ${alt}`)}"><span class="gx__media" data-fit="${it.group === 'logo' ? 'contain' : 'cover'}">${media}</span></button>
             <p class="gx__cap"><span class="gx__kind">${esc(kind)}</span>${cap ? `<span class="gx__text"${cap.lang === 'sw' ? ' lang="sw"' : ''}>${esc(cap.text)}</span>` : ''}</p>
           </li>`;
@@ -76,6 +120,23 @@ function init() {
   const shown = () => tiles().filter((li) => !li.hidden);
   let current = 'all';
   let seq = 0;
+  // a wide design (a banner) would lose its ends in a tall tile: it gets a double tile and shows whole, on a
+  // soft blur of itself
+  const fit = (img) => {
+    const box = img.parentElement;
+    if (box?.dataset.fit !== 'cover' || img.naturalWidth <= img.naturalHeight * 1.3) return;
+    box.dataset.fit = 'wide';
+    box.style.setProperty('--gx-bg', `url("${img.currentSrc || img.src}")`);
+    box.closest('.gx')?.classList.add('is-wide');
+  };
+  const fitAll = () => list.querySelectorAll('img').forEach((img) => { if (img.complete && img.naturalWidth) fit(img); });
+  list.addEventListener('load', (e) => { if (e.target instanceof HTMLImageElement) fit(e.target); }, true);
+  // a YouTube cover that is not there (an old Short has no tall one): the 4:3 one, which always is
+  list.addEventListener('error', (e) => {
+    const img = e.target;
+    if (img instanceof HTMLImageElement && img.dataset.fallback && img.src !== img.dataset.fallback) img.src = img.dataset.fallback;
+  }, true);
+  fitAll();
 
   // the pill under the chosen tab: placed at once the first time, then it slides
   const pill = () => {
@@ -184,10 +245,14 @@ function init() {
     const box = dialog.querySelector('.gx-view__media');
     const url = li.dataset.url;
     const label = li.querySelector('.gx__open').getAttribute('aria-label').replace(/^(Play|View): /, '');
-    box.innerHTML = li.dataset.kind === 'video'
-      ? `<video controls playsinline autoplay src="${esc(url)}"></video>`
-      : `<img src="${esc(url)}" alt="${esc(label)}">`;
-    dialog.querySelector('.gx-view__cap').innerHTML = li.querySelector('.gx__cap').innerHTML;
+    const yt = li.dataset.kind === 'youtube';
+    box.innerHTML = yt
+      ? `<div class="gx-view__yt" data-short="${li.dataset.short}"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(li.dataset.yt)}?autoplay=1&rel=0&playsinline=1" title="${esc(label)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`
+      : li.dataset.kind === 'video'
+        ? `<video controls playsinline autoplay src="${esc(url)}"></video>`
+        : `<img src="${esc(url)}" alt="${esc(label)}">`;
+    dialog.querySelector('.gx-view__cap').innerHTML = li.querySelector('.gx__cap').innerHTML
+      + (yt ? `<a class="gx-view__link" href="${esc(url)}" target="_blank" rel="noopener">Watch on YouTube</a>` : '');
     const many = shown().length > 1;
     dialog.querySelectorAll('.gx-view__nav').forEach((b) => { b.hidden = !many; });
     if (dir && !still()) box.firstElementChild.animate([{ opacity: 0, translate: `${dir * 28}px 0` }, { opacity: 1, translate: '0 0' }], { duration: 380, easing: EASE });
@@ -233,10 +298,12 @@ function init() {
   ready();
   (document.fonts?.ready ?? Promise.resolve()).then(pill);
 
-  // no-cache: always ask for the current list, so new work shows as soon as it is uploaded
-  fetch(section.dataset.src, { headers: { Accept: 'application/json' }, cache: 'no-cache' })
-    .then((res) => (res.ok ? res.json() : Promise.reject(new Error(res.status))))
-    .then(({ data }) => {
+  // no-cache: always ask for the current lists, so new work and a new upload to the channel show soon after
+  const get = (src) => fetch(src, { headers: { Accept: 'application/json' }, cache: 'no-cache' })
+    .then((res) => (res.ok ? res.json() : Promise.reject(new Error(res.status)))).then((body) => body.data);
+  Promise.all([get(section.dataset.src), section.dataset.yt ? get(section.dataset.yt) : null])
+    .then(([work, yt]) => {
+      const data = merge(work, yt);
       const sig = sigOf(data.items);
       if (sig === section.dataset.sig) return;
       section.dataset.sig = sig;
@@ -244,6 +311,7 @@ function init() {
       tabs.classList.remove('is-ready');
       tabs.innerHTML = tabsHtml(data.groups, data.count);
       list.innerHTML = listHtml(data.items);
+      fitAll();
       list.scrollLeft = 0;
       current = 'all';
       panel.setAttribute('aria-labelledby', 'gx-tab-all');

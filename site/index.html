@@ -190,7 +190,7 @@ html main [data-moment="photo-chapters"].is-live .mo-ph__panel { background: var
 .btn--video { gap: 10px; padding-left: 8px; }
 .btn--video > .btn__play { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--brand-orange); color: #12151b; flex: none; }
 .btn--video > .btn__play > svg { width: 11px; height: 11px; margin-left: 2px; }
-@media (min-width: 1024px) { :is(#work, #more-work) .section-head--row > p { flex: 0 0 calc((100% - 11 * var(--gutter)) / 12 * 5 + 4 * var(--gutter)); max-width: none; } }
+@media (min-width: 1024px) { :is(#work, #more-work, #graphics) .section-head--row > p { flex: 0 0 calc((100% - 11 * var(--gutter)) / 12 * 5 + 4 * var(--gutter)); max-width: none; } }
 /* a desktop screen holds both rows: the windows stay 16:10 and give way only on a short screen */
 @media (min-width: 1280px) { :is(#work, #more-work) .tile__media { aspect-ratio: auto; height: min(62.5cqw, calc(50svh - 240px)); } }
 /* a tablet and a phone: each site as a phone shows it (its 390px capture, from the top), no bar;
@@ -648,7 +648,7 @@ main > .hero.hero--portrait { overflow-x: clip; padding: var(--nav) 0 var(--bar)
 .gx { display: grid; flex: 0 0 62%; align-content: start; gap: var(--s-2); min-width: 0; scroll-snap-align: start; }
 @media (min-width: 640px) { .gx { flex-basis: calc((100% - 2 * var(--s-4)) / 2.5); } }
 @media (min-width: 1024px) { .gx { flex-basis: calc((100% - 3 * var(--s-4)) / 4); } }
-@media (min-width: 1280px) { .gx { --th: clamp(200px, calc(100svh - 480px), 460px); flex-basis: calc(var(--th) * .8); } .gx .gx__media { aspect-ratio: auto; height: var(--th); } }
+@media (min-width: 1280px) { .gx { --th: clamp(200px, calc(100svh - 510px), 460px); flex-basis: calc(var(--th) * .8); } .gx .gx__media { aspect-ratio: auto; height: var(--th); } }
 .gx[hidden] { display: none; }
 .gx-nav { margin-top: var(--s-5); }
 .gx__open { display: block; width: 100%; padding: 0; border: 0; border-radius: var(--r-lg); background: none; cursor: zoom-in; }
@@ -657,6 +657,15 @@ main > .hero.hero--portrait { overflow-x: clip; padding: var(--nav) 0 var(--bar)
   transition: transform .4s cubic-bezier(.22, 1, .36, 1), box-shadow .4s cubic-bezier(.22, 1, .36, 1); }
 .gx__media > :is(img, video) { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale .7s cubic-bezier(.22, 1, .36, 1); }
 .gx__media[data-fit="contain"] > :is(img, video) { box-sizing: border-box; padding: 14%; object-fit: contain; }
+/* a wide design: a double tile as tall as the others, the design whole on a blur of itself */
+.gx-grid { container-type: inline-size; }
+.gx.is-wide { flex-basis: 88%; }
+.gx.is-wide .gx__media { aspect-ratio: auto; height: calc(62cqw * 1.25); }
+@media (min-width: 640px) { .gx.is-wide { flex-basis: calc((100% - 2 * var(--s-4)) / 2.5 * 2 + var(--s-4)); } .gx.is-wide .gx__media { height: calc((100cqw - 2 * var(--s-4)) / 2.5 * 1.25); } }
+@media (min-width: 1024px) { .gx.is-wide { flex-basis: calc((100% - 3 * var(--s-4)) / 4 * 2 + var(--s-4)); } .gx.is-wide .gx__media { height: calc((100cqw - 3 * var(--s-4)) / 4 * 1.25); } }
+@media (min-width: 1280px) { .gx.is-wide { flex-basis: calc(var(--th) * 1.6 + var(--s-4)); } .gx.is-wide .gx__media { height: var(--th); } }
+.gx__media[data-fit="wide"]::before { content: ""; position: absolute; inset: -15%; background: var(--gx-bg) center / cover; filter: blur(30px) saturate(1.15); opacity: .9; }
+.gx__media[data-fit="wide"] > img { position: relative; box-sizing: border-box; padding: 0 6%; object-fit: contain; filter: drop-shadow(0 14px 22px rgb(0 0 0 / .35)); }
 .gx__open:hover .gx__media { transform: translateY(-4px); box-shadow: 0 18px 32px -22px rgb(18 21 27 / .5); }
 .gx__open:hover .gx__media > :is(img, video) { scale: 1.045; }
 @media (prefers-reduced-motion: reduce) { .gx__open:hover .gx__media { transform: none; } .gx__open:hover .gx__media > :is(img, video) { scale: 1; } }
@@ -664,6 +673,13 @@ main > .hero.hero--portrait { overflow-x: clip; padding: var(--nav) 0 var(--bar)
   background: rgb(18 21 27 / .62); color: #fff; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .gx__play svg { width: 16px; height: 16px; margin-left: 2px; fill: currentColor; }
 .gx__cap { display: grid; gap: 2px; margin: 0; font-size: var(--t-small); line-height: 1.4; }
+.gx__text { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+/* a YouTube Short: a tile as tall as the others, 9:16 */
+.gx.is-tall { flex-basis: calc(62% * .703125); }
+.gx.is-tall .gx__media { aspect-ratio: 9 / 16; }
+@media (min-width: 640px) { .gx.is-tall { flex-basis: calc((100% - 2 * var(--s-4)) / 2.5 * .703125); } }
+@media (min-width: 1024px) { .gx.is-tall { flex-basis: calc((100% - 3 * var(--s-4)) / 4 * .703125); } }
+@media (min-width: 1280px) { .gx.is-tall { flex-basis: calc(var(--th) * .5625); } .gx.is-tall .gx__media { aspect-ratio: auto; } }
 .gx__kind { color: var(--muted); }
 .gx__text { display: -webkit-box; overflow: hidden; color: var(--ink); -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
 .gx-view { width: min(1100px, calc(100vw - 24px)); max-width: none; max-height: calc(100dvh - 24px); padding: 0; border: 0; overflow: hidden;
@@ -678,9 +694,14 @@ main > .hero.hero--portrait { overflow-x: clip; padding: var(--nav) 0 var(--bar)
 .gx-view__fig { display: grid; margin: 0; }
 .gx-view__media { display: grid; place-items: center; height: min(76dvh, 820px); overflow: hidden; background: #0c0e12; }
 .gx-view__media > :is(img, video) { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
+.gx-view__yt { width: 100%; aspect-ratio: 16 / 9; max-height: 100%; }
+.gx-view__yt[data-short="1"] { width: auto; height: 100%; aspect-ratio: 9 / 16; max-width: 100%; }
+.gx-view__yt > iframe { display: block; width: 100%; height: 100%; border: 0; }
+.gx-view__link { color: #fff; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+.gx-view__link:hover { color: var(--accent); }
 .gx-view__cap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 14px 72px 18px 20px; font-size: 15px; line-height: 1.5; color: rgb(255 255 255 / .9); }
 .gx-view__cap .gx__kind { color: rgb(255 255 255 / .6); }
-.gx-view__cap .gx__text { display: block; color: inherit; }
+.gx-view__cap .gx__text { display: block; overflow: visible; -webkit-line-clamp: none; color: inherit; }
 .gx-view__close, .gx-view__nav { position: absolute; z-index: 2; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%;
   background: rgb(255 255 255 / .14); color: #fff; cursor: pointer; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: background-color .2s; }
 .gx-view__close:hover, .gx-view__nav:hover { background: rgb(255 255 255 / .26); }
@@ -920,14 +941,14 @@ main > .hero.hero--portrait { overflow-x: clip; padding: var(--nav) 0 var(--bar)
     </div>
   </section>
 
-  <section class="section" id="graphics" aria-labelledby="graphics-h" data-graphics data-src="https://seo.pastatrade101.com/api/work" data-sig="3hntv" hidden>
+  <section class="section" id="graphics" aria-labelledby="graphics-h" data-graphics data-src="https://seo.pastatrade101.com/api/work" data-yt="https://seo.pastatrade101.com/api/youtube" data-sig="1w559bh">
     <div class="wrap">
       <div class="section-head section-head--row">
-        <div><h2 id="graphics-h">Graphics &amp; motion design</h2></div>
-        <p>Logos, flyers, social media designs and video adverts I made for businesses.</p>
+        <div><h2 id="graphics-h">Design and motion that sell</h2></div>
+        <p>Flyers, banners and covers for PMO-RALG, TAUSI and Makey &amp; Finance, plus 3D motion graphics for video. <a class="link" href="https://www.youtube.com/@pastatrade101" target="_blank" rel="noopener">See them on my YouTube channel</a></p>
       </div>
       <div class="gx-bar">
-        <div class="gx-tabs" role="tablist" aria-label="Kinds of design work" data-graphics-tabs><span class="gx-tabs__pill" aria-hidden="true"></span><button class="gx-tab" type="button" role="tab" id="gx-tab-all" aria-selected="true" aria-controls="gx-panel" tabindex="0" data-tab="all">All<span class="gx-tab__n">0</span></button></div>
+        <div class="gx-tabs" role="tablist" aria-label="Kinds of design work" data-graphics-tabs><span class="gx-tabs__pill" aria-hidden="true"></span><button class="gx-tab" type="button" role="tab" id="gx-tab-all" aria-selected="true" aria-controls="gx-panel" tabindex="0" data-tab="all">All<span class="gx-tab__n">19</span></button><button class="gx-tab" type="button" role="tab" id="gx-tab-flyers" aria-selected="false" aria-controls="gx-panel" tabindex="-1" data-tab="flyers">Flyers &amp; posters<span class="gx-tab__n">6</span></button><button class="gx-tab" type="button" role="tab" id="gx-tab-social" aria-selected="false" aria-controls="gx-panel" tabindex="-1" data-tab="social">Social media<span class="gx-tab__n">1</span></button><button class="gx-tab" type="button" role="tab" id="gx-tab-motion" aria-selected="false" aria-controls="gx-panel" tabindex="-1" data-tab="motion">Motion &amp; video<span class="gx-tab__n">12</span></button></div>
         <div class="reviews__nav gx-nav" data-graphics-nav hidden>
           <button class="reviews__btn" type="button" aria-controls="gx-list" aria-label="Previous work" data-graphics-prev><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           <button class="reviews__btn" type="button" aria-controls="gx-list" aria-label="Next work" data-graphics-next><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -935,6 +956,82 @@ main > .hero.hero--portrait { overflow-x: clip; padding: var(--nav) 0 var(--bar)
       </div>
       <div class="gx-panel" id="gx-panel" role="tabpanel" aria-labelledby="gx-tab-all" data-graphics-panel>
         <ul class="gx-grid" id="gx-list" aria-label="Design work" data-graphics-list>
+          <li class="gx" data-group="flyers" data-kind="image" data-url="https://seo.pastatrade101.com/media/work/1-c57cd39b5a350456-lg.webp">
+            <button class="gx__open" type="button" aria-haspopup="dialog" aria-label="View: Webinar flyer for Makey &amp; Finance: two speakers, the date, the fee and how to join, all readable at a glance"><span class="gx__media" data-fit="cover"><img src="https://seo.pastatrade101.com/media/work/1-c57cd39b5a350456-sm.webp" alt="Webinar flyer for Makey &amp; Finance: two speakers, the date, the fee and how to join, all readable at a glance" loading="lazy" decoding="async"></span></button>
+            <p class="gx__cap"><span class="gx__kind">Flyer &amp; poster</span><span class="gx__text">Webinar flyer for Makey &amp; Finance: two speakers, the date, the fee and how to join, all readable at a glance</span></p>
+          </li>
+          <li class="gx" data-group="flyers" data-kind="image" data-url="https://seo.pastatrade101.com/media/work/2-145acb9c33116fc9-lg.webp">
+            <button class="gx__open" type="button" aria-haspopup="dialog" aria-label="View: TAUSI business licence flyer for PMO-RALG: one bold headline, four clear benefits and two ways to apply"><span class="gx__media" data-fit="cover"><img src="https://seo.pastatrade101.com/media/work/2-145acb9c33116fc9-sm.webp" alt="TAUSI business licence flyer for PMO-RALG: one bold headline, four clear benefits and two ways to apply" loading="lazy" decoding="async"></span></button>
+            <p class="gx__cap"><span class="gx__kind">Flyer &amp; poster</span><span class="gx__text">TAUSI business licence flyer for PMO-RALG: one bold headline, four clear benefits and two ways to apply</span></p>
+          </li>
+          <li class="gx" data-group="flyers" data-kind="image" data-url="https://seo.pastatrade101.com/media/work/3-adf73a2e143df380-lg.webp">
+            <button class="gx__open" type="button" aria-haspopup="dialog" aria-label="View: TAUSI council services flyer for PMO-RALG: eight services as 3D icons bursting out of her phone"><span class="gx__media" data-fit="cover"><img src="https://seo.pastatrade101.com/media/work/3-adf73a2e143df380-sm.webp" alt="TAUSI council services flyer for PMO-RALG: eight services as 3D icons bursting out of her phone" loading="lazy" decoding="async"></span></button>
+            <p class="gx__cap"><span class="gx__kind">Flyer &amp; poster</span><span class="gx__text">TAUSI council services flyer for PMO-RALG: eight services as 3D icons bursting out of her phone</span></p>
+          </li>
+          <li class="gx" data-group="flyers" data-kind="image" data-url="https://seo.pastatrade101.com/media/work/5-08548c2f0de658f9-lg.webp">
+            <button class="gx__open" type="button" aria-haspopup="dialog" aria-label="View: SIS student guide cover: one of a matching set of three for the School Information System"><span class="gx__media" data-fit="cover"><img src="https://seo.pastatrade101.com/media/work/5-08548c2f0de658f9-sm.webp" alt="SIS student guide cover: one of a matching set of three for the School Information System" loading="lazy" decoding="async"></span></button>
+            <p class="gx__cap"><span class="gx__kind">Flyer &amp; poster</span><span class="gx__text">SIS student guide cover: one of a matching set of three for the School Information System</span></p>
+          </li>
+          <li class="gx" data-group="flyers" data-kind="image" data-url="https://seo.pastatrade101.com/media/work/6-6a52b9188908b98f-lg.webp">
+            <button class="gx__open" type="button" aria-haspopup="dialog" aria-label="View: SIS teacher guide cover: one family look across the student, teacher and parent guides"><span class="gx__media" data-fit="cover"><img src="https://seo.pastatrade101.com/media/work/6-6a52b9188908b98f-sm.webp" alt="SIS teacher guide cover: one family look across the student, teacher and parent guides" loading="lazy" decoding="async"></span></button>
+            <p class="gx__cap"><span class="gx__kind">Flyer &amp; poster</span><span class="gx__text">SIS teacher guide cover: one family look across the student, teacher and parent guides</span></p>
+          </li>
+          <li class="gx" data-group="flyers" data-kind="image" data-url="https://seo.pastatrade101.com/media/work/7-3d3e2dd855c82ea9-lg.webp">
+            <button class="gx__open" type="button" aria-haspopup="dialog" aria-label="View: SIS parent guide cover: a warm family photo under a clear title, ready for print"><span class="gx__media" data-fit="cover"><img src="https://seo.pastatrade101.com/media/work/7-3d3e2dd855c82ea9-sm.webp" alt="SIS parent guide cover: a warm family photo under a clear title, ready for print" loading="lazy" decoding="async"></span></button>
+            <p class="gx__cap"><span class="gx__kind">Flyer &amp; poster</span><span class="gx__text">SIS parent guide cover: a warm family photo under a clear title, ready for print</span></p>
+          </li>
+          <li class="gx" data-group="social" data-kind="image" data-url="https://seo.pastatrade101.com/media/work/4-ff6d4c2b0228eef1-lg.webp">
+            <button class="gx__open" type="button" aria-haspopup="dialog" aria-label="View: PMO-RALG digital services banner: four government systems in one clean row, made in English and Swahili"><span class="gx__media" data-fit="cover"><img src="https://seo.pastatrade101.com/media/work/4-ff6d4c2b0228eef1-sm.webp" alt="PMO-RALG digital services banner: four government systems in one clean row, made in English and Swahili" loading="lazy" decoding="async"></span></button>
+            <p class="gx__cap"><span class="gx__kind">Social media design</span><span class="gx__text">PMO-RALG digital services banner: four government systems in one clean row, made in English and Swahili</span></p>
+          </li>
+          <li class="gx is-tall" data-group="motion" data-kind="youtube" data-yt="JPLJbtx5Hss" data-short="1" data-url="https://www.youtube.com/shorts/JPLJbtx5Hss">
+            <button class="gx__open" type="button" aria-haspopup="dialog" aria-label="Play: Bitcoin Dropped. 1,400+ People Watched Why. Did You?"><span class="gx__media" data-fit="yt"><img src="https://i.ytimg.com/vi_webp/JPLJbtx5Hss/oar2.webp" data-fallback="https://i.ytimg.com/vi/JPLJbtx5Hss/hqdefault.jpg" alt="Bitcoin Dropped. 1,400+ People Watched Why. Did You?" loading="lazy" decoding="async"><span class="gx__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></span></button>
+            <p class="gx__cap"><span class="gx__kind">YouTube Short · motion graphics</span><span class="gx__text">Bitcoin Dropped. 1,400+ People Watched Why. Did You?</span></p>
+          </li>
+          <li class="gx is-tall" data-group="motion" data-kind="youtube" data-yt="4fgsp0TJ1GU" data-short="1" data-url="https://www.youtube.com/shorts/4fgsp0TJ1GU">
+            <button class="gx__open" type="button" aria-haspopup="dialog" aria-label="Play: Everyone Panics When Bitcoin Crashes. Few Understand Why."><span class="gx__media" data-fit="yt"><img src="https://i.ytimg.com/vi_webp/4fgsp0TJ1GU/oar2.webp" data-fallback="https://i.ytimg.com/vi/4fgsp0TJ1GU/hqdefault.jpg" alt="Everyone Panics When Bitcoin Crashes. Few Understand Why." loading="lazy" decoding="async"><span class="gx__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></span></button>
+            <p class="gx__cap"><span class="gx__kind">YouTube Short · motion graphics</span><span class="gx__text">Everyone Panics When Bitcoin Crashes. Few Understand Why.</span></p>
+          </li>
+          <li class="gx is-tall" data-group="motion" data-kind="youtube" data-yt="ZYVOLiK1fgI" data-short="1" data-url="https://www.youtube.com/shorts/ZYVOLiK1fgI">
+            <button class="gx__open" type="button" aria-haspopup="dialog" aria-label="Play: Is Bitcoin Bottom In? History Reveals a Warning"><span class="gx__media" data-fit="yt"><img src="https://i.ytimg.com/vi_webp/ZYVOLiK1fgI/oar2.webp" data-fallback="https://i.ytimg.com/vi/ZYVOLiK1fgI/hqdefault.jpg" alt="Is Bitcoin Bottom In? History Reveals a Warning" loading="lazy" decoding="async"><span class="gx__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></span></button>
+            <p class="gx__cap"><span class="gx__kind">YouTube Short · motion graphics</span><span class="gx__text">Is Bitcoin Bottom In? History Reveals a Warning</span></p>
+          </li>
+          <li class="gx is-tall" data-group="motion" data-kind="youtube" data-yt="0FHanV2t1v8" data-short="1" data-url="https://www.youtube.com/shorts/0FHanV2t1v8">
+            <button class="gx__open" type="button" aria-haspopup="dialog" aria-label="Play: Chase Bank Outage: Why Your Money Isn't Really Yours"><span class="gx__media" data-fit="yt"><img src="https://i.ytimg.com/vi_webp/0FHanV2t1v8/oar2.webp" data-fallback="https://i.ytimg.com/vi/0FHanV2t1v8/hqdefault.jpg" alt="Chase Bank Outage: Why Your Money Isn't Really Yours" loading="lazy" decoding="async"><span class="gx__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></span></button>
+            <p class="gx__cap"><span class="gx__kind">YouTube Short · motion graphics</span><span class="gx__text">Chase Bank Outage: Why Your Money Isn't Really Yours</span></p>
+          </li>
+          <li class="gx is-tall" data-group="motion" data-kind="youtube" data-yt="qckiBtVL3BY" data-short="1" data-url="https://www.youtube.com/shorts/qckiBtVL3BY">
+            <button class="gx__open" type="button" aria-haspopup="dialog" aria-label="Play: Why Is Bitcoin Dropping? 3 Reasons (and the One the News Won't Tell You)"><span class="gx__media" data-fit="yt"><img src="https://i.ytimg.com/vi_webp/qckiBtVL3BY/oar2.webp" data-fallback="https://i.ytimg.com/vi/qckiBtVL3BY/hqdefault.jpg" alt="Why Is Bitcoin Dropping? 3 Reasons (and the One the News Won't Tell You)" loading="lazy" decoding="async"><span class="gx__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></span></button>
+            <p class="gx__cap"><span class="gx__kind">YouTube Short · motion graphics</span><span class="gx__text">Why Is Bitcoin Dropping? 3 Reasons (and the One the News Won't Tell You)</span></p>
+          </li>
+          <li class="gx is-tall" data-group="motion" data-kind="youtube" data-yt="D9sZPxc1r8E" data-short="1" data-url="https://www.youtube.com/shorts/D9sZPxc1r8E">
+            <button class="gx__open" type="button" aria-haspopup="dialog" aria-label="Play: My Crypto Exit Plan for 2027–28: The 3 Numbers I Watch"><span class="gx__media" data-fit="yt"><img src="https://i.ytimg.com/vi_webp/D9sZPxc1r8E/oar2.webp" data-fallback="https://i.ytimg.com/vi/D9sZPxc1r8E/hqdefault.jpg" alt="My Crypto Exit Plan for 2027–28: The 3 Numbers I Watch" loading="lazy" decoding="async"><span class="gx__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></span></button>
+            <p class="gx__cap"><span class="gx__kind">YouTube Short · motion graphics</span><span class="gx__text">My Crypto Exit Plan for 2027–28: The 3 Numbers I Watch</span></p>
+          </li>
+          <li class="gx is-tall" data-group="motion" data-kind="youtube" data-yt="lgiIn9r-40E" data-short="1" data-url="https://www.youtube.com/shorts/lgiIn9r-40E">
+            <button class="gx__open" type="button" aria-haspopup="dialog" aria-label="Play: Bitcoin −32%… But Half My 12-Coin Watchlist BEAT It. Which One Are You Watching?"><span class="gx__media" data-fit="yt"><img src="https://i.ytimg.com/vi_webp/lgiIn9r-40E/oar2.webp" data-fallback="https://i.ytimg.com/vi/lgiIn9r-40E/hqdefault.jpg" alt="Bitcoin −32%… But Half My 12-Coin Watchlist BEAT It. Which One Are You Watching?" loading="lazy" decoding="async"><span class="gx__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></span></button>
+            <p class="gx__cap"><span class="gx__kind">YouTube Short · motion graphics</span><span class="gx__text">Bitcoin −32%… But Half My 12-Coin Watchlist BEAT It. Which One Are You Watching?</span></p>
+          </li>
+          <li class="gx is-tall" data-group="motion" data-kind="youtube" data-yt="7mHxykSyInQ" data-short="1" data-url="https://www.youtube.com/shorts/7mHxykSyInQ">
+            <button class="gx__open" type="button" aria-haspopup="dialog" aria-label="Play: 19 of 19 Big IPOs Fell After Launch. Anthropic Is Thursday."><span class="gx__media" data-fit="yt"><img src="https://i.ytimg.com/vi_webp/7mHxykSyInQ/oar2.webp" data-fallback="https://i.ytimg.com/vi/7mHxykSyInQ/hqdefault.jpg" alt="19 of 19 Big IPOs Fell After Launch. Anthropic Is Thursday." loading="lazy" decoding="async"><span class="gx__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></span></button>
+            <p class="gx__cap"><span class="gx__kind">YouTube Short · motion graphics</span><span class="gx__text">19 of 19 Big IPOs Fell After Launch. Anthropic Is Thursday.</span></p>
+          </li>
+          <li class="gx is-wide" data-group="motion" data-kind="youtube" data-yt="EloiLnw9AuE" data-short="0" data-url="https://www.youtube.com/watch?v=EloiLnw9AuE">
+            <button class="gx__open" type="button" aria-haspopup="dialog" aria-label="Play: Trust Wallet kwa Mwanzo (2026): Crypto kwa Lugha ya M-Pesa — Hatua kwa Hatua"><span class="gx__media" data-fit="yt"><img src="https://i.ytimg.com/vi_webp/EloiLnw9AuE/hq720.webp" data-fallback="https://i.ytimg.com/vi/EloiLnw9AuE/hqdefault.jpg" alt="Trust Wallet kwa Mwanzo (2026): Crypto kwa Lugha ya M-Pesa — Hatua kwa Hatua" loading="lazy" decoding="async"><span class="gx__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></span></button>
+            <p class="gx__cap"><span class="gx__kind">YouTube video · animated explainer</span><span class="gx__text">Trust Wallet kwa Mwanzo (2026): Crypto kwa Lugha ya M-Pesa — Hatua kwa Hatua</span></p>
+          </li>
+          <li class="gx is-wide" data-group="motion" data-kind="youtube" data-yt="lqBMmykLzoA" data-short="0" data-url="https://www.youtube.com/watch?v=lqBMmykLzoA">
+            <button class="gx__open" type="button" aria-haspopup="dialog" aria-label="Play: Chase Bank Outage: Why Your Money Isn't Really Yours"><span class="gx__media" data-fit="yt"><img src="https://i.ytimg.com/vi_webp/lqBMmykLzoA/hq720.webp" data-fallback="https://i.ytimg.com/vi/lqBMmykLzoA/hqdefault.jpg" alt="Chase Bank Outage: Why Your Money Isn't Really Yours" loading="lazy" decoding="async"><span class="gx__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></span></button>
+            <p class="gx__cap"><span class="gx__kind">YouTube video · animated explainer</span><span class="gx__text">Chase Bank Outage: Why Your Money Isn't Really Yours</span></p>
+          </li>
+          <li class="gx is-wide" data-group="motion" data-kind="youtube" data-yt="B3Vjm3JbDko" data-short="0" data-url="https://www.youtube.com/watch?v=B3Vjm3JbDko">
+            <button class="gx__open" type="button" aria-haspopup="dialog" aria-label="Play: Bitcoin Is Still Above Fair Value. Here's the Reset It Skipped."><span class="gx__media" data-fit="yt"><img src="https://i.ytimg.com/vi_webp/B3Vjm3JbDko/hq720.webp" data-fallback="https://i.ytimg.com/vi/B3Vjm3JbDko/hqdefault.jpg" alt="Bitcoin Is Still Above Fair Value. Here's the Reset It Skipped." loading="lazy" decoding="async"><span class="gx__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></span></button>
+            <p class="gx__cap"><span class="gx__kind">YouTube video · animated explainer</span><span class="gx__text">Bitcoin Is Still Above Fair Value. Here's the Reset It Skipped.</span></p>
+          </li>
+          <li class="gx is-wide" data-group="motion" data-kind="youtube" data-yt="7bXMuZkWDNw" data-short="0" data-url="https://www.youtube.com/watch?v=7bXMuZkWDNw">
+            <button class="gx__open" type="button" aria-haspopup="dialog" aria-label="Play: Anthropic Opened at $111.50 (+34%). Every Big IPO Fell After the Hype."><span class="gx__media" data-fit="yt"><img src="https://i.ytimg.com/vi_webp/7bXMuZkWDNw/hq720.webp" data-fallback="https://i.ytimg.com/vi/7bXMuZkWDNw/hqdefault.jpg" alt="Anthropic Opened at $111.50 (+34%). Every Big IPO Fell After the Hype." loading="lazy" decoding="async"><span class="gx__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></span></button>
+            <p class="gx__cap"><span class="gx__kind">YouTube video · animated explainer</span><span class="gx__text">Anthropic Opened at $111.50 (+34%). Every Big IPO Fell After the Hype.</span></p>
+          </li>
         </ul>
       </div>
     </div>
@@ -1162,6 +1259,6 @@ main > .hero.hero--portrait { overflow-x: clip; padding: var(--nav) 0 var(--bar)
 <script type="module" src="assets/layout/layout.js"></script>
 <script type="module" src="assets/reveal.js?v=f8b10255"></script>
 <script type="module" src="assets/reviews.js?v=18323d31"></script>
-<script type="module" src="assets/graphics.js?v=9c05e0be"></script>
+<script type="module" src="assets/graphics.js?v=e2fae07f"></script>
 </body>
 </html>
