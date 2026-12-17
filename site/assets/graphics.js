@@ -11,7 +11,7 @@
    of the tab. Videos in the row play muted while on screen. Under reduced motion nothing moves and videos wait
    for a tap.
    The Motion & video tab also has the latest Shorts and videos of the owner's YouTube channel (GET /api/youtube on
-   the portal, from YouTube's public feeds): the videos first in wide tiles, then the Shorts in tall ones, each
+   the portal, from YouTube's public feeds): the videos first in 16:9 tiles, then the Shorts in 9:16 ones, each
    playing in the same viewer from youtube-nocookie.com. */
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -72,7 +72,7 @@ function ytTileHtml(it) {
   const title = it.caption.en;
   const kind = YT_KIND[it.short ? 'short' : 'video'];
   return `
-          <li class="gx ${it.short ? 'is-tall' : 'is-wide'}" data-group="motion" data-kind="youtube" data-yt="${esc(it.yt)}" data-short="${it.short ? 1 : 0}" data-url="${esc(it.url)}">
+          <li class="gx ${it.short ? 'is-tall' : 'is-video'}" data-group="motion" data-kind="youtube" data-yt="${esc(it.yt)}" data-short="${it.short ? 1 : 0}" data-url="${esc(it.url)}">
             <button class="gx__open" type="button" aria-haspopup="dialog" aria-label="${esc(`Play: ${title}`)}"><span class="gx__media" data-fit="yt"><img src="${esc(it.thumb)}" data-fallback="${esc(it.fallback)}" alt="${esc(title)}" loading="lazy" decoding="async">${PLAY_BADGE}</span></button>
             <p class="gx__cap"><span class="gx__kind">${esc(kind)}</span><span class="gx__text">${esc(title)}</span></p>
           </li>`;

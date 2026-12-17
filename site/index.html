@@ -680,6 +680,15 @@ main > .hero.hero--portrait { overflow-x: clip; padding: var(--nav) 0 var(--bar)
 @media (min-width: 640px) { .gx.is-tall { flex-basis: calc((100% - 2 * var(--s-4)) / 2.5 * .703125); } }
 @media (min-width: 1024px) { .gx.is-tall { flex-basis: calc((100% - 3 * var(--s-4)) / 4 * .703125); } }
 @media (min-width: 1280px) { .gx.is-tall { flex-basis: calc(var(--th) * .5625); } .gx.is-tall .gx__media { aspect-ratio: auto; } }
+/* a YouTube video: its whole 16:9 thumbnail, as YouTube shows it, as tall as the other tiles (on a phone, the width of
+   the screen instead) */
+.gx.is-video { flex-basis: 88%; }
+.gx.is-video .gx__media { aspect-ratio: 16 / 9; }
+@media (min-width: 640px) { .gx.is-video { flex-basis: calc((100% - 2 * var(--s-4)) / 2.5 * 1.25 * 16 / 9); } }
+@media (min-width: 1024px) { .gx.is-video { flex-basis: calc((100% - 3 * var(--s-4)) / 4 * 1.25 * 16 / 9); } }
+@media (min-width: 1280px) { .gx.is-video { flex-basis: calc(var(--th) * 16 / 9); } .gx.is-video .gx__media { aspect-ratio: auto; } }
+/* on a YouTube cover the play mark sits small in the corner, off the cover's words */
+.gx[data-kind="youtube"] .gx__play { left: auto; right: 10px; bottom: 10px; width: 34px; height: 34px; }
 .gx__kind { color: var(--muted); }
 .gx__text { display: -webkit-box; overflow: hidden; color: var(--ink); -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
 .gx-view { width: min(1100px, calc(100vw - 24px)); max-width: none; max-height: calc(100dvh - 24px); padding: 0; border: 0; overflow: hidden;
@@ -984,19 +993,19 @@ main > .hero.hero--portrait { overflow-x: clip; padding: var(--nav) 0 var(--bar)
             <button class="gx__open" type="button" aria-haspopup="dialog" aria-label="View: PMO-RALG digital services banner: four government systems in one clean row, made in English and Swahili"><span class="gx__media" data-fit="cover"><img src="https://seo.pastatrade101.com/media/work/4-ff6d4c2b0228eef1-sm.webp" alt="PMO-RALG digital services banner: four government systems in one clean row, made in English and Swahili" loading="lazy" decoding="async"></span></button>
             <p class="gx__cap"><span class="gx__kind">Social media design</span><span class="gx__text">PMO-RALG digital services banner: four government systems in one clean row, made in English and Swahili</span></p>
           </li>
-          <li class="gx is-wide" data-group="motion" data-kind="youtube" data-yt="EloiLnw9AuE" data-short="0" data-url="https://www.youtube.com/watch?v=EloiLnw9AuE">
+          <li class="gx is-video" data-group="motion" data-kind="youtube" data-yt="EloiLnw9AuE" data-short="0" data-url="https://www.youtube.com/watch?v=EloiLnw9AuE">
             <button class="gx__open" type="button" aria-haspopup="dialog" aria-label="Play: Trust Wallet kwa Mwanzo (2026): Crypto kwa Lugha ya M-Pesa — Hatua kwa Hatua"><span class="gx__media" data-fit="yt"><img src="https://i.ytimg.com/vi_webp/EloiLnw9AuE/hq720.webp" data-fallback="https://i.ytimg.com/vi/EloiLnw9AuE/hqdefault.jpg" alt="Trust Wallet kwa Mwanzo (2026): Crypto kwa Lugha ya M-Pesa — Hatua kwa Hatua" loading="lazy" decoding="async"><span class="gx__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></span></button>
             <p class="gx__cap"><span class="gx__kind">YouTube video · animated explainer</span><span class="gx__text">Trust Wallet kwa Mwanzo (2026): Crypto kwa Lugha ya M-Pesa — Hatua kwa Hatua</span></p>
           </li>
-          <li class="gx is-wide" data-group="motion" data-kind="youtube" data-yt="lqBMmykLzoA" data-short="0" data-url="https://www.youtube.com/watch?v=lqBMmykLzoA">
+          <li class="gx is-video" data-group="motion" data-kind="youtube" data-yt="lqBMmykLzoA" data-short="0" data-url="https://www.youtube.com/watch?v=lqBMmykLzoA">
             <button class="gx__open" type="button" aria-haspopup="dialog" aria-label="Play: Chase Bank Outage: Why Your Money Isn't Really Yours"><span class="gx__media" data-fit="yt"><img src="https://i.ytimg.com/vi_webp/lqBMmykLzoA/hq720.webp" data-fallback="https://i.ytimg.com/vi/lqBMmykLzoA/hqdefault.jpg" alt="Chase Bank Outage: Why Your Money Isn't Really Yours" loading="lazy" decoding="async"><span class="gx__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></span></button>
             <p class="gx__cap"><span class="gx__kind">YouTube video · animated explainer</span><span class="gx__text">Chase Bank Outage: Why Your Money Isn't Really Yours</span></p>
           </li>
-          <li class="gx is-wide" data-group="motion" data-kind="youtube" data-yt="B3Vjm3JbDko" data-short="0" data-url="https://www.youtube.com/watch?v=B3Vjm3JbDko">
+          <li class="gx is-video" data-group="motion" data-kind="youtube" data-yt="B3Vjm3JbDko" data-short="0" data-url="https://www.youtube.com/watch?v=B3Vjm3JbDko">
             <button class="gx__open" type="button" aria-haspopup="dialog" aria-label="Play: Bitcoin Is Still Above Fair Value. Here's the Reset It Skipped."><span class="gx__media" data-fit="yt"><img src="https://i.ytimg.com/vi_webp/B3Vjm3JbDko/hq720.webp" data-fallback="https://i.ytimg.com/vi/B3Vjm3JbDko/hqdefault.jpg" alt="Bitcoin Is Still Above Fair Value. Here's the Reset It Skipped." loading="lazy" decoding="async"><span class="gx__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></span></button>
             <p class="gx__cap"><span class="gx__kind">YouTube video · animated explainer</span><span class="gx__text">Bitcoin Is Still Above Fair Value. Here's the Reset It Skipped.</span></p>
           </li>
-          <li class="gx is-wide" data-group="motion" data-kind="youtube" data-yt="7bXMuZkWDNw" data-short="0" data-url="https://www.youtube.com/watch?v=7bXMuZkWDNw">
+          <li class="gx is-video" data-group="motion" data-kind="youtube" data-yt="7bXMuZkWDNw" data-short="0" data-url="https://www.youtube.com/watch?v=7bXMuZkWDNw">
             <button class="gx__open" type="button" aria-haspopup="dialog" aria-label="Play: Anthropic Opened at $111.50 (+34%). Every Big IPO Fell After the Hype."><span class="gx__media" data-fit="yt"><img src="https://i.ytimg.com/vi_webp/7bXMuZkWDNw/hq720.webp" data-fallback="https://i.ytimg.com/vi/7bXMuZkWDNw/hqdefault.jpg" alt="Anthropic Opened at $111.50 (+34%). Every Big IPO Fell After the Hype." loading="lazy" decoding="async"><span class="gx__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></span></button>
             <p class="gx__cap"><span class="gx__kind">YouTube video · animated explainer</span><span class="gx__text">Anthropic Opened at $111.50 (+34%). Every Big IPO Fell After the Hype.</span></p>
           </li>
@@ -1259,6 +1268,6 @@ main > .hero.hero--portrait { overflow-x: clip; padding: var(--nav) 0 var(--bar)
 <script type="module" src="assets/layout/layout.js"></script>
 <script type="module" src="assets/reveal.js?v=f8b10255"></script>
 <script type="module" src="assets/reviews.js?v=18323d31"></script>
-<script type="module" src="assets/graphics.js?v=e7015de5"></script>
+<script type="module" src="assets/graphics.js?v=19a65b52"></script>
 </body>
 </html>

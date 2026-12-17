@@ -985,6 +985,15 @@ const GRAPHICS_CSS = `
 @media (min-width: 640px) { .gx.is-tall { flex-basis: calc((100% - 2 * var(--s-4)) / 2.5 * .703125); } }
 @media (min-width: 1024px) { .gx.is-tall { flex-basis: calc((100% - 3 * var(--s-4)) / 4 * .703125); } }
 @media (min-width: 1280px) { .gx.is-tall { flex-basis: calc(var(--th) * .5625); } .gx.is-tall .gx__media { aspect-ratio: auto; } }
+/* a YouTube video: its whole 16:9 thumbnail, as YouTube shows it, as tall as the other tiles (on a phone, the width of
+   the screen instead) */
+.gx.is-video { flex-basis: 88%; }
+.gx.is-video .gx__media { aspect-ratio: 16 / 9; }
+@media (min-width: 640px) { .gx.is-video { flex-basis: calc((100% - 2 * var(--s-4)) / 2.5 * 1.25 * 16 / 9); } }
+@media (min-width: 1024px) { .gx.is-video { flex-basis: calc((100% - 3 * var(--s-4)) / 4 * 1.25 * 16 / 9); } }
+@media (min-width: 1280px) { .gx.is-video { flex-basis: calc(var(--th) * 16 / 9); } .gx.is-video .gx__media { aspect-ratio: auto; } }
+/* on a YouTube cover the play mark sits small in the corner, off the cover's words */
+.gx[data-kind="youtube"] .gx__play { left: auto; right: 10px; bottom: 10px; width: 34px; height: 34px; }
 .gx__kind { color: var(--muted); }
 .gx__text { display: -webkit-box; overflow: hidden; color: var(--ink); -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
 .gx-view { width: min(1100px, calc(100vw - 24px)); max-width: none; max-height: calc(100dvh - 24px); padding: 0; border: 0; overflow: hidden;
