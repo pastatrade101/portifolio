@@ -985,6 +985,12 @@ const GRAPHICS_CSS = `
 @media (min-width: 640px) { .gx.is-tall { flex-basis: calc((100% - 2 * var(--s-4)) / 2.5 * .703125); } }
 @media (min-width: 1024px) { .gx.is-tall { flex-basis: calc((100% - 3 * var(--s-4)) / 4 * .703125); } }
 @media (min-width: 1280px) { .gx.is-tall { flex-basis: calc(var(--th) * .5625); } .gx.is-tall .gx__media { aspect-ratio: auto; } }
+/* a square design (a post): a tile as tall as the others, 1:1 */
+.gx.is-square { flex-basis: calc(62% * 1.25); }
+.gx.is-square .gx__media { aspect-ratio: 1; }
+@media (min-width: 640px) { .gx.is-square { flex-basis: calc((100% - 2 * var(--s-4)) / 2.5 * 1.25); } }
+@media (min-width: 1024px) { .gx.is-square { flex-basis: calc((100% - 3 * var(--s-4)) / 4 * 1.25); } }
+@media (min-width: 1280px) { .gx.is-square { flex-basis: var(--th); } .gx.is-square .gx__media { aspect-ratio: auto; } }
 /* a YouTube video: its whole 16:9 thumbnail, as YouTube shows it, as tall as the other tiles (on a phone, the width of
    the screen instead) */
 .gx.is-video { flex-basis: 88%; }

@@ -115,6 +115,8 @@ function init() {
   // the kit's system.js gives every tablist its own clicks and keys, and shows one panel per tab; this one
   // filters a single panel itself: fresh buttons drop the kit's handlers, and the panel stays shown
   tabs.innerHTML = tabs.innerHTML;
+  // reveal.js runs first and hides the marker and the counts until their entrance; it does not know these copies
+  tabs.querySelectorAll('[data-rv]').forEach((el) => el.removeAttribute('data-rv'));
   panel.hidden = false;
   const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const tiles = () => [...list.querySelectorAll('.gx')];
@@ -122,16 +124,19 @@ function init() {
   let current = 'all';
   let seq = 0;
   // a wide design (a banner) would lose its ends in a tall tile: it gets a double tile and shows whole, on a
-  // soft blur of itself
+  // soft blur of itself; a square one (a post) gets a square tile, so its sides stay
   const fit = (img) => {
     const box = img.parentElement;
-    if (box?.dataset.fit !== 'cover' || img.naturalWidth <= img.naturalHeight * 1.3) return;
+    if (box?.dataset.fit !== 'cover') return;
+    const ratio = img.naturalWidth / img.naturalHeight;
+    if (ratio >= .9 && ratio <= 1.3) { box.closest('.gx[data-kind="image"]')?.classList.add('is-square'); return; }
+    if (!(ratio > 1.3)) return;
     box.dataset.fit = 'wide';
     box.style.setProperty('--gx-bg', `url("${img.currentSrc || img.src}")`);
     box.closest('.gx')?.classList.add('is-wide');
   };
   const fitAll = () => list.querySelectorAll('img').forEach((img) => { if (img.complete && img.naturalWidth) fit(img); });
-  list.addEventListener('load', (e) => { if (e.target instanceof HTMLImageElement) fit(e.target); }, true);
+  list.addEventListener('load', (e) => { if (e.target instanceof HTMLImageElement) { fit(e.target); update(); } }, true);
   // a YouTube cover that is not there (an old Short has no tall one): the 4:3 one, which always is
   list.addEventListener('error', (e) => {
     const img = e.target;
